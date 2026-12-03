@@ -1,6 +1,6 @@
 == Dataset construction <dataset_construction>
 
-We collect three different datasets: one for mathematical figures, one for design patent images, and one for natural photographs. This is not a complete set of all image types. We hope that this combined set shows that our novel method works, and shows how different types of images affect the performance of different perceptual hashing algorithms.
+We collect three different datasets: one for mathematical figures, one for design patent images, and one for natural photographs. This is not a complete set of all image types. Together, these datasets allow us to test whether our method also works beyond mathematical figures, and how different types of images affect the performance of different perceptual hashing algorithms.
 
 We chose these three datasets for different reasons. Mathematical figures are the main focus of our work. Patent images are a similar kind, and would test how well this method generalizes to other types of images. Photographs are a very different kind of image, and we include them to show that our method still performs well on these images, and to assess whether performance also extends beyond mathematical figures.
 

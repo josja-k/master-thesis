@@ -10,7 +10,7 @@ All methods are evaluated on the same transformations (see @transformations), ag
 
 We report the results of most experiments on the test sets of the photographs and patents datasets, and on the alternate test set for the mathematical images. We explicitly identify when we use another split.
 
-We run these evaluations separately for each dataset. We do not expect to have many cross-dataset distractors, as our datasets are designed to be representative of different image types. Each query image (transformed image) has one dedicated original image in the reference set. The source image is the only positive match. We treat all other images in the reference set as negatives.
+These evaluations were run separately for each dataset. We do not expect to have many cross-dataset distractors, as our datasets are designed to be representative of different image types. Each query image (transformed image) has one dedicated original image in the reference set. The source image is the only positive match. We treat all other images in the reference set as negatives.
 
 === Metrics
 

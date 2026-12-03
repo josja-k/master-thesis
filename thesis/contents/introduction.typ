@@ -29,4 +29,4 @@ Note that, for RQ4, we do not propose a method for selecting the best-performing
 
 == Reading guide
 
-In @background we describe the existing literature on perceptual hashing, including evaluation methods and datasets. In @methodology we describe MathHash, our datasets, and our evaluation methodology. In @results we present the results of our evaluation, and in @discussion we interpret them and discuss their implications. Finally, in @conclusion we summarize our contributions.
+In @background we describe the existing literature on perceptual hashing, including evaluation methods and datasets. In @methodology we describe MathHash, our datasets, and our evaluation methodology. We present the results of our evaluation in @results, and in @discussion we interpret them and discuss their implications. Finally, in @conclusion we summarize our contributions.

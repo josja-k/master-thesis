@@ -18,7 +18,41 @@ Our method consists of five steps, which are as follows:
 *Step 4:* Generate a vector descriptor of the structural and detail representations \
 *Step 5:* Convert these vector descriptors into hash values, and combine them
 
-We detail the steps below. We encourage the reader to refer to the implementation of our method, which is available at #link("https://github.com/josja-k/master-thesis")[`github.com/josja-k/master-thesis`].
+@mathhash-pipeline shows the intermediate results of steps 1 to 4 for an example figure. We detail the steps below. We encourage the reader to refer to the implementation of our method, which is available at #link("https://github.com/josja-k/master-thesis")[`github.com/josja-k/master-thesis`].
+
+#let pipeline-dir = "../../presentation/figures/maths/"
+#let pipeline-panel(file, label, border: false) = {
+  let img = image(pipeline-dir + file, width: 100%)
+  stack(
+    spacing: 4pt,
+    if border { rect(stroke: 0.5pt + luma(35%), inset: 0.75pt, img) } else { img },
+    align(center, text(size: 8pt, label)),
+  )
+}
+
+#figure(
+  {
+    set par(justify: false)
+    grid(
+      columns: (1fr, 1fr, 1fr),
+      column-gutter: 10pt,
+      align: bottom,
+      pipeline-panel("01-original.png", [(a) Original], border: true),
+      pipeline-panel("02-foreground-whitened.png", [(b) Step 1: foreground mask], border: true),
+      pipeline-panel("03-normalized.png", [(c) Step 2: normalized to $256 times 256$], border: true),
+    )
+    v(8pt)
+    grid(
+      columns: (1fr, 1fr, 1fr, 1fr),
+      column-gutter: 8pt,
+      pipeline-panel("04-structure.png", [(d) Step 3: structure]),
+      pipeline-panel("05-details.png", [(e) Step 3: details]),
+      pipeline-panel("06-arop-structure.png", [(f) Step 4: AROP, structure]),
+      pipeline-panel("07-arop-details.png", [(g) Step 4: AROP, details]),
+    )
+  },
+  caption: [Intermediate MathHash results for `image_02345.png` from the maths validation set. In (f) and (g), the blue lines show the 8 angular and 4 radial AROP regions, and the red marks show the most common gradient orientation in each region. Step 5 turns the two AROP histograms into the binary hash. Original figure: Figure 5.15 from #link("https://appliedcombinatorics.org/book/s_graphs_eulerham.html#fig_graphs_eulerexample")[_Applied Combinatorics_], 2017.3 edition. © 2006–2025 Mitchel T. Keller and William T. Trotter, #link("https://creativecommons.org/licenses/by-sa/4.0/")[CC BY-SA 4.0]. The derived panels are also under #link("https://creativecommons.org/licenses/by-sa/4.0/")[CC BY-SA 4.0].],
+) <mathhash-pipeline>
 
 === Foreground masking
 
@@ -26,7 +60,7 @@ First, we convert the image to greyscale and then limit the dimensions of the im
 
 We retain pixels with greyscale intensities at or below the Otsu threshold as foreground @otsu_threshold_1979. In informal experiments on the validation set, this mask removed the background while retaining relevant foreground features.
 
-We also tried specifying a fixed threshold, and found that this resulted in worse performance for the downscaled image variant. We believe this is because the downscaling process made the thin or grey lines even lighter in colour, which would then cause them to be removed by the thresholding in the downscaled version. This would then no longer match with the original.
+We also tried specifying a fixed threshold, and found that this resulted in worse performance for the downscaled image variant. We hypothesize that this is because the downscaling process made the thin or grey lines even lighter, which would then cause them to be removed by the thresholding in the downscaled version. This would then no longer match with the original.
 
 === Normalization <specialized_method-normalization>
 
@@ -36,7 +70,7 @@ This cropping can reduce the sensitivity to whitespace and displacement, but if 
 
 For every variant, we set background pixels to white and resize the entire image or foreground crop to fit within $256 times 256$ pixels while preserving its aspect ratio. We then centre the resized image on a white $256 times 256$ canvas.
 
-We preserve the aspect ratio as we want to retain the relative positions and angles of the lines in the figure. We resize to $256 times 256$ pixels as this is a trade-off between retaining enough detail and keeping the processing time reasonable. Further research could investigate whether a different size would be more suitable. A static size makes the subsequent steps of the method easier to implement, as they do not have to account for different image sizes.
+We preserve the aspect ratio as we want to retain the relative positions and angles of the lines in the figure. Finally, we resize to $256 times 256$ pixels as this is a trade-off between retaining enough detail and keeping the processing time reasonable. Further research could investigate whether a different size would be more suitable. A static size makes the subsequent steps of the method easier to implement, as they do not have to account for different image sizes.
 
 === Structural and detail representations
 

@@ -77,7 +77,7 @@ We first observed that the alignment step should be removed in an ablation inadv
 
 If we look at the performance on the different transformations, we can see that the alignment step was beneficial on some geometric transformations, but reduced performance on several photometric transformations. We hypothesize that this is because a small change in the image (where a point in the image does or does not count as foreground) can lead to a large change in the alignment. A large change in the alignment will lead to a large change in the hash, which will reduce the similarity between the original and transformed images. This is especially true for the photometric transformations, where the alignment step is not necessary, and thus any change in the alignment is likely to be harmful.
 
-This alignment step is included as one of the ablation study experiments (`mathhash_aligned`). This method in the ablation study does not use the extraction blur step we describe in the next subsection. We included the initial version of it, with the blur step, as a variation of MathHash in the main benchmarking.
+This alignment step is included as one of the ablation study experiments (`mathhash_aligned`). The method in the ablation study does not use the extraction blur step we describe in the next subsection. We included the initial version of it, with the blur step, as a variation of MathHash in the main benchmarking.
 
 === Extraction blur <blur-step>
 
@@ -95,7 +95,7 @@ For this source image, MRR across the 37 transformations, including full colour 
 
 #figure(
   image("assets/image_00858-original-details-masks.png", width: 63%),
-  caption: [MathHash detail masks derived from @boxplot-contrast-example, under #link("https://creativecommons.org/licenses/by-sa/4.0/")[CC BY-SA 4.0]. The left mask uses extraction blur and the right mask omits it.],
+  caption: [MathHash detail masks derived from @boxplot-contrast-example, under #link("https://creativecommons.org/licenses/by-sa/4.0/")[CC BY-SA 4.0]. The left mask uses extraction blur, and the right mask omits it.],
 ) <boxplot-detail-masks>
 
 === Ablation results
@@ -126,7 +126,7 @@ All results shown elsewhere in this thesis on the mathematics test set, except t
 
 === Overall comparison
 
-MathHash leads consistently across both splits (@test-alt-comparison). Base MathHash scores 97.54% on the original split, and 97.11% on `test_alt`, a difference that is not significant. The other MathHash variants do drop significantly: extraction blur scores drop by $1.51$ percentage points, aligned by $1.25$, and the 256 bit version by $0.64$. The non-MathHash algorithms stay level or improve. This causes the gap between the base MathHash version and the best non-MathHash algorithm (VisHash) to shrink from $3.35$ to $2.36$ percentage points. MathHash still has a statistically significant lead. 
+MathHash leads consistently across both splits (@test-alt-comparison). Base MathHash scores 97.54% on the original split, and 97.11% on `test_alt`, a difference that is not significant. The other MathHash variants do drop significantly: extraction blur scores drop by $1.51$ percentage points, aligned by $1.25$, and the 256 bit version by $0.64$. Most non-MathHash algorithms stay level or improve. Both aligned versions of PDQ drop significantly. This causes the gap between the base MathHash version and the best non-MathHash algorithm (VisHash) to shrink from $3.35$ to $2.36$ percentage points. MathHash still has a statistically significant lead. 
 
 #test-alt-comparison-table() <test-alt-comparison>
 
@@ -155,11 +155,11 @@ This shows that the performance of this algorithm can depend on the exact source
 
 == Content-adaptive hashing
 
-This ablation study showed that both the source data (see @alternate-test-set) and the transformation applied to the image (see the alignment step), have an effect on the performance of the different algorithms. However, the difference in performance for different transformations is much larger than the difference in performance for different source data.
+The ablation study showed that both the source data (see @alternate-test-set) and the transformation applied to the image (see the alignment step), have an effect on the performance of the different algorithms. However, the difference in performance for different transformations is much larger than the difference in performance for different source data.
 
 This leads us to ask whether it is possible to predict which algorithm will perform best on a given image. See @content-adaptive-hashing.
 
-We found that, while the increase in performance for this perfect oracle was statistically significant, it was also rather small. This means that, while it is theoretically possible to improve performance by selecting the best algorithm for each image, we suspect that in practice this would be very difficult to exploit, as errors in the prediction could nullify the performance gain. 
+We found that, while the increase in performance for this perfect oracle was statistically significant, it was also rather small. This means that, while it is theoretically possible to improve performance by selecting the best algorithm for each image, in practice this gain may be difficult to exploit, as errors in the prediction could nullify it. 
 
 #oracle-table(mrr-data.algorithms) <per-image-oracle>
 
@@ -201,7 +201,7 @@ If we exclude these edits (@hard-negative-pairwise-no-axis-labels), we can see t
 
 This demonstrates a significant limitation of MathHash: It struggles to distinguish figures where the axis labels of a figure are changed. We hypothesize that this is because the axis labels will fall into the same angular and radial bins, while resulting in very similar direction components, and thus very similar AROP vector descriptors. We suggest that future work can investigate adding a second-stage step (possibly using OCR) to MathHash, which could detect changes in the axis labels of a figure specifically (see @future-work-axis-labels).
 
-However, if we look at the results of the other modifications, we can see that MathHash performs very well on this measurement. 
+However, if we look at the results of the other modifications, we can see that MathHash performs very well on this measurement. It falls clearly behind VisHash and PDQ only on bar value or bin edits (92.53% vs 99.22% and 94.88% respectively).
 
 #hard-negative-pairwise-table(hard-negative-data, "All", [
   Pairwise differences in strict win rate for all edits. Cells show the row score minus the column score and its pointwise 95% paired bootstrap interval in percentage points. $dagger$ marks intervals that include zero.
