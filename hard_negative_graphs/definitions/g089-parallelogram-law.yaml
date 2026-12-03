@@ -1,0 +1,185 @@
+id: g089-parallelogram-law
+axes:
+  xlim:
+  - -1.65
+  - 3.75
+  ylim:
+  - -1.5
+  - 3.72
+  title: Parallelogram vector rule
+  xlabel: $x$
+  ylabel: $y$
+  mode: hidden
+  equal_aspect: true
+style:
+  size:
+  - 4.8
+  - 4.1
+  grid: false
+  grid_color: '#e7e7e7'
+layers:
+  u:
+    type: arrow
+    start:
+    - 0
+    - 0
+    end:
+    - 2.04
+    - 0.5
+    style:
+      color: '#a04e36'
+      linewidth: 2
+  v:
+    type: arrow
+    start:
+    - 0
+    - 0
+    end:
+    - 0.67
+    - 1.58
+    style:
+      color: '#47795e'
+      linewidth: 2
+  sum:
+    type: arrow
+    start:
+    - 0
+    - 0
+    end:
+    - 2.71
+    - 2.08
+    style:
+      color: '#815b91'
+      linewidth: 2
+  labels:
+    type: points
+    xy:
+    - - 1.4984
+      - 0.055
+    - - 0.0789
+      - 1.1386
+    - - 1.977
+      - 1.576
+    labels:
+    - $u$
+    - $v$
+    - $u+v$
+    style:
+      color: '#222222'
+      markersize: 0
+  parallelogram:
+    type: polyline
+    xy:
+    - - 2.04
+      - 0.5
+    - - 2.71
+      - 2.08
+    - - 0.67
+      - 1.58
+    - - 2.04
+      - 0.5
+    style:
+      color: '#777777'
+      linestyle: --
+variants:
+  modified-geometry:
+    kind: content
+    changes:
+      layers:
+        u:
+          end:
+          - 2.51
+          - 0.14
+        sum:
+          end:
+          - 3.18
+          - 1.72
+        labels:
+          xy:
+          - - 1.8321
+            - -0.2006
+          - - 0.0789
+            - 1.1386
+          - - 2.306
+            - 1.324
+        parallelogram:
+          xy:
+          - - 2.51
+            - 0.14
+          - - 3.18
+            - 1.72
+          - - 0.67
+            - 1.58
+          - - 2.51
+            - 0.14
+  alternate-measure:
+    kind: content
+    changes:
+      layers:
+        v:
+          end:
+          - 0.22
+          - 2.11
+        sum:
+          end:
+          - 2.26
+          - 2.61
+        labels:
+          xy:
+          - - 1.4984
+            - 0.055
+          - - -0.2226
+            - 1.4937
+          - - 1.662
+            - 1.947
+        parallelogram:
+          xy:
+          - - 2.04
+            - 0.5
+          - - 2.26
+            - 2.61
+          - - 0.22
+            - 2.11
+          - - 2.04
+            - 0.5
+  alternate-ink:
+    kind: visual
+    changes:
+      style:
+        background: '#fbfaf6'
+        axes_background: '#fbfaf6'
+        font_family: DejaVu Serif
+        font_size: 10.5
+        grid: true
+        grid_color: '#e6e1d8'
+        dpi: 135
+  fine-hatch:
+    kind: visual
+    changes:
+      style:
+        font_family: DejaVu Sans
+        font_size: 9
+        tick_direction: in
+        axis_width: 1.15
+        grid: true
+        grid_linestyle: ':'
+        grid_width: 0.45
+  print-texture:
+    kind: visual
+    changes:
+      style:
+        size:
+        - 5.4
+        - 4.1
+        dpi: 105
+        background: '#f4f0e8'
+        axes_background: '#faf8f3'
+        font_family: DejaVu Serif
+        font_size: 9.5
+        jpeg_quality: 92
+        blur: 0.15
+        margins:
+        - 0.17
+        - 0.17
+        - 0.04
+        - 0.1

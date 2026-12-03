@@ -1,0 +1,58 @@
+id: g176-logistic-growth-03
+axes:
+  xlim:
+  - 0
+  - 10
+  ylim:
+  - 0
+  - 10
+  title: Population with logistic growth
+  xlabel: Time (years)
+  ylabel: Population (thousands)
+  legend: false
+style:
+  grid: true
+layers:
+  model:
+    type: curve
+    domain:
+    - 0
+    - 10
+    y: 9/(1+exp(-0.3800*(t-4.1000)))
+    style:
+      color: '#236c78'
+      linewidth: 1.9
+      linestyle: '-'
+variants:
+  quantitative-change-a:
+    kind: content
+    changes:
+      layers:
+        model:
+          y: 9/(1+exp(-0.3800*(t-5.2000)))
+  quantitative-change-b:
+    kind: content
+    changes:
+      layers:
+        model:
+          y: 9/(1+exp(-0.2128*(t-4.1000)))
+  new-inks:
+    kind: visual
+    changes:
+      layers:
+        model:
+          style:
+            color: '#405995'
+  different-typesetting:
+    kind: visual
+    changes:
+      style:
+        font_family: DejaVu Serif
+        math_fontset: dejavuserif
+        font_size: 11
+      layers: {}
+  soft-focus:
+    kind: visual
+    changes:
+      style:
+        blur: 1.1

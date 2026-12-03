@@ -1,0 +1,95 @@
+id: g172-discrete-pmf-03
+axes:
+  xlim:
+  - -0.8
+  - 6.8
+  ylim:
+  - 0
+  - 0.55
+  title: Discrete probability masses
+  xlabel: Outcome
+  ylabel: Probability
+  xticks:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+style:
+  grid: true
+layers:
+  distribution:
+    type: bars
+    x:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    height:
+    - 0.12727273
+    - 0.21818182
+    - 0.07272727
+    - 0.03636364
+    - 0.16363636
+    - 0.23636364
+    - 0.14545454
+    width: 0.57
+    style:
+      facecolor: '#236c78'
+      edgecolor: '#35444d'
+      linewidth: 0.65
+variants:
+  quantitative-change-a:
+    kind: content
+    changes:
+      layers:
+        distribution:
+          height:
+          - 0.12727273
+          - 0.21818182
+          - 0.07272727
+          - 0.03636364
+          - 0.16363636
+          - 0.18136364
+          - 0.20045454
+  quantitative-change-b:
+    kind: content
+    changes:
+      layers:
+        distribution:
+          height:
+          - 0.12727273
+          - 0.21818182
+          - 0.07272727
+          - 0.09136364
+          - 0.16363636
+          - 0.18136364
+          - 0.14545454
+  new-inks:
+    kind: visual
+    changes:
+      layers:
+        distribution:
+          style:
+            facecolor: '#934948'
+  different-typesetting:
+    kind: visual
+    changes:
+      style:
+        font_family: DejaVu Serif
+        math_fontset: dejavuserif
+        font_size: 11
+      layers:
+        distribution:
+          style:
+            hatch: //
+  compressed-print:
+    kind: visual
+    changes:
+      style:
+        jpeg_quality: 36

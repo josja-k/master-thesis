@@ -1,0 +1,150 @@
+id: g107-reflection-axis
+axes:
+  xlim:
+  - -3.42
+  - 3.48
+  ylim:
+  - -3.25
+  - 3.55
+  title: Reflection across a line
+  xlabel: $x$
+  ylabel: $y$
+  mode: box
+  equal_aspect: true
+style:
+  size:
+  - 5
+  - 3.8
+  grid: true
+  grid_color: '#e7e7e7'
+layers:
+  axis:
+    type: polyline
+    xy:
+    - - -3.3939168
+      - 1.2005535
+    - - 3.3939168
+      - -1.2005535
+    style:
+      color: '#777777'
+      linestyle: --
+  shape:
+    type: polygon
+    xy:
+    - - -1.88
+      - 0.41
+    - - -0.52
+      - 2.11
+    - - 0.4
+      - 1.58
+    - - -0.56
+      - 0.06
+    style:
+      facecolor: '#e8edf0'
+      edgecolor: '#b07725'
+  image:
+    type: polyline
+    xy:
+    - - -1.7196419
+      - 0.8633261
+    - - -1.7310911
+      - -1.3137061
+    - - -0.6824639
+      - -1.4800821
+    - - -0.4731683
+      - 0.3054697
+    - - -1.7196419
+      - 0.8633261
+    style:
+      color: '#245a82'
+      linewidth: 2
+variants:
+  modified-geometry:
+    kind: content
+    changes:
+      layers:
+        axis:
+          xy:
+          - - -3.5971204
+            - -0.1439616
+          - - 3.5971204
+            - 0.1439616
+        image:
+          xy:
+          - - -1.8412222
+            - -0.5589283
+          - - -0.3497169
+            - -2.1448072
+          - - 0.5249859
+            - -1.5429808
+          - - -0.5534141
+            - -0.1045603
+          - - -1.8412222
+            - -0.5589283
+  alternate-measure:
+    kind: content
+    changes:
+      layers:
+        shape:
+          xy:
+          - - -1.31
+            - 0.02
+          - - 0.05
+            - 1.72
+          - - 0.97
+            - 1.19
+          - - 0.01
+            - -0.33
+        image:
+          xy:
+          - - -1.0311961
+            - 0.8081674
+          - - -1.0426454
+            - -1.3688647
+          - - 0.0059818
+            - -1.5352408
+          - - 0.2152774
+            - 0.2503111
+          - - -1.0311961
+            - 0.8081674
+  alternate-ink:
+    kind: visual
+    changes:
+      style:
+        background: '#fbfaf6'
+        axes_background: '#fbfaf6'
+        font_family: DejaVu Serif
+        font_size: 10.5
+        grid: true
+        grid_color: '#e6e1d8'
+        dpi: 135
+  fine-hatch:
+    kind: visual
+    changes:
+      style:
+        font_family: DejaVu Sans
+        font_size: 9
+        tick_direction: in
+        axis_width: 1.15
+        grid: true
+        grid_linestyle: ':'
+        grid_width: 0.45
+  print-texture:
+    kind: visual
+    changes:
+      style:
+        size:
+        - 5.4
+        - 4.1
+        dpi: 105
+        background: '#f4f0e8'
+        axes_background: '#faf8f3'
+        font_family: DejaVu Serif
+        font_size: 9.5
+        jpeg_quality: 92
+        blur: 0.15
+        margins:
+        - 0.17
+        - 0.17
+        - 0.04
+        - 0.1

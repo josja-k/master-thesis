@@ -1,0 +1,58 @@
+id: g157-cdf-02
+axes:
+  xlim:
+  - 0
+  - 10
+  ylim:
+  - 0
+  - 1.05
+  title: Logistic cumulative probability
+  xlabel: Threshold
+  ylabel: $P(X\leq x)$
+style:
+  grid: true
+layers:
+  cdf:
+    type: curve
+    domain:
+    - 0
+    - 10
+    y: 1/(1+exp(-(t-6.1000)/1.2500))
+    style:
+      color: '#805284'
+      linewidth: 1.9
+      linestyle: '-'
+variants:
+  quantitative-change-a:
+    kind: content
+    changes:
+      layers:
+        cdf:
+          y: 1/(1+exp(-(t-7.1000)/1.2500))
+  quantitative-change-b:
+    kind: content
+    changes:
+      layers:
+        cdf:
+          y: 1/(1+exp(-(t-6.1000)/0.7750))
+  new-inks:
+    kind: visual
+    changes:
+      layers:
+        cdf:
+          style:
+            color: '#934948'
+  different-typesetting:
+    kind: visual
+    changes:
+      style:
+        grid: false
+        grid_linestyle: ':'
+        grid_color: '#9eb1bd'
+        axis_width: 1.25
+      layers: {}
+  compressed-print:
+    kind: visual
+    changes:
+      style:
+        jpeg_quality: 36

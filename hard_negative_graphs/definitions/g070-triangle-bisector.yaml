@@ -1,0 +1,154 @@
+id: g070-triangle-bisector
+axes:
+  xlim:
+  - -3.42
+  - 3.48
+  ylim:
+  - -2.42
+  - 3.45
+  title: Angle bisector construction
+  xlabel: $x$
+  ylabel: $y$
+  mode: box
+  equal_aspect: true
+style:
+  size:
+  - 5
+  - 3.8
+  grid: true
+  grid_color: '#e7e7e7'
+layers:
+  triangle:
+    type: polygon
+    xy:
+    - - -2.45
+      - -1.15
+    - - 2.15
+      - -0.55
+    - - -0.42
+      - 2.38
+    style:
+      facecolor: '#f3eee4'
+      edgecolor: '#47795e'
+      linewidth: 1.7
+  construction:
+    type: polyline
+    xy:
+    - - -0.42
+      - 2.38
+    - - -0.0995912
+      - -0.8434249
+    style:
+      color: '#815b91'
+      linewidth: 1.5
+      linestyle: --
+  vertices:
+    type: points
+    xy:
+    - - -2.45
+      - -1.15
+    - - 2.15
+      - -0.55
+    - - -0.42
+      - 2.38
+    labels:
+    - $A$
+    - $B$
+    - $C$
+    style:
+      color: '#b07725'
+      markersize: 4
+variants:
+  modified-geometry:
+    kind: content
+    changes:
+      layers:
+        triangle:
+          xy:
+          - - -2.45
+            - -1.15
+          - - 2.15
+            - -0.55
+          - - 0.28
+            - 2.64
+        vertices:
+          xy:
+          - - -2.45
+            - -1.15
+          - - 2.15
+            - -0.55
+          - - 0.28
+            - 2.64
+        construction:
+          xy:
+          - - 0.28
+            - 2.64
+          - - 0.1174627
+            - -0.8151136
+  alternate-measure:
+    kind: content
+    changes:
+      layers:
+        triangle:
+          xy:
+          - - -2.45
+            - -1.15
+          - - 1.68
+            - 0.28
+          - - -0.42
+            - 2.38
+        vertices:
+          xy:
+          - - -2.45
+            - -1.15
+          - - 1.68
+            - 0.28
+          - - -0.42
+            - 2.38
+        construction:
+          xy:
+          - - -0.42
+            - 2.38
+          - - -0.0617788
+            - -0.3230856
+  alternate-ink:
+    kind: visual
+    changes:
+      style:
+        background: '#fbfaf6'
+        axes_background: '#fbfaf6'
+        font_family: DejaVu Serif
+        font_size: 10.5
+        grid: true
+        grid_color: '#e6e1d8'
+        dpi: 135
+  fine-hatch:
+    kind: visual
+    changes:
+      style:
+        font_family: DejaVu Sans
+        font_size: 9
+        tick_direction: in
+        axis_width: 1.15
+        grid: true
+        grid_linestyle: ':'
+        grid_width: 0.45
+  print-texture:
+    kind: visual
+    changes:
+      style:
+        size:
+        - 5.4
+        - 4.1
+        dpi: 105
+        background: '#f4f0e8'
+        axes_background: '#faf8f3'
+        font_family: DejaVu Serif
+        font_size: 9.5
+        jpeg_quality: 92
+        blur: 0.15
+        margins:
+        - 0.17
+        - 0.17
+        - 0.04
+        - 0.1

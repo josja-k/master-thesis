@@ -1,0 +1,144 @@
+id: g123-regular-polygon
+axes:
+  xlim:
+  - -3.42
+  - 3.48
+  ylim:
+  - -3.25
+  - 3.55
+  title: Regular polygon in a circle
+  xlabel: $x$
+  ylabel: $y$
+  mode: box
+  equal_aspect: true
+style:
+  size:
+  - 4.8
+  - 4.1
+  grid: false
+  grid_color: '#e7e7e7'
+layers:
+  circle:
+    type: curve
+    domain:
+    - 0
+    - 6.283185307179586
+    x: 1.76*cos(t)
+    y: 1.76*sin(t)
+    style:
+      color: '#245a82'
+      linewidth: 1.7
+  hexagon:
+    type: polygon
+    xy:
+    - - 1.6914576
+      - -0.4863859
+    - - 1.5399679
+      - 0.8521143
+    - - 0.4863859
+      - 1.6914576
+    - - -0.8521143
+      - 1.5399679
+    - - -1.6914576
+      - 0.4863859
+    - - -1.5399679
+      - -0.8521143
+    - - -0.4863859
+      - -1.6914576
+    - - 0.8521143
+      - -1.5399679
+    style:
+      facecolor: '#f0e9df'
+      edgecolor: '#a04e36'
+      hatch: //
+variants:
+  modified-geometry:
+    kind: content
+    changes:
+      layers:
+        circle:
+          x: 2.24*cos(t)
+          y: 2.24*sin(t)
+        hexagon:
+          xy:
+          - - 2.1527642
+            - -0.6190367
+          - - 1.9599592
+            - 1.0845091
+          - - 0.6190367
+            - 2.1527642
+          - - -1.0845091
+            - 1.9599592
+          - - -2.1527642
+            - 0.6190367
+          - - -1.9599592
+            - -1.0845091
+          - - -0.6190367
+            - -2.1527642
+          - - 1.0845091
+            - -1.9599592
+  alternate-measure:
+    kind: content
+    changes:
+      layers:
+        hexagon:
+          xy:
+          - - 1.6914576
+            - -0.4863859
+          - - 1.6083745
+            - 0.7146547
+          - - 0.7727152
+            - 1.5813005
+          - - -0.4245062
+            - 1.7080382
+          - - -1.4230964
+            - 1.0355658
+          - - -1.755804
+            - -0.1214593
+          - - -1.2669514
+            - -1.2216523
+          - - -0.1852781
+            - -1.7502206
+          - - 0.9830888
+            - -1.4598412
+  alternate-ink:
+    kind: visual
+    changes:
+      style:
+        background: '#fbfaf6'
+        axes_background: '#fbfaf6'
+        font_family: DejaVu Serif
+        font_size: 10.5
+        grid: true
+        grid_color: '#e6e1d8'
+        dpi: 135
+  fine-hatch:
+    kind: visual
+    changes:
+      style:
+        font_family: DejaVu Sans
+        font_size: 9
+        tick_direction: in
+        axis_width: 1.15
+        grid: true
+        grid_linestyle: ':'
+        grid_width: 0.45
+  print-texture:
+    kind: visual
+    changes:
+      style:
+        size:
+        - 5.4
+        - 4.1
+        dpi: 105
+        background: '#f4f0e8'
+        axes_background: '#faf8f3'
+        font_family: DejaVu Serif
+        font_size: 9.5
+        jpeg_quality: 92
+        blur: 0.15
+        margins:
+        - 0.17
+        - 0.17
+        - 0.04
+        - 0.1

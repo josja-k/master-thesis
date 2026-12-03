@@ -1,0 +1,130 @@
+id: g103-hyperbola-branches
+axes:
+  xlim:
+  - -3.42
+  - 3.48
+  ylim:
+  - -3.25
+  - 3.55
+  title: Branches of a hyperbola
+  xlabel: $x$
+  ylabel: $y$
+  mode: box
+  equal_aspect: true
+style:
+  size:
+  - 5
+  - 3.8
+  grid: true
+  grid_color: '#e7e7e7'
+layers:
+  upper:
+    type: curve
+    domain:
+    - -3.2
+    - 3.2
+    x: t
+    y: sqrt(1.4**2+(0.56*t)**2)
+    style:
+      color: '#245a82'
+      linewidth: 1.8
+  lower:
+    type: curve
+    domain:
+    - -3.2
+    - 3.2
+    x: t
+    y: -sqrt(1.4**2+(0.56*t)**2)
+    style:
+      color: '#245a82'
+      linewidth: 1.8
+  asymptotes:
+    type: polyline
+    xy:
+    - - -3.4
+      - -1.904
+    - - 3.4
+      - 1.904
+    style:
+      color: '#a04e36'
+      linestyle: --
+  other-asymptote:
+    type: polyline
+    xy:
+    - - -3.4
+      - 1.904
+    - - 3.4
+      - -1.904
+    style:
+      color: '#a04e36'
+      linestyle: --
+variants:
+  modified-geometry:
+    kind: content
+    changes:
+      layers:
+        upper:
+          y: sqrt(1.98**2+(0.56*t)**2)
+        lower:
+          y: -sqrt(1.98**2+(0.56*t)**2)
+  alternate-measure:
+    kind: content
+    changes:
+      layers:
+        upper:
+          y: sqrt(1.4**2+(0.3472*t)**2)
+        lower:
+          y: -sqrt(1.4**2+(0.3472*t)**2)
+        asymptotes:
+          xy:
+          - - -3.4
+            - -1.18048
+          - - 3.4
+            - 1.18048
+        other-asymptote:
+          xy:
+          - - -3.4
+            - 1.18048
+          - - 3.4
+            - -1.18048
+  alternate-ink:
+    kind: visual
+    changes:
+      style:
+        background: '#fbfaf6'
+        axes_background: '#fbfaf6'
+        font_family: DejaVu Serif
+        font_size: 10.5
+        grid: true
+        grid_color: '#e6e1d8'
+        dpi: 135
+  fine-hatch:
+    kind: visual
+    changes:
+      style:
+        font_family: DejaVu Sans
+        font_size: 9
+        tick_direction: in
+        axis_width: 1.15
+        grid: true
+        grid_linestyle: ':'
+        grid_width: 0.45
+  print-texture:
+    kind: visual
+    changes:
+      style:
+        size:
+        - 5.4
+        - 4.1
+        dpi: 105
+        background: '#f4f0e8'
+        axes_background: '#faf8f3'
+        font_family: DejaVu Serif
+        font_size: 9.5
+        jpeg_quality: 92
+        blur: 0.15
+        margins:
+        - 0.17
+        - 0.17
+        - 0.04
+        - 0.1

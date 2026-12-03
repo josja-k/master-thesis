@@ -1,0 +1,58 @@
+id: g191-exponential-decay-04
+axes:
+  xlim:
+  - 0
+  - 10
+  ylim:
+  - 0
+  - 10
+  title: Exponential concentration decay
+  xlabel: Time (hours)
+  ylabel: Concentration (mg/L)
+  legend: false
+style:
+  grid: true
+layers:
+  model:
+    type: curve
+    domain:
+    - 0
+    - 10
+    y: 6.4000*exp(-0.2400*t)
+    style:
+      color: '#405995'
+      linewidth: 1.9
+      linestyle: '-'
+variants:
+  quantitative-change-a:
+    kind: content
+    changes:
+      layers:
+        model:
+          y: 7.4500*exp(-0.2400*t)
+  quantitative-change-b:
+    kind: content
+    changes:
+      layers:
+        model:
+          y: 6.4000*exp(-0.4080*t)
+  new-inks:
+    kind: visual
+    changes:
+      layers:
+        model:
+          style:
+            color: '#934948'
+  different-typesetting:
+    kind: visual
+    changes:
+      style:
+        tick_direction: in
+        axis_width: 1.3
+        font_size: 9
+      layers: {}
+  soft-focus:
+    kind: visual
+    changes:
+      style:
+        blur: 1.1

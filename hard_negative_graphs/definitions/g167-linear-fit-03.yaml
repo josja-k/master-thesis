@@ -1,0 +1,122 @@
+id: g167-linear-fit-03
+axes:
+  xlim:
+  - 0
+  - 10
+  ylim:
+  - -0.8
+  - 11.5
+  title: Linear reference and observations
+  xlabel: Predictor
+  ylabel: Response
+  legend: true
+style:
+  grid: true
+layers:
+  observations:
+    type: points
+    xy:
+    - - 1.28837
+      - 3.37908
+    - - 1.7763
+      - 3.60982
+    - - 2.19956
+      - 3.18024
+    - - 2.8127
+      - 3.42311
+    - - 2.9001
+      - 3.81669
+    - - 3.07878
+      - 2.68732
+    - - 3.14869
+      - 3.58865
+    - - 3.95346
+      - 4.35806
+    - - 4.13322
+      - 2.94209
+    - - 6.50583
+      - 3.59719
+    - - 7.11571
+      - 4.80077
+    - - 8.7378
+      - 4.7414
+    label: Observations
+    style:
+      color: '#236c78'
+      marker: o
+      markersize: 5
+  model:
+    type: curve
+    domain:
+    - 0
+    - 10
+    y: (2.4000)+(0.32)*t+(0)*t**2
+    label: Reference model
+    style:
+      color: '#ad4b4f'
+      linewidth: 1.9
+      linestyle: --
+variants:
+  quantitative-change-a:
+    kind: content
+    changes:
+      layers:
+        model:
+          y: (3.3500)+(0.32)*t+(0)*t**2
+  quantitative-change-b:
+    kind: content
+    changes:
+      layers:
+        observations:
+          xy:
+          - - 1.28837
+            - 3.37908
+          - - 1.7763
+            - 3.60982
+          - - 2.19956
+            - 3.18024
+          - - 2.8127
+            - 3.42311
+          - - 2.9001
+            - 3.81669
+          - - 3.07878
+            - 2.68732
+          - - 3.14869
+            - 4.80865
+          - - 3.95346
+            - 4.35806
+          - - 4.13322
+            - 2.94209
+          - - 6.50583
+            - 3.59719
+          - - 7.11571
+            - 4.80077
+          - - 8.7378
+            - 4.7414
+  new-inks:
+    kind: visual
+    changes:
+      layers:
+        observations:
+          style:
+            color: '#934948'
+        model:
+          style:
+            color: '#276684'
+  different-typesetting:
+    kind: visual
+    changes:
+      style:
+        tick_direction: in
+        axis_width: 1.3
+        font_size: 9
+      layers:
+        observations:
+          style:
+            markersize: 6.3
+            markeredgewidth: 1.2
+  compressed-print:
+    kind: visual
+    changes:
+      style:
+        jpeg_quality: 36

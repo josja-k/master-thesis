@@ -1,0 +1,353 @@
+{
+  "source_report": "results/noblur-benchmark-test-alt/comparison.json",
+  "images_per_split": 600,
+  "resamples": 10000,
+  "confidence": 0.95,
+  "algorithms": [
+    {
+      "id": "math_hash",
+      "label": "MathHash",
+      "detail": "432 bit, no extraction blur",
+      "metrics": {
+        "MRR": {
+          "original": 0.9754340189569692,
+          "test_alt": 0.9710546268540605,
+          "difference": -0.004379392102908719,
+          "original_ci_lower": 0.9720555052039819,
+          "original_ci_upper": 0.9785198691695414,
+          "alt_ci_lower": 0.9672136306579074,
+          "alt_ci_upper": 0.9745625308189396,
+          "difference_ci_lower": -0.009251357217345912,
+          "difference_ci_upper": 0.0004991840552465021
+        },
+        "Recall@5": {
+          "original": 0.9855020202020205,
+          "test_alt": 0.9830666666666669,
+          "difference": -0.0024353535353536238,
+          "original_ci_lower": 0.9830555303030316,
+          "original_ci_upper": 0.9877768181818196,
+          "alt_ci_lower": 0.9800535353535378,
+          "alt_ci_upper": 0.9856889141414162,
+          "difference_ci_lower": -0.006146590909090862,
+          "difference_ci_upper": 0.001142474747475674
+        }
+      }
+    },
+    {
+      "id": "math_hash_blur",
+      "label": "MathHash",
+      "detail": "432 bit, with extraction blur",
+      "metrics": {
+        "MRR": {
+          "original": 0.9827719462059392,
+          "test_alt": 0.9676696571904831,
+          "difference": -0.015102289015456072,
+          "original_ci_lower": 0.9805876207911024,
+          "original_ci_upper": 0.9847244666602215,
+          "alt_ci_lower": 0.9628218765921085,
+          "alt_ci_upper": 0.972047077719108,
+          "difference_ci_lower": -0.020372210348149816,
+          "difference_ci_upper": -0.010252516823795394
+        },
+        "Recall@5": {
+          "original": 0.9911555555555558,
+          "test_alt": 0.9814818181818183,
+          "difference": -0.009673737373737445,
+          "original_ci_lower": 0.9897585858585881,
+          "original_ci_upper": 0.9924242424242444,
+          "alt_ci_lower": 0.9784484595959609,
+          "alt_ci_upper": 0.9842636616161634,
+          "difference_ci_lower": -0.01303459595959583,
+          "difference_ci_upper": -0.006534318181817792
+        }
+      }
+    },
+    {
+      "id": "math_hash_256",
+      "label": "MathHash",
+      "detail": "256 bit, no extraction blur",
+      "metrics": {
+        "MRR": {
+          "original": 0.9749281946932978,
+          "test_alt": 0.9685273006962825,
+          "difference": -0.006400893997015378,
+          "original_ci_lower": 0.9709925453044616,
+          "original_ci_upper": 0.9784913045586606,
+          "alt_ci_lower": 0.9645817361917566,
+          "alt_ci_upper": 0.9722490553081794,
+          "difference_ci_lower": -0.011765828738849776,
+          "difference_ci_upper": -0.0009525033408013446
+        },
+        "Recall@5": {
+          "original": 0.9865575757575761,
+          "test_alt": 0.9847111111111114,
+          "difference": -0.0018464646464646517,
+          "original_ci_lower": 0.9839161111111129,
+          "original_ci_upper": 0.9889738383838393,
+          "alt_ci_lower": 0.9822151262626283,
+          "alt_ci_upper": 0.9869959595959615,
+          "difference_ci_lower": -0.0053506313131309845,
+          "difference_ci_upper": 0.0016565909090920507
+        }
+      }
+    },
+    {
+      "id": "math_hash_aligned",
+      "label": "MathHash",
+      "detail": "432 bit, aligned, with extraction blur",
+      "metrics": {
+        "MRR": {
+          "original": 0.9716582113115214,
+          "test_alt": 0.9591172630993966,
+          "difference": -0.012540948212124814,
+          "original_ci_lower": 0.9672343715590231,
+          "original_ci_upper": 0.9757173767187051,
+          "alt_ci_lower": 0.9534908111548004,
+          "alt_ci_upper": 0.9641861552917736,
+          "difference_ci_lower": -0.019393273050532234,
+          "difference_ci_upper": -0.006003439263617431
+        },
+        "Recall@5": {
+          "original": 0.9815888888888893,
+          "test_alt": 0.9734000000000003,
+          "difference": -0.008188888888889023,
+          "original_ci_lower": 0.977959494949497,
+          "original_ci_upper": 0.9848849242424262,
+          "alt_ci_lower": 0.9693038888888914,
+          "alt_ci_upper": 0.9771204545454564,
+          "difference_ci_lower": -0.013514166666666308,
+          "difference_ci_upper": -0.0029979040404035802
+        }
+      }
+    },
+    {
+      "id": "ahash",
+      "label": "aHash",
+      "detail": "",
+      "metrics": {
+        "MRR": {
+          "original": 0.8170264810500021,
+          "test_alt": 0.8377594504291748,
+          "difference": 0.020732969379172683,
+          "original_ci_lower": 0.808492566674873,
+          "original_ci_upper": 0.8251340749735144,
+          "alt_ci_lower": 0.8315604593191511,
+          "alt_ci_upper": 0.8435560928288518,
+          "difference_ci_lower": 0.010739164669590621,
+          "difference_ci_upper": 0.030800818560489107
+        },
+        "Recall@5": {
+          "original": 0.8556979797979801,
+          "test_alt": 0.8739212121212123,
+          "difference": 0.018223232323232197,
+          "original_ci_lower": 0.8505918434343411,
+          "original_ci_upper": 0.860528358585858,
+          "alt_ci_lower": 0.8699574494949482,
+          "alt_ci_upper": 0.8778747979797957,
+          "difference_ci_lower": 0.01199088383838283,
+          "difference_ci_upper": 0.02467881313131406
+        }
+      }
+    },
+    {
+      "id": "dhash",
+      "label": "dHash",
+      "detail": "",
+      "metrics": {
+        "MRR": {
+          "original": 0.8784514968450192,
+          "test_alt": 0.8815848783899408,
+          "difference": 0.0031333815449215985,
+          "original_ci_lower": 0.873560360148873,
+          "original_ci_upper": 0.8830815332666577,
+          "alt_ci_lower": 0.8764857046711122,
+          "alt_ci_upper": 0.8863394102709721,
+          "difference_ci_lower": -0.0038068297150525843,
+          "difference_ci_upper": 0.010017752295466127
+        },
+        "Recall@5": {
+          "original": 0.902867676767677,
+          "test_alt": 0.9104101010101014,
+          "difference": 0.007542424242424461,
+          "original_ci_lower": 0.8993206818181826,
+          "original_ci_upper": 0.9063122222222225,
+          "alt_ci_lower": 0.9072514141414132,
+          "alt_ci_upper": 0.9135434848484842,
+          "difference_ci_lower": 0.002836313131311505,
+          "difference_ci_upper": 0.012234419191919223
+        }
+      }
+    },
+    {
+      "id": "phash",
+      "label": "pHash",
+      "detail": "",
+      "metrics": {
+        "MRR": {
+          "original": 0.9305737237948546,
+          "test_alt": 0.9401632368789598,
+          "difference": 0.009589513084105161,
+          "original_ci_lower": 0.9243043408819007,
+          "original_ci_upper": 0.9364870539600848,
+          "alt_ci_lower": 0.9359273931095954,
+          "alt_ci_upper": 0.9442066706086911,
+          "difference_ci_lower": 0.002220528742788657,
+          "difference_ci_upper": 0.01710047136245551
+        },
+        "Recall@5": {
+          "original": 0.9552363636363642,
+          "test_alt": 0.9643252525252529,
+          "difference": 0.009088888888888702,
+          "original_ci_lower": 0.9500877525252546,
+          "original_ci_upper": 0.9599304040404076,
+          "alt_ci_lower": 0.9611140656565684,
+          "alt_ci_upper": 0.9672950505050536,
+          "difference_ci_lower": 0.003423055555553219,
+          "difference_ci_upper": 0.015024393939394169
+        }
+      }
+    },
+    {
+      "id": "pdq",
+      "label": "PDQ",
+      "detail": "",
+      "metrics": {
+        "MRR": {
+          "original": 0.9335218533930978,
+          "test_alt": 0.9384324619316903,
+          "difference": 0.004910608538592487,
+          "original_ci_lower": 0.9308406017581404,
+          "original_ci_upper": 0.9360120883573145,
+          "alt_ci_lower": 0.9364608792447979,
+          "alt_ci_upper": 0.9402714991770896,
+          "difference_ci_lower": 0.001802278552627057,
+          "difference_ci_upper": 0.008187670284015697
+        },
+        "Recall@5": {
+          "original": 0.9438848484848488,
+          "test_alt": 0.9487565656565661,
+          "difference": 0.004871717171717305,
+          "original_ci_lower": 0.9415060353535355,
+          "original_ci_upper": 0.9460677272727278,
+          "alt_ci_lower": 0.947112070707071,
+          "alt_ci_upper": 0.9504222474747468,
+          "difference_ci_lower": 0.00207267676767694,
+          "difference_ci_upper": 0.007720227272726329
+        }
+      }
+    },
+    {
+      "id": "PDQ_aligned",
+      "label": "PDQ",
+      "detail": "MathHash, alignment",
+      "metrics": {
+        "MRR": {
+          "original": 0.9262679817767795,
+          "test_alt": 0.9161463744744917,
+          "difference": -0.010121607302287838,
+          "original_ci_lower": 0.9202652519575453,
+          "original_ci_upper": 0.9318754029567758,
+          "alt_ci_lower": 0.9100478238325279,
+          "alt_ci_upper": 0.9218998781643184,
+          "difference_ci_lower": -0.01855880247283486,
+          "difference_ci_upper": -0.0017786907524376492
+        },
+        "Recall@5": {
+          "original": 0.9394303030303034,
+          "test_alt": 0.9338323232323236,
+          "difference": -0.005597979797979824,
+          "original_ci_lower": 0.9338259848484861,
+          "original_ci_upper": 0.9445354797979798,
+          "alt_ci_lower": 0.928316136363636,
+          "alt_ci_upper": 0.9390808585858594,
+          "difference_ci_lower": -0.013173939393938995,
+          "difference_ci_upper": 0.001980934343434297
+        }
+      }
+    },
+    {
+      "id": "PDQ_vishash_aligned",
+      "label": "PDQ",
+      "detail": "VisHash, crop",
+      "metrics": {
+        "MRR": {
+          "original": 0.9369168046631083,
+          "test_alt": 0.9199168498919783,
+          "difference": -0.016999954771130033,
+          "original_ci_lower": 0.9306802160101807,
+          "original_ci_upper": 0.942884355299857,
+          "alt_ci_lower": 0.9123842977783216,
+          "alt_ci_upper": 0.9271801400384541,
+          "difference_ci_lower": -0.026558754026597683,
+          "difference_ci_upper": -0.00736541861387694
+        },
+        "Recall@5": {
+          "original": 0.9481979797979802,
+          "test_alt": 0.9336565656565661,
+          "difference": -0.014541414141414077,
+          "original_ci_lower": 0.942282828282829,
+          "original_ci_upper": 0.9538688636363623,
+          "alt_ci_lower": 0.9264151262626258,
+          "alt_ci_upper": 0.9406780050505056,
+          "difference_ci_lower": -0.0237850757575751,
+          "difference_ci_upper": -0.005326262626261546
+        }
+      }
+    },
+    {
+      "id": "vishash",
+      "label": "VisHash",
+      "detail": "",
+      "metrics": {
+        "MRR": {
+          "original": 0.941921264339657,
+          "test_alt": 0.9474557039871446,
+          "difference": 0.005534439647487677,
+          "original_ci_lower": 0.9365433139726324,
+          "original_ci_upper": 0.9468378368012348,
+          "alt_ci_lower": 0.9421959033364838,
+          "alt_ci_upper": 0.9524344315113596,
+          "difference_ci_lower": -0.0016505920351364228,
+          "difference_ci_upper": 0.012813060524544059
+        },
+        "Recall@5": {
+          "original": 0.952116161616162,
+          "test_alt": 0.9609181818181821,
+          "difference": 0.008802020202020144,
+          "original_ci_lower": 0.947058181818182,
+          "original_ci_upper": 0.9568132575757585,
+          "alt_ci_lower": 0.9560999747474762,
+          "alt_ci_upper": 0.9655788131313158,
+          "difference_ci_lower": 0.0020727272727282227,
+          "difference_ci_upper": 0.015653080808081907
+        }
+      }
+    }
+  ],
+  "books": {
+    "original": {
+      "Algebra and Trigonometry": 159,
+      "Introductory Business Statistics with Interactive Spreadsheets - 1st Canadian Edition": 2,
+      "Precalculus: An Investigation of Functions": 159,
+      "Tea Time Linear Algebra Explorations in Mathematics - 2nd Edition": 5,
+      "Geometry with an Introduction to Cosmic Topology": 163,
+      "Notes on Diffy Qs: Differential Equations for Engineers": 112
+    },
+    "test_alt": {
+      "Random: Probability, Mathematical Statistics, Stochastic Processes": 85,
+      "The Ordinary Differential Equations Project, 2026 HTML edition": 50,
+      "Discrete Mathematics: An Open Introduction, 3rd Edition": 13,
+      "University Physics Volume 2, OpenStax CC BY edition (2024 source snapshot)": 32,
+      "Prealgebra 2e, OpenStax CC BY source snapshot (2024)": 17,
+      "Learning Statistics with Python (Navarro and Weed)": 68,
+      "Euclidean Plane and Its Relatives (Petrunin)": 79,
+      "Intermediate Algebra 2e, OpenStax CC BY source snapshot (2024)": 71,
+      "A First Course in Complex Analysis, version 1.6": 13,
+      "University Physics Volume 3, OpenStax CC BY edition (2024 source snapshot)": 39,
+      "Learning Statistics with R, HTML edition 0.7.1": 53,
+      "Complex Analysis (Howell and Mathews)": 41,
+      "University Physics Volume 1, OpenStax CC BY edition (2024 source snapshot)": 31,
+      "Mechanics Map": 8
+    }
+  }
+}

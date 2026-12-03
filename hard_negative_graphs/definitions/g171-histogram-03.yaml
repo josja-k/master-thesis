@@ -1,0 +1,87 @@
+id: g171-histogram-03
+axes:
+  xlim:
+  - 0
+  - 7
+  ylim:
+  - 0
+  - 17
+  title: Measured frequencies by bin
+  xlabel: Measurement
+  ylabel: Frequency
+style:
+  grid: false
+layers:
+  distribution:
+    type: bars
+    x:
+    - 0.5
+    - 1.5
+    - 2.5
+    - 3.5
+    - 4.5
+    - 5.5
+    - 6.5
+    height:
+    - 7
+    - 12
+    - 4
+    - 2
+    - 9
+    - 13
+    - 8
+    width: 1
+    style:
+      facecolor: '#236c78'
+      edgecolor: '#35444d'
+      linewidth: 0.65
+variants:
+  quantitative-change-a:
+    kind: content
+    changes:
+      layers:
+        distribution:
+          height:
+          - 7
+          - 12
+          - 4
+          - 2
+          - 9
+          - 10
+          - 11
+  quantitative-change-b:
+    kind: content
+    changes:
+      layers:
+        distribution:
+          height:
+          - 7
+          - 12
+          - 4
+          - 5
+          - 9
+          - 10
+          - 8
+  new-inks:
+    kind: visual
+    changes:
+      layers:
+        distribution:
+          style:
+            facecolor: '#405995'
+  different-typesetting:
+    kind: visual
+    changes:
+      style:
+        tick_direction: in
+        axis_width: 1.3
+        font_size: 9
+      layers:
+        distribution:
+          style:
+            hatch: //
+  soft-focus:
+    kind: visual
+    changes:
+      style:
+        blur: 1.1

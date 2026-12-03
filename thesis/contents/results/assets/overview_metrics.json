@@ -1,0 +1,2288 @@
+{
+  "test": [
+    {
+      "dataset": "math",
+      "split": "test_alt",
+      "label": "maths",
+      "source_report": "results/noblur-benchmark-test-alt/01_math_test_alt/mrr_ci_no_colour_inversion.json",
+      "algorithms": [
+        {
+          "id": "math_hash",
+          "label": "MathHash",
+          "detail": "432 bit, no extraction blur",
+          "metrics": {
+            "MRR": {
+              "weighted": {
+                "estimate": 0.9710546268540615,
+                "ci_lower": 0.9672136306579074,
+                "ci_upper": 0.9745625308189396
+              },
+              "unweighted": 0.9617657773194053
+            },
+            "Recall@5": {
+              "weighted": {
+                "estimate": 0.9830666666666688,
+                "ci_lower": 0.9800535353535378,
+                "ci_upper": 0.9856889141414162
+              },
+              "unweighted": 0.9759210526315789
+            }
+          }
+        },
+        {
+          "id": "math_hash_blur",
+          "label": "MathHash",
+          "detail": "432 bit, with extraction blur",
+          "metrics": {
+            "MRR": {
+              "weighted": {
+                "estimate": 0.9676696571904849,
+                "ci_lower": 0.9628218765921085,
+                "ci_upper": 0.972047077719108
+              },
+              "unweighted": 0.9581816597533904
+            },
+            "Recall@5": {
+              "weighted": {
+                "estimate": 0.98148181818182,
+                "ci_lower": 0.9784484595959609,
+                "ci_upper": 0.9842636616161634
+              },
+              "unweighted": 0.9743859649122807
+            }
+          }
+        },
+        {
+          "id": "math_hash_256",
+          "label": "MathHash",
+          "detail": "256 bit, no extraction blur",
+          "metrics": {
+            "MRR": {
+              "weighted": {
+                "estimate": 0.968527300696285,
+                "ci_lower": 0.9645817361917566,
+                "ci_upper": 0.9722490553081794
+              },
+              "unweighted": 0.9588474154099461
+            },
+            "Recall@5": {
+              "weighted": {
+                "estimate": 0.9847111111111133,
+                "ci_lower": 0.9822151262626283,
+                "ci_upper": 0.9869959595959615
+              },
+              "unweighted": 0.9775438596491228
+            }
+          }
+        },
+        {
+          "id": "math_hash_aligned",
+          "label": "MathHash",
+          "detail": "432 bit, aligned, with extraction blur",
+          "metrics": {
+            "MRR": {
+              "weighted": {
+                "estimate": 0.9591172630993972,
+                "ci_lower": 0.9534908111548004,
+                "ci_upper": 0.9641861552917736
+              },
+              "unweighted": 0.9469878382794339
+            },
+            "Recall@5": {
+              "weighted": {
+                "estimate": 0.9734000000000016,
+                "ci_lower": 0.9693038888888914,
+                "ci_upper": 0.9771204545454564
+              },
+              "unweighted": 0.9642982456140351
+            }
+          }
+        },
+        {
+          "id": "ahash",
+          "label": "aHash",
+          "detail": "",
+          "metrics": {
+            "MRR": {
+              "weighted": {
+                "estimate": 0.8377594504291747,
+                "ci_lower": 0.8315604593191511,
+                "ci_upper": 0.8435560928288518
+              },
+              "unweighted": 0.7794692895465553
+            },
+            "Recall@5": {
+              "weighted": {
+                "estimate": 0.8739212121212101,
+                "ci_lower": 0.8699574494949482,
+                "ci_upper": 0.8778747979797957
+              },
+              "unweighted": 0.8177192982456141
+            }
+          }
+        },
+        {
+          "id": "dhash",
+          "label": "dHash",
+          "detail": "",
+          "metrics": {
+            "MRR": {
+              "weighted": {
+                "estimate": 0.88158487838994,
+                "ci_lower": 0.8764857046711122,
+                "ci_upper": 0.8863394102709721
+              },
+              "unweighted": 0.8137067896850328
+            },
+            "Recall@5": {
+              "weighted": {
+                "estimate": 0.9104101010101001,
+                "ci_lower": 0.9072514141414132,
+                "ci_upper": 0.9135434848484842
+              },
+              "unweighted": 0.8507456140350877
+            }
+          }
+        },
+        {
+          "id": "phash",
+          "label": "pHash",
+          "detail": "",
+          "metrics": {
+            "MRR": {
+              "weighted": {
+                "estimate": 0.9401632368789594,
+                "ci_lower": 0.9359273931095954,
+                "ci_upper": 0.9442066706086911
+              },
+              "unweighted": 0.9082112625819742
+            },
+            "Recall@5": {
+              "weighted": {
+                "estimate": 0.9643252525252552,
+                "ci_lower": 0.9611140656565684,
+                "ci_upper": 0.9672950505050536
+              },
+              "unweighted": 0.9312280701754386
+            }
+          }
+        },
+        {
+          "id": "pdq",
+          "label": "PDQ",
+          "detail": "",
+          "metrics": {
+            "MRR": {
+              "weighted": {
+                "estimate": 0.9384324619316898,
+                "ci_lower": 0.9364608792447979,
+                "ci_upper": 0.9402714991770896
+              },
+              "unweighted": 0.8881974506334371
+            },
+            "Recall@5": {
+              "weighted": {
+                "estimate": 0.9487565656565662,
+                "ci_lower": 0.947112070707071,
+                "ci_upper": 0.9504222474747468
+              },
+              "unweighted": 0.9006578947368421
+            }
+          }
+        },
+        {
+          "id": "PDQ_aligned",
+          "label": "PDQ",
+          "detail": "MathHash, alignment",
+          "metrics": {
+            "MRR": {
+              "weighted": {
+                "estimate": 0.9161463744744928,
+                "ci_lower": 0.9100478238325279,
+                "ci_upper": 0.9218998781643184
+              },
+              "unweighted": 0.8857196991226688
+            },
+            "Recall@5": {
+              "weighted": {
+                "estimate": 0.9338323232323236,
+                "ci_lower": 0.928316136363636,
+                "ci_upper": 0.9390808585858594
+              },
+              "unweighted": 0.9018859649122807
+            }
+          }
+        },
+        {
+          "id": "PDQ_vishash_aligned",
+          "label": "PDQ",
+          "detail": "VisHash, crop",
+          "metrics": {
+            "MRR": {
+              "weighted": {
+                "estimate": 0.9199168498919785,
+                "ci_lower": 0.9123842977783216,
+                "ci_upper": 0.9271801400384541
+              },
+              "unweighted": 0.8870598672404392
+            },
+            "Recall@5": {
+              "weighted": {
+                "estimate": 0.9336565656565655,
+                "ci_lower": 0.9264151262626258,
+                "ci_upper": 0.9406780050505056
+              },
+              "unweighted": 0.9005701754385965
+            }
+          }
+        },
+        {
+          "id": "vishash",
+          "label": "VisHash",
+          "detail": "",
+          "metrics": {
+            "MRR": {
+              "weighted": {
+                "estimate": 0.9474557039871454,
+                "ci_lower": 0.9421959033364838,
+                "ci_upper": 0.9524344315113596
+              },
+              "unweighted": 0.9106478220227228
+            },
+            "Recall@5": {
+              "weighted": {
+                "estimate": 0.9609181818181837,
+                "ci_lower": 0.9560999747474762,
+                "ci_upper": 0.9655788131313158
+              },
+              "unweighted": 0.9264473684210527
+            }
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "flickr",
+      "split": "test",
+      "label": "photographs",
+      "source_report": "results/noblur-benchmark-test/01_flickr_test/mrr_ci_no_colour_inversion.json",
+      "algorithms": [
+        {
+          "id": "math_hash",
+          "label": "MathHash",
+          "detail": "432 bit, no extraction blur",
+          "metrics": {
+            "MRR": {
+              "weighted": {
+                "estimate": 0.9876334746113719,
+                "ci_lower": 0.9840723050459543,
+                "ci_upper": 0.9906031318004351
+              },
+              "unweighted": 0.9778439074528021
+            },
+            "Recall@5": {
+              "weighted": {
+                "estimate": 0.9919242424242432,
+                "ci_lower": 0.9888191161616163,
+                "ci_upper": 0.9944727525252532
+              },
+              "unweighted": 0.9853070175438596
+            }
+          }
+        },
+        {
+          "id": "math_hash_blur",
+          "label": "MathHash",
+          "detail": "432 bit, with extraction blur",
+          "metrics": {
+            "MRR": {
+              "weighted": {
+                "estimate": 0.9867771340323748,
+                "ci_lower": 0.9838811007641142,
+                "ci_upper": 0.9894328723480948
+              },
+              "unweighted": 0.9784916473746876
+            },
+            "Recall@5": {
+              "weighted": {
+                "estimate": 0.9916010101010103,
+                "ci_lower": 0.989180757575759,
+                "ci_upper": 0.9937525757575761
+              },
+              "unweighted": 0.9865350877192982
+            }
+          }
+        },
+        {
+          "id": "math_hash_256",
+          "label": "MathHash",
+          "detail": "256 bit, no extraction blur",
+          "metrics": {
+            "MRR": {
+              "weighted": {
+                "estimate": 0.985422856167206,
+                "ci_lower": 0.9815311523402638,
+                "ci_upper": 0.988750123579674
+              },
+              "unweighted": 0.969485001897754
+            },
+            "Recall@5": {
+              "weighted": {
+                "estimate": 0.9904898989898995,
+                "ci_lower": 0.9870484090909099,
+                "ci_upper": 0.9934082070707078
+              },
+              "unweighted": 0.9793859649122807
+            }
+          }
+        },
+        {
+          "id": "math_hash_aligned",
+          "label": "MathHash",
+          "detail": "432 bit, aligned, with extraction blur",
+          "metrics": {
+            "MRR": {
+              "weighted": {
+                "estimate": 0.9776864692725502,
+                "ci_lower": 0.9731020295059318,
+                "ci_upper": 0.9819955341678773
+              },
+              "unweighted": 0.9633539104775033
+            },
+            "Recall@5": {
+              "weighted": {
+                "estimate": 0.9824494949494957,
+                "ci_lower": 0.9781817929292942,
+                "ci_upper": 0.9863737626262633
+              },
+              "unweighted": 0.9703508771929824
+            }
+          }
+        },
+        {
+          "id": "ahash",
+          "label": "aHash",
+          "detail": "",
+          "metrics": {
+            "MRR": {
+              "weighted": {
+                "estimate": 0.9159269411188203,
+                "ci_lower": 0.9112097937805714,
+                "ci_upper": 0.9204451011631537
+              },
+              "unweighted": 0.8591340505764256
+            },
+            "Recall@5": {
+              "weighted": {
+                "estimate": 0.9385363636363641,
+                "ci_lower": 0.9347120707070709,
+                "ci_upper": 0.9422898989898992
+              },
+              "unweighted": 0.8893859649122807
+            }
+          }
+        },
+        {
+          "id": "dhash",
+          "label": "dHash",
+          "detail": "",
+          "metrics": {
+            "MRR": {
+              "weighted": {
+                "estimate": 0.9361624896061767,
+                "ci_lower": 0.9332880214363101,
+                "ci_upper": 0.9390157625623117
+              },
+              "unweighted": 0.8837100028393329
+            },
+            "Recall@5": {
+              "weighted": {
+                "estimate": 0.9523969696969705,
+                "ci_lower": 0.9496362878787884,
+                "ci_upper": 0.9550969696969706
+              },
+              "unweighted": 0.906578947368421
+            }
+          }
+        },
+        {
+          "id": "phash",
+          "label": "pHash",
+          "detail": "",
+          "metrics": {
+            "MRR": {
+              "weighted": {
+                "estimate": 0.968902872621732,
+                "ci_lower": 0.9670068558987679,
+                "ci_upper": 0.9706769161758065
+              },
+              "unweighted": 0.9320529735976799
+            },
+            "Recall@5": {
+              "weighted": {
+                "estimate": 0.9776707070707118,
+                "ci_lower": 0.9761787878787921,
+                "ci_upper": 0.9790747474747518
+              },
+              "unweighted": 0.9428947368421052
+            }
+          }
+        },
+        {
+          "id": "pdq",
+          "label": "PDQ",
+          "detail": "",
+          "metrics": {
+            "MRR": {
+              "weighted": {
+                "estimate": 0.9468719532685532,
+                "ci_lower": 0.9455143582096084,
+                "ci_upper": 0.9481342052036766
+              },
+              "unweighted": 0.8972766919583022
+            },
+            "Recall@5": {
+              "weighted": {
+                "estimate": 0.9537343434343427,
+                "ci_lower": 0.9522131313131299,
+                "ci_upper": 0.9551515151515152
+              },
+              "unweighted": 0.9071929824561403
+            }
+          }
+        },
+        {
+          "id": "PDQ_aligned",
+          "label": "PDQ",
+          "detail": "MathHash, alignment",
+          "metrics": {
+            "MRR": {
+              "weighted": {
+                "estimate": 0.9408192433798616,
+                "ci_lower": 0.934650973868693,
+                "ci_upper": 0.9467359643947395
+              },
+              "unweighted": 0.9004771232298964
+            },
+            "Recall@5": {
+              "weighted": {
+                "estimate": 0.9451757575757582,
+                "ci_lower": 0.939006969696969,
+                "ci_upper": 0.9510163383838387
+              },
+              "unweighted": 0.9066666666666666
+            }
+          }
+        },
+        {
+          "id": "PDQ_vishash_aligned",
+          "label": "PDQ",
+          "detail": "VisHash, crop",
+          "metrics": {
+            "MRR": {
+              "weighted": {
+                "estimate": 0.9684576173408999,
+                "ci_lower": 0.9657164485249619,
+                "ci_upper": 0.9709291976314001
+              },
+              "unweighted": 0.9305040100691784
+            },
+            "Recall@5": {
+              "weighted": {
+                "estimate": 0.9714494949494941,
+                "ci_lower": 0.9686918686868684,
+                "ci_upper": 0.9739465151515155
+              },
+              "unweighted": 0.9346491228070175
+            }
+          }
+        },
+        {
+          "id": "vishash",
+          "label": "VisHash",
+          "detail": "",
+          "metrics": {
+            "MRR": {
+              "weighted": {
+                "estimate": 0.9967307093430889,
+                "ci_lower": 0.9950347493234328,
+                "ci_upper": 0.9981035787657669
+              },
+              "unweighted": 0.9698583500646676
+            },
+            "Recall@5": {
+              "weighted": {
+                "estimate": 0.998128282828283,
+                "ci_lower": 0.9965888888888893,
+                "ci_upper": 0.9992939393939395
+              },
+              "unweighted": 0.9715789473684211
+            }
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "patents",
+      "split": "test",
+      "label": "design patents",
+      "source_report": "results/noblur-benchmark-test/03_patents_test/mrr_ci_no_colour_inversion.json",
+      "algorithms": [
+        {
+          "id": "math_hash",
+          "label": "MathHash",
+          "detail": "432 bit, no extraction blur",
+          "metrics": {
+            "MRR": {
+              "weighted": {
+                "estimate": 0.9757817734365881,
+                "ci_lower": 0.9731563468475424,
+                "ci_upper": 0.9782607246868017
+              },
+              "unweighted": 0.9684899362263301
+            },
+            "Recall@5": {
+              "weighted": {
+                "estimate": 0.9892424242424291,
+                "ci_lower": 0.9882121212121256,
+                "ci_upper": 0.990242424242428
+              },
+              "unweighted": 0.9857894736842105
+            }
+          }
+        },
+        {
+          "id": "math_hash_blur",
+          "label": "MathHash",
+          "detail": "432 bit, with extraction blur",
+          "metrics": {
+            "MRR": {
+              "weighted": {
+                "estimate": 0.9539082948284588,
+                "ci_lower": 0.9488668836987195,
+                "ci_upper": 0.9586328690150268
+              },
+              "unweighted": 0.9434234762027606
+            },
+            "Recall@5": {
+              "weighted": {
+                "estimate": 0.9754050505050538,
+                "ci_lower": 0.972864595959601,
+                "ci_upper": 0.9777435353535405
+              },
+              "unweighted": 0.9680701754385965
+            }
+          }
+        },
+        {
+          "id": "math_hash_256",
+          "label": "MathHash",
+          "detail": "256 bit, no extraction blur",
+          "metrics": {
+            "MRR": {
+              "weighted": {
+                "estimate": 0.9723192836016387,
+                "ci_lower": 0.9689887486942933,
+                "ci_upper": 0.9753752586662701
+              },
+              "unweighted": 0.9646248729006547
+            },
+            "Recall@5": {
+              "weighted": {
+                "estimate": 0.9884939393939438,
+                "ci_lower": 0.9873969696969738,
+                "ci_upper": 0.9895636363636402
+              },
+              "unweighted": 0.9846929824561403
+            }
+          }
+        },
+        {
+          "id": "math_hash_aligned",
+          "label": "MathHash",
+          "detail": "432 bit, aligned, with extraction blur",
+          "metrics": {
+            "MRR": {
+              "weighted": {
+                "estimate": 0.9450238120724049,
+                "ci_lower": 0.9393499143019789,
+                "ci_upper": 0.9505013827501088
+              },
+              "unweighted": 0.9341975822055569
+            },
+            "Recall@5": {
+              "weighted": {
+                "estimate": 0.969108080808083,
+                "ci_lower": 0.9658481818181863,
+                "ci_upper": 0.9721495707070749
+              },
+              "unweighted": 0.9605263157894737
+            }
+          }
+        },
+        {
+          "id": "ahash",
+          "label": "aHash",
+          "detail": "",
+          "metrics": {
+            "MRR": {
+              "weighted": {
+                "estimate": 0.8022700985714641,
+                "ci_lower": 0.7906364020475012,
+                "ci_upper": 0.813356153877049
+              },
+              "unweighted": 0.7489556597748498
+            },
+            "Recall@5": {
+              "weighted": {
+                "estimate": 0.8675868686868669,
+                "ci_lower": 0.8626209343434318,
+                "ci_upper": 0.8724546464646439
+              },
+              "unweighted": 0.8135087719298245
+            }
+          }
+        },
+        {
+          "id": "dhash",
+          "label": "dHash",
+          "detail": "",
+          "metrics": {
+            "MRR": {
+              "weighted": {
+                "estimate": 0.8528787169605374,
+                "ci_lower": 0.8444065176339889,
+                "ci_upper": 0.8607799747165
+              },
+              "unweighted": 0.7825184078215708
+            },
+            "Recall@5": {
+              "weighted": {
+                "estimate": 0.8991363636363642,
+                "ci_lower": 0.8956474494949506,
+                "ci_upper": 0.902589217171717
+              },
+              "unweighted": 0.836798245614035
+            }
+          }
+        },
+        {
+          "id": "phash",
+          "label": "pHash",
+          "detail": "",
+          "metrics": {
+            "MRR": {
+              "weighted": {
+                "estimate": 0.8754899390728803,
+                "ci_lower": 0.8667913104777937,
+                "ci_upper": 0.8837463007625966
+              },
+              "unweighted": 0.852087598835121
+            },
+            "Recall@5": {
+              "weighted": {
+                "estimate": 0.9270343434343431,
+                "ci_lower": 0.9212583080808084,
+                "ci_upper": 0.9326083838383848
+              },
+              "unweighted": 0.9010964912280702
+            }
+          }
+        },
+        {
+          "id": "pdq",
+          "label": "PDQ",
+          "detail": "",
+          "metrics": {
+            "MRR": {
+              "weighted": {
+                "estimate": 0.9059656318943932,
+                "ci_lower": 0.9016719447279582,
+                "ci_upper": 0.9099580696486944
+              },
+              "unweighted": 0.849669114542874
+            },
+            "Recall@5": {
+              "weighted": {
+                "estimate": 0.927264646464647,
+                "ci_lower": 0.9242574999999993,
+                "ci_upper": 0.930078813131314
+              },
+              "unweighted": 0.8723245614035088
+            }
+          }
+        },
+        {
+          "id": "PDQ_aligned",
+          "label": "PDQ",
+          "detail": "MathHash, alignment",
+          "metrics": {
+            "MRR": {
+              "weighted": {
+                "estimate": 0.9207995124764232,
+                "ci_lower": 0.9143708685768055,
+                "ci_upper": 0.9268073234897968
+              },
+              "unweighted": 0.8927646463335611
+            },
+            "Recall@5": {
+              "weighted": {
+                "estimate": 0.9459262626262629,
+                "ci_lower": 0.9405674747474759,
+                "ci_upper": 0.951006060606061
+              },
+              "unweighted": 0.9149561403508772
+            }
+          }
+        },
+        {
+          "id": "PDQ_vishash_aligned",
+          "label": "PDQ",
+          "detail": "VisHash, crop",
+          "metrics": {
+            "MRR": {
+              "weighted": {
+                "estimate": 0.9292127750506878,
+                "ci_lower": 0.9237268612857799,
+                "ci_upper": 0.9343712722532831
+              },
+              "unweighted": 0.8900587166709807
+            },
+            "Recall@5": {
+              "weighted": {
+                "estimate": 0.9478838383838378,
+                "ci_lower": 0.9432444444444454,
+                "ci_upper": 0.9522425505050501
+              },
+              "unweighted": 0.908640350877193
+            }
+          }
+        },
+        {
+          "id": "vishash",
+          "label": "VisHash",
+          "detail": "",
+          "metrics": {
+            "MRR": {
+              "weighted": {
+                "estimate": 0.941700077311156,
+                "ci_lower": 0.9370901068526027,
+                "ci_upper": 0.9459322947036618
+              },
+              "unweighted": 0.9001544704934173
+            },
+            "Recall@5": {
+              "weighted": {
+                "estimate": 0.9550393939393939,
+                "ci_lower": 0.9517221969696984,
+                "ci_upper": 0.9581859343434347
+              },
+              "unweighted": 0.9157456140350877
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "ablations": [
+    {
+      "dataset": "math",
+      "split": "validation",
+      "label": "Maths",
+      "source_report": "results/noblur-ablation-validation/02_math_validation/mrr_ci_no_colour_inversion.json",
+      "variants": [
+        {
+          "id": "math_hash",
+          "label": "Unaligned reference, 432 bit",
+          "metrics": {
+            "MRR": {
+              "score": 0.9624706054014719,
+              "difference": null
+            },
+            "Recall@5": {
+              "score": 0.9805676767676801,
+              "difference": null
+            }
+          }
+        },
+        {
+          "id": "math_hash_no_blur_aligned",
+          "label": "Add foreground alignment",
+          "metrics": {
+            "MRR": {
+              "score": 0.9407248977689349,
+              "difference": {
+                "estimate": 0.021745707632537026,
+                "ci_lower": 0.016359777487158993,
+                "ci_upper": 0.027222053871920202
+              }
+            },
+            "Recall@5": {
+              "score": 0.9615666666666688,
+              "difference": {
+                "estimate": 0.019001010101011295,
+                "ci_lower": 0.014530227272727484,
+                "ci_upper": 0.02373239898990051
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_blur",
+          "label": "Add extraction blur",
+          "metrics": {
+            "MRR": {
+              "score": 0.9536417068662427,
+              "difference": {
+                "estimate": 0.008828898535229168,
+                "ci_lower": 0.004417228238610326,
+                "ci_upper": 0.01331433458030293
+              }
+            },
+            "Recall@5": {
+              "score": 0.9749959595959629,
+              "difference": {
+                "estimate": 0.005571717171717228,
+                "ci_lower": 0.00286363636363684,
+                "ci_upper": 0.008281944444444973
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_balanced_216",
+          "label": "Both branches, 216 bit",
+          "metrics": {
+            "MRR": {
+              "score": 0.9572828705845305,
+              "difference": {
+                "estimate": 0.005187734816941347,
+                "ci_lower": 0.0030039823660052366,
+                "ci_upper": 0.0074151263795147375
+              }
+            },
+            "Recall@5": {
+              "score": 0.9783686868686898,
+              "difference": {
+                "estimate": 0.0021989898989902557,
+                "ci_lower": 0.000732323232324053,
+                "ci_upper": 0.0037313636363627742
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_structure_only",
+          "label": "Structure only, 216 bit",
+          "metrics": {
+            "MRR": {
+              "score": 0.9443333282333136,
+              "difference": {
+                "estimate": 0.018137277168158272,
+                "ci_lower": 0.015239012789442933,
+                "ci_upper": 0.02120673695911718
+              }
+            },
+            "Recall@5": {
+              "score": 0.9678242424242454,
+              "difference": {
+                "estimate": 0.012743434343434723,
+                "ci_lower": 0.010108055555555101,
+                "ci_upper": 0.015611161616161972
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_details_only",
+          "label": "Detail only, 216 bit",
+          "metrics": {
+            "MRR": {
+              "score": 0.9165680896715906,
+              "difference": {
+                "estimate": 0.045902515729881244,
+                "ci_lower": 0.039415838796302796,
+                "ci_upper": 0.052495803631528476
+              }
+            },
+            "Recall@5": {
+              "score": 0.94807878787879,
+              "difference": {
+                "estimate": 0.03248888888889012,
+                "ci_lower": 0.027739090909092275,
+                "ci_upper": 0.037446540404042675
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_no_power",
+          "label": "Set AROP power to 1",
+          "metrics": {
+            "MRR": {
+              "score": 0.9631268445225006,
+              "difference": {
+                "estimate": -0.0006562391210287455,
+                "ci_lower": -0.0025273722093259953,
+                "ci_upper": 0.0010625331076321326
+              }
+            },
+            "Recall@5": {
+              "score": 0.9796343434343466,
+              "difference": {
+                "estimate": 0.0009333333333334526,
+                "ci_lower": -0.00023946969697081976,
+                "ci_upper": 0.002163787878787638
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_no_tensor_smoothing",
+          "label": "Remove tensor smoothing",
+          "metrics": {
+            "MRR": {
+              "score": 0.9498791923049626,
+              "difference": {
+                "estimate": 0.01259141309650924,
+                "ci_lower": 0.009174484938187458,
+                "ci_upper": 0.016052983303496297
+              }
+            },
+            "Recall@5": {
+              "score": 0.9734262626262657,
+              "difference": {
+                "estimate": 0.007141414141414337,
+                "ci_lower": 0.004724191919192004,
+                "ci_upper": 0.009615378787879374
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_no_component_filter",
+          "label": "Remove component filtering",
+          "metrics": {
+            "MRR": {
+              "score": 0.962578343996491,
+              "difference": {
+                "estimate": -0.00010773859501911343,
+                "ci_lower": -0.0012570601410989805,
+                "ci_upper": 0.0010146725927003023
+              }
+            },
+            "Recall@5": {
+              "score": 0.9808222222222255,
+              "difference": {
+                "estimate": -0.00025454545454539623,
+                "ci_lower": -0.0015575757575760963,
+                "ci_upper": 0.001039469696969535
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_fixed_foreground",
+          "label": "Use fixed foreground threshold",
+          "metrics": {
+            "MRR": {
+              "score": 0.954776286565634,
+              "difference": {
+                "estimate": 0.007694318835837932,
+                "ci_lower": 0.004749513939659039,
+                "ci_upper": 0.01067023383928087
+              }
+            },
+            "Recall@5": {
+              "score": 0.9749666666666699,
+              "difference": {
+                "estimate": 0.005601010101010218,
+                "ci_lower": 0.0032403030303031384,
+                "ci_upper": 0.008043484848484774
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_dct",
+          "label": "Use DCT encoding",
+          "metrics": {
+            "MRR": {
+              "score": 0.961622412262109,
+              "difference": {
+                "estimate": 0.0008481931393629072,
+                "ci_lower": -0.0020874872838373398,
+                "ci_upper": 0.003773441505576365
+              }
+            },
+            "Recall@5": {
+              "score": 0.9778888888888919,
+              "difference": {
+                "estimate": 0.002678787878788169,
+                "ci_lower": 0.0006635858585857085,
+                "ci_upper": 0.004762676767676854
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "flickr",
+      "split": "validation",
+      "label": "Photographs",
+      "source_report": "results/noblur-ablation-validation/01_flickr_validation/mrr_ci_no_colour_inversion.json",
+      "variants": [
+        {
+          "id": "math_hash",
+          "label": "Unaligned reference, 432 bit",
+          "metrics": {
+            "MRR": {
+              "score": 0.9880891185153848,
+              "difference": null
+            },
+            "Recall@5": {
+              "score": 0.9920252525252532,
+              "difference": null
+            }
+          }
+        },
+        {
+          "id": "math_hash_no_blur_aligned",
+          "label": "Add foreground alignment",
+          "metrics": {
+            "MRR": {
+              "score": 0.9770616276350526,
+              "difference": {
+                "estimate": 0.01102749088033228,
+                "ci_lower": 0.007482696582486423,
+                "ci_upper": 0.015150733557934443
+              }
+            },
+            "Recall@5": {
+              "score": 0.9814717171717183,
+              "difference": {
+                "estimate": 0.01055353535353487,
+                "ci_lower": 0.007096944444444464,
+                "ci_upper": 0.014616186868686456
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_blur",
+          "label": "Add extraction blur",
+          "metrics": {
+            "MRR": {
+              "score": 0.9864651028272298,
+              "difference": {
+                "estimate": 0.0016240156881550671,
+                "ci_lower": 0.0006109488033017809,
+                "ci_upper": 0.0026905793986015387
+              }
+            },
+            "Recall@5": {
+              "score": 0.9904000000000007,
+              "difference": {
+                "estimate": 0.001625252525252474,
+                "ci_lower": 0.0006434090909088254,
+                "ci_upper": 0.002673737373737001
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_balanced_216",
+          "label": "Both branches, 216 bit",
+          "metrics": {
+            "MRR": {
+              "score": 0.9836815052454682,
+              "difference": {
+                "estimate": 0.004407613269916677,
+                "ci_lower": 0.003081933050123806,
+                "ci_upper": 0.005795096152858086
+              }
+            },
+            "Recall@5": {
+              "score": 0.9897777777777785,
+              "difference": {
+                "estimate": 0.002247474747474665,
+                "ci_lower": 0.0009413888888886642,
+                "ci_upper": 0.0035737373737373458
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_structure_only",
+          "label": "Structure only, 216 bit",
+          "metrics": {
+            "MRR": {
+              "score": 0.9775635094588805,
+              "difference": {
+                "estimate": 0.010525609056504348,
+                "ci_lower": 0.007911875100460231,
+                "ci_upper": 0.013336200535374206
+              }
+            },
+            "Recall@5": {
+              "score": 0.9875969696969711,
+              "difference": {
+                "estimate": 0.004428282828282115,
+                "ci_lower": 0.002498888888887777,
+                "ci_upper": 0.006360606060605406
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_details_only",
+          "label": "Detail only, 216 bit",
+          "metrics": {
+            "MRR": {
+              "score": 0.964574727155854,
+              "difference": {
+                "estimate": 0.023514391359530817,
+                "ci_lower": 0.02040374394525959,
+                "ci_upper": 0.026859373136996798
+              }
+            },
+            "Recall@5": {
+              "score": 0.9726595959595977,
+              "difference": {
+                "estimate": 0.019365656565655476,
+                "ci_lower": 0.016220202020201673,
+                "ci_upper": 0.022811161616161053
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_no_power",
+          "label": "Set AROP power to 1",
+          "metrics": {
+            "MRR": {
+              "score": 0.9866429770886109,
+              "difference": {
+                "estimate": 0.0014461414267739059,
+                "ci_lower": 0.0006109685608028465,
+                "ci_upper": 0.0024575678725694545
+              }
+            },
+            "Recall@5": {
+              "score": 0.9909484848484855,
+              "difference": {
+                "estimate": 0.001076767676767676,
+                "ci_lower": 0.00012121212121174174,
+                "ci_upper": 0.0022010353535353907
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_no_tensor_smoothing",
+          "label": "Remove tensor smoothing",
+          "metrics": {
+            "MRR": {
+              "score": 0.9842735834062556,
+              "difference": {
+                "estimate": 0.003815535109129242,
+                "ci_lower": 0.0025593404809624663,
+                "ci_upper": 0.005139091529315134
+              }
+            },
+            "Recall@5": {
+              "score": 0.9887717171717177,
+              "difference": {
+                "estimate": 0.0032535353535354528,
+                "ci_lower": 0.001841414141414363,
+                "ci_upper": 0.004793964646464388
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_no_component_filter",
+          "label": "Remove component filtering",
+          "metrics": {
+            "MRR": {
+              "score": 0.9884253170198685,
+              "difference": {
+                "estimate": -0.0003361985044836313,
+                "ci_lower": -0.000637508674401635,
+                "ci_upper": -4.726044912080897e-05
+              }
+            },
+            "Recall@5": {
+              "score": 0.9921131313131318,
+              "difference": {
+                "estimate": -8.78787878786369e-05,
+                "ci_lower": -0.0003484848484849312,
+                "ci_upper": 0.0001696969696968198
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_fixed_foreground",
+          "label": "Use fixed foreground threshold",
+          "metrics": {
+            "MRR": {
+              "score": 0.9892950921949173,
+              "difference": {
+                "estimate": -0.0012059736795324572,
+                "ci_lower": -0.004086175232599664,
+                "ci_upper": 0.0015252844783820434
+              }
+            },
+            "Recall@5": {
+              "score": 0.9931303030303049,
+              "difference": {
+                "estimate": -0.001105050505051719,
+                "ci_lower": -0.003656666666667812,
+                "ci_upper": 0.0012767676767663438
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_dct",
+          "label": "Use DCT encoding",
+          "metrics": {
+            "MRR": {
+              "score": 0.9833813099187798,
+              "difference": {
+                "estimate": 0.004707808596605023,
+                "ci_lower": 0.0029434973311204845,
+                "ci_upper": 0.006591282405677059
+              }
+            },
+            "Recall@5": {
+              "score": 0.988030303030304,
+              "difference": {
+                "estimate": 0.003994949494949163,
+                "ci_lower": 0.0021615909090907854,
+                "ci_upper": 0.0059808333333328575
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "patents",
+      "split": "validation",
+      "label": "Design patents",
+      "source_report": "results/noblur-ablation-validation/03_patents_validation/mrr_ci_no_colour_inversion.json",
+      "variants": [
+        {
+          "id": "math_hash",
+          "label": "Unaligned reference, 432 bit",
+          "metrics": {
+            "MRR": {
+              "score": 0.9736615929263227,
+              "difference": null
+            },
+            "Recall@5": {
+              "score": 0.9883757575757621,
+              "difference": null
+            }
+          }
+        },
+        {
+          "id": "math_hash_no_blur_aligned",
+          "label": "Add foreground alignment",
+          "metrics": {
+            "MRR": {
+              "score": 0.9669356547929742,
+              "difference": {
+                "estimate": 0.006725938133348541,
+                "ci_lower": 0.004465763635378898,
+                "ci_upper": 0.009092380484753625
+              }
+            },
+            "Recall@5": {
+              "score": 0.9823525252525288,
+              "difference": {
+                "estimate": 0.0060232323232333185,
+                "ci_lower": 0.004273686868687088,
+                "ci_upper": 0.007818207070706984
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_blur",
+          "label": "Add extraction blur",
+          "metrics": {
+            "MRR": {
+              "score": 0.9592622141231114,
+              "difference": {
+                "estimate": 0.014399378803211293,
+                "ci_lower": 0.011243659133060472,
+                "ci_upper": 0.017615410835604434
+              }
+            },
+            "Recall@5": {
+              "score": 0.9806333333333385,
+              "difference": {
+                "estimate": 0.007742424242423662,
+                "ci_lower": 0.005984696969695107,
+                "ci_upper": 0.009433333333332078
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_balanced_216",
+          "label": "Both branches, 216 bit",
+          "metrics": {
+            "MRR": {
+              "score": 0.9672040116703702,
+              "difference": {
+                "estimate": 0.006457581255952527,
+                "ci_lower": 0.004774004746610514,
+                "ci_upper": 0.008248756980842969
+              }
+            },
+            "Recall@5": {
+              "score": 0.9865515151515198,
+              "difference": {
+                "estimate": 0.0018242424242422839,
+                "ci_lower": 0.0011121212121213337,
+                "ci_upper": 0.002575757575757126
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_structure_only",
+          "label": "Structure only, 216 bit",
+          "metrics": {
+            "MRR": {
+              "score": 0.964194126413125,
+              "difference": {
+                "estimate": 0.009467466513197742,
+                "ci_lower": 0.007227535018168716,
+                "ci_upper": 0.011777906678207564
+              }
+            },
+            "Recall@5": {
+              "score": 0.9846909090909137,
+              "difference": {
+                "estimate": 0.003684848484848402,
+                "ci_lower": 0.002466590909090533,
+                "ci_upper": 0.005042575757575139
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_details_only",
+          "label": "Detail only, 216 bit",
+          "metrics": {
+            "MRR": {
+              "score": 0.949282080506857,
+              "difference": {
+                "estimate": 0.024379512419465676,
+                "ci_lower": 0.021156547402755056,
+                "ci_upper": 0.027675468414087537
+              }
+            },
+            "Recall@5": {
+              "score": 0.9738989898989934,
+              "difference": {
+                "estimate": 0.014476767676768754,
+                "ci_lower": 0.012082777777779514,
+                "ci_upper": 0.017000025252525308
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_no_power",
+          "label": "Set AROP power to 1",
+          "metrics": {
+            "MRR": {
+              "score": 0.9734561017846386,
+              "difference": {
+                "estimate": 0.00020549114168411098,
+                "ci_lower": -0.0010145053501551175,
+                "ci_upper": 0.0013980055266392419
+              }
+            },
+            "Recall@5": {
+              "score": 0.9880909090909135,
+              "difference": {
+                "estimate": 0.00028484848484866543,
+                "ci_lower": -0.000293939393939624,
+                "ci_upper": 0.0008393939393939204
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_no_tensor_smoothing",
+          "label": "Remove tensor smoothing",
+          "metrics": {
+            "MRR": {
+              "score": 0.9704270194101903,
+              "difference": {
+                "estimate": 0.003234573516132433,
+                "ci_lower": 0.0012698065584383661,
+                "ci_upper": 0.005152692979953513
+              }
+            },
+            "Recall@5": {
+              "score": 0.9863090909090958,
+              "difference": {
+                "estimate": 0.002066666666666328,
+                "ci_lower": 0.0010484848484842934,
+                "ci_upper": 0.0030151515151503132
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_no_component_filter",
+          "label": "Remove component filtering",
+          "metrics": {
+            "MRR": {
+              "score": 0.9731505650134216,
+              "difference": {
+                "estimate": 0.0005110279129011408,
+                "ci_lower": -0.000742070720671406,
+                "ci_upper": 0.0017824824708529362
+              }
+            },
+            "Recall@5": {
+              "score": 0.9880303030303071,
+              "difference": {
+                "estimate": 0.0003454545454549818,
+                "ci_lower": -0.0002878787878787259,
+                "ci_upper": 0.0009848484848483663
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_fixed_foreground",
+          "label": "Use fixed foreground threshold",
+          "metrics": {
+            "MRR": {
+              "score": 0.9727354214403772,
+              "difference": {
+                "estimate": 0.0009261714859455372,
+                "ci_lower": 9.193095221458893e-05,
+                "ci_upper": 0.0017901576744655979
+              }
+            },
+            "Recall@5": {
+              "score": 0.988506060606065,
+              "difference": {
+                "estimate": -0.00013030303030292512,
+                "ci_lower": -0.0005636363636364328,
+                "ci_upper": 0.00016969696969704184
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_dct",
+          "label": "Use DCT encoding",
+          "metrics": {
+            "MRR": {
+              "score": 0.9727600924706322,
+              "difference": {
+                "estimate": 0.0009015004556904849,
+                "ci_lower": -0.0014199448069791897,
+                "ci_upper": 0.0031514310705060065
+              }
+            },
+            "Recall@5": {
+              "score": 0.9882000000000037,
+              "difference": {
+                "estimate": 0.00017575757575838402,
+                "ci_lower": -0.0010969696969692828,
+                "ci_upper": 0.001587878787878924
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "test_ablations": [
+    {
+      "dataset": "math",
+      "split": "test_alt",
+      "label": "Maths",
+      "source_report": "results/noblur-ablation-test-alt/01_math_test_alt/mrr_ci_no_colour_inversion.json",
+      "variants": [
+        {
+          "id": "math_hash",
+          "label": "Unaligned reference, 432 bit",
+          "metrics": {
+            "MRR": {
+              "score": 0.9710546268540615,
+              "difference": null
+            },
+            "Recall@5": {
+              "score": 0.9830666666666688,
+              "difference": null
+            }
+          }
+        },
+        {
+          "id": "math_hash_no_blur_aligned",
+          "label": "Add foreground alignment",
+          "metrics": {
+            "MRR": {
+              "score": 0.9634771423908912,
+              "difference": {
+                "estimate": 0.007577484463170303,
+                "ci_lower": 0.004787306077274034,
+                "ci_upper": 0.010399641215891911
+              }
+            },
+            "Recall@5": {
+              "score": 0.976222222222224,
+              "difference": {
+                "estimate": 0.006844444444444764,
+                "ci_lower": 0.0038929040404033725,
+                "ci_upper": 0.009809393939393677
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_blur",
+          "label": "Add extraction blur",
+          "metrics": {
+            "MRR": {
+              "score": 0.9676696571904849,
+              "difference": {
+                "estimate": 0.003384969663576598,
+                "ci_lower": -0.0005346612228376179,
+                "ci_upper": 0.007624371660787647
+              }
+            },
+            "Recall@5": {
+              "score": 0.98148181818182,
+              "difference": {
+                "estimate": 0.0015848484848487443,
+                "ci_lower": -0.0015355050505053245,
+                "ci_upper": 0.00467989898989944
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_balanced_216",
+          "label": "Both branches, 216 bit",
+          "metrics": {
+            "MRR": {
+              "score": 0.9649274867000588,
+              "difference": {
+                "estimate": 0.00612714015400273,
+                "ci_lower": 0.0040408060174945025,
+                "ci_upper": 0.008308954730476938
+              }
+            },
+            "Recall@5": {
+              "score": 0.9810515151515167,
+              "difference": {
+                "estimate": 0.0020151515151520805,
+                "ci_lower": 9.891414141536059e-05,
+                "ci_upper": 0.0038445202020200592
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_structure_only",
+          "label": "Structure only, 216 bit",
+          "metrics": {
+            "MRR": {
+              "score": 0.9544557562002199,
+              "difference": {
+                "estimate": 0.01659887065384158,
+                "ci_lower": 0.01334859622600958,
+                "ci_upper": 0.020053027196508137
+              }
+            },
+            "Recall@5": {
+              "score": 0.9712101010101033,
+              "difference": {
+                "estimate": 0.011856565656565454,
+                "ci_lower": 0.00940595959595972,
+                "ci_upper": 0.014447651515151967
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_details_only",
+          "label": "Detail only, 216 bit",
+          "metrics": {
+            "MRR": {
+              "score": 0.942705617056078,
+              "difference": {
+                "estimate": 0.028349009797983493,
+                "ci_lower": 0.024842885212662917,
+                "ci_upper": 0.03214299949033287
+              }
+            },
+            "Recall@5": {
+              "score": 0.9651464646464666,
+              "difference": {
+                "estimate": 0.01792020202020217,
+                "ci_lower": 0.014711060606060814,
+                "ci_upper": 0.021362651515151765
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_no_power",
+          "label": "Set AROP power to 1",
+          "metrics": {
+            "MRR": {
+              "score": 0.9694428350283417,
+              "difference": {
+                "estimate": 0.0016117918257197994,
+                "ci_lower": 0.00026368756715648424,
+                "ci_upper": 0.0030038132701459383
+              }
+            },
+            "Recall@5": {
+              "score": 0.9816707070707091,
+              "difference": {
+                "estimate": 0.0013959595959596172,
+                "ci_lower": 6.356060606095627e-05,
+                "ci_upper": 0.002641414141413961
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_no_tensor_smoothing",
+          "label": "Remove tensor smoothing",
+          "metrics": {
+            "MRR": {
+              "score": 0.963444336519289,
+              "difference": {
+                "estimate": 0.0076102903347725626,
+                "ci_lower": 0.005096639943985404,
+                "ci_upper": 0.01010212901233058
+              }
+            },
+            "Recall@5": {
+              "score": 0.9790121212121234,
+              "difference": {
+                "estimate": 0.004054545454545311,
+                "ci_lower": 0.001830277777777803,
+                "ci_upper": 0.006170707070706996
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_no_component_filter",
+          "label": "Remove component filtering",
+          "metrics": {
+            "MRR": {
+              "score": 0.9711701564045305,
+              "difference": {
+                "estimate": -0.00011552955046900681,
+                "ci_lower": -0.0008711647198262785,
+                "ci_upper": 0.0007178175937353536
+              }
+            },
+            "Recall@5": {
+              "score": 0.9832757575757597,
+              "difference": {
+                "estimate": -0.00020909090909093653,
+                "ci_lower": -0.0008667424242426412,
+                "ci_upper": 0.00043636363636345986
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_fixed_foreground",
+          "label": "Use fixed foreground threshold",
+          "metrics": {
+            "MRR": {
+              "score": 0.9612187110961431,
+              "difference": {
+                "estimate": 0.009835915757918423,
+                "ci_lower": 0.006503800868423285,
+                "ci_upper": 0.013303122769258104
+              }
+            },
+            "Recall@5": {
+              "score": 0.9746131313131327,
+              "difference": {
+                "estimate": 0.008453535353536101,
+                "ci_lower": 0.005439343434344341,
+                "ci_upper": 0.01156373737373803
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_dct",
+          "label": "Use DCT encoding",
+          "metrics": {
+            "MRR": {
+              "score": 0.9709179346007505,
+              "difference": {
+                "estimate": 0.00013669225331103263,
+                "ci_lower": -0.0027024676255091333,
+                "ci_upper": 0.0027523887076469234
+              }
+            },
+            "Recall@5": {
+              "score": 0.9836949494949508,
+              "difference": {
+                "estimate": -0.0006282828282820896,
+                "ci_lower": -0.003465707070706197,
+                "ci_upper": 0.0019627020202026405
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "flickr",
+      "split": "test",
+      "label": "Photographs",
+      "source_report": "results/noblur-ablation-test/01_flickr_test/mrr_ci_no_colour_inversion.json",
+      "variants": [
+        {
+          "id": "math_hash",
+          "label": "Unaligned reference, 432 bit",
+          "metrics": {
+            "MRR": {
+              "score": 0.9876334746113719,
+              "difference": null
+            },
+            "Recall@5": {
+              "score": 0.9919242424242432,
+              "difference": null
+            }
+          }
+        },
+        {
+          "id": "math_hash_no_blur_aligned",
+          "label": "Add foreground alignment",
+          "metrics": {
+            "MRR": {
+              "score": 0.9783106892125646,
+              "difference": {
+                "estimate": 0.009322785398807265,
+                "ci_lower": 0.006240182389701635,
+                "ci_upper": 0.01273783647049209
+              }
+            },
+            "Recall@5": {
+              "score": 0.982324242424243,
+              "difference": {
+                "estimate": 0.009600000000000164,
+                "ci_lower": 0.006669696969697414,
+                "ci_upper": 0.012909217171717334
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_blur",
+          "label": "Add extraction blur",
+          "metrics": {
+            "MRR": {
+              "score": 0.9867771340323748,
+              "difference": {
+                "estimate": 0.0008563405789970835,
+                "ci_lower": -0.0015569465908420199,
+                "ci_upper": 0.0027369926965644968
+              }
+            },
+            "Recall@5": {
+              "score": 0.9916010101010103,
+              "difference": {
+                "estimate": 0.000323232323232836,
+                "ci_lower": -0.0021264646464643944,
+                "ci_upper": 0.0021141414141412377
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_balanced_216",
+          "label": "Both branches, 216 bit",
+          "metrics": {
+            "MRR": {
+              "score": 0.9831821507990051,
+              "difference": {
+                "estimate": 0.004451323812366792,
+                "ci_lower": 0.002899532325115798,
+                "ci_upper": 0.006101739673966918
+              }
+            },
+            "Recall@5": {
+              "score": 0.9890292929292932,
+              "difference": {
+                "estimate": 0.00289494949494995,
+                "ci_lower": 0.001367651515151769,
+                "ci_upper": 0.0044859090909089815
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_structure_only",
+          "label": "Structure only, 216 bit",
+          "metrics": {
+            "MRR": {
+              "score": 0.9773781407871457,
+              "difference": {
+                "estimate": 0.010255333824226165,
+                "ci_lower": 0.00701012720574444,
+                "ci_upper": 0.013782825053669703
+              }
+            },
+            "Recall@5": {
+              "score": 0.9867535353535366,
+              "difference": {
+                "estimate": 0.005170707070706548,
+                "ci_lower": 0.0023462373737367695,
+                "ci_upper": 0.008098080808079998
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_details_only",
+          "label": "Detail only, 216 bit",
+          "metrics": {
+            "MRR": {
+              "score": 0.9657932086667336,
+              "difference": {
+                "estimate": 0.021840265944638282,
+                "ci_lower": 0.019023995527356206,
+                "ci_upper": 0.02493043054420091
+              }
+            },
+            "Recall@5": {
+              "score": 0.973449494949496,
+              "difference": {
+                "estimate": 0.0184747474747472,
+                "ci_lower": 0.015540353535353066,
+                "ci_upper": 0.021507196969696506
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_no_power",
+          "label": "Set AROP power to 1",
+          "metrics": {
+            "MRR": {
+              "score": 0.9868341584018568,
+              "difference": {
+                "estimate": 0.0007993162095150108,
+                "ci_lower": 0.0001090375488059154,
+                "ci_upper": 0.0015043375364951258
+              }
+            },
+            "Recall@5": {
+              "score": 0.9907676767676772,
+              "difference": {
+                "estimate": 0.0011565656565659665,
+                "ci_lower": 0.0003626010101010354,
+                "ci_upper": 0.0020111111111111857
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_no_tensor_smoothing",
+          "label": "Remove tensor smoothing",
+          "metrics": {
+            "MRR": {
+              "score": 0.9845849658623109,
+              "difference": {
+                "estimate": 0.0030485087490609297,
+                "ci_lower": 0.0014873502990623679,
+                "ci_upper": 0.004550786711958718
+              }
+            },
+            "Recall@5": {
+              "score": 0.9890767676767678,
+              "difference": {
+                "estimate": 0.002847474747475376,
+                "ci_lower": 0.001270707070706975,
+                "ci_upper": 0.004374823232323831
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_no_component_filter",
+          "label": "Remove component filtering",
+          "metrics": {
+            "MRR": {
+              "score": 0.9875684261003475,
+              "difference": {
+                "estimate": 6.504851102440146e-05,
+                "ci_lower": -0.0002023378578121348,
+                "ci_upper": 0.0003403917799940592
+              }
+            },
+            "Recall@5": {
+              "score": 0.9918363636363643,
+              "difference": {
+                "estimate": 8.787878787885894e-05,
+                "ci_lower": -0.00024848484848505326,
+                "ci_upper": 0.00042424242424221603
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_fixed_foreground",
+          "label": "Use fixed foreground threshold",
+          "metrics": {
+            "MRR": {
+              "score": 0.9903175308881722,
+              "difference": {
+                "estimate": -0.0026840562768003506,
+                "ci_lower": -0.00633160916037671,
+                "ci_upper": 0.0005262348700027199
+              }
+            },
+            "Recall@5": {
+              "score": 0.9945212121212134,
+              "difference": {
+                "estimate": -0.0025969696969702083,
+                "ci_lower": -0.005808080808081056,
+                "ci_upper": 0.0002151767676759588
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_dct",
+          "label": "Use DCT encoding",
+          "metrics": {
+            "MRR": {
+              "score": 0.9829141754172656,
+              "difference": {
+                "estimate": 0.004719299194106297,
+                "ci_lower": 0.003172571368423419,
+                "ci_upper": 0.006383662082398708
+              }
+            },
+            "Recall@5": {
+              "score": 0.9881454545454549,
+              "difference": {
+                "estimate": 0.00377878787878827,
+                "ci_lower": 0.002045454545454234,
+                "ci_upper": 0.0056092676767682875
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "patents",
+      "split": "test",
+      "label": "Design patents",
+      "source_report": "results/noblur-ablation-test/03_patents_test/mrr_ci_no_colour_inversion.json",
+      "variants": [
+        {
+          "id": "math_hash",
+          "label": "Unaligned reference, 432 bit",
+          "metrics": {
+            "MRR": {
+              "score": 0.9757817734365881,
+              "difference": null
+            },
+            "Recall@5": {
+              "score": 0.9892424242424291,
+              "difference": null
+            }
+          }
+        },
+        {
+          "id": "math_hash_no_blur_aligned",
+          "label": "Add foreground alignment",
+          "metrics": {
+            "MRR": {
+              "score": 0.9637986292058848,
+              "difference": {
+                "estimate": 0.011983144230703346,
+                "ci_lower": 0.009267287860366609,
+                "ci_upper": 0.015049083308006158
+              }
+            },
+            "Recall@5": {
+              "score": 0.9832000000000032,
+              "difference": {
+                "estimate": 0.006042424242425959,
+                "ci_lower": 0.00430398989899013,
+                "ci_upper": 0.008033333333333562
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_blur",
+          "label": "Add extraction blur",
+          "metrics": {
+            "MRR": {
+              "score": 0.9539082948284588,
+              "difference": {
+                "estimate": 0.02187347860812927,
+                "ci_lower": 0.017707388035351747,
+                "ci_upper": 0.026265714007628334
+              }
+            },
+            "Recall@5": {
+              "score": 0.9754050505050538,
+              "difference": {
+                "estimate": 0.013837373737375369,
+                "ci_lower": 0.011593888888887769,
+                "ci_upper": 0.01623262626262552
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_balanced_216",
+          "label": "Both branches, 216 bit",
+          "metrics": {
+            "MRR": {
+              "score": 0.9693039487903432,
+              "difference": {
+                "estimate": 0.006477824646244912,
+                "ci_lower": 0.00473649637938908,
+                "ci_upper": 0.00838564942207811
+              }
+            },
+            "Recall@5": {
+              "score": 0.9870575757575804,
+              "difference": {
+                "estimate": 0.0021848484848487892,
+                "ci_lower": 0.0014575757575759796,
+                "ci_upper": 0.0029666666666665646
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_structure_only",
+          "label": "Structure only, 216 bit",
+          "metrics": {
+            "MRR": {
+              "score": 0.9624507101970559,
+              "difference": {
+                "estimate": 0.01333106323953226,
+                "ci_lower": 0.010244125848808027,
+                "ci_upper": 0.016527879168800885
+              }
+            },
+            "Recall@5": {
+              "score": 0.9845313131313176,
+              "difference": {
+                "estimate": 0.0047111111111115545,
+                "ci_lower": 0.0028393686868688874,
+                "ci_upper": 0.006808106060605539
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_details_only",
+          "label": "Detail only, 216 bit",
+          "metrics": {
+            "MRR": {
+              "score": 0.9487133473684269,
+              "difference": {
+                "estimate": 0.027068426068161178,
+                "ci_lower": 0.023674283744144473,
+                "ci_upper": 0.030644931362222898
+              }
+            },
+            "Recall@5": {
+              "score": 0.9732212121212137,
+              "difference": {
+                "estimate": 0.016021212121215433,
+                "ci_lower": 0.013496969696970323,
+                "ci_upper": 0.018689065656565522
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_no_power",
+          "label": "Set AROP power to 1",
+          "metrics": {
+            "MRR": {
+              "score": 0.9741000765707597,
+              "difference": {
+                "estimate": 0.0016816968658284193,
+                "ci_lower": 0.0004610104418136254,
+                "ci_upper": 0.002988201101528562
+              }
+            },
+            "Recall@5": {
+              "score": 0.9884393939393982,
+              "difference": {
+                "estimate": 0.0008030303030309716,
+                "ci_lower": 0.0001969696969696927,
+                "ci_upper": 0.00146666666666673
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_no_tensor_smoothing",
+          "label": "Remove tensor smoothing",
+          "metrics": {
+            "MRR": {
+              "score": 0.9725218855939107,
+              "difference": {
+                "estimate": 0.003259887842677389,
+                "ci_lower": 0.0014963540827018845,
+                "ci_upper": 0.005119164751340564
+              }
+            },
+            "Recall@5": {
+              "score": 0.9877181818181862,
+              "difference": {
+                "estimate": 0.001524242424242983,
+                "ci_lower": 0.0007181060606063029,
+                "ci_upper": 0.0023060606060600953
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_no_component_filter",
+          "label": "Remove component filtering",
+          "metrics": {
+            "MRR": {
+              "score": 0.9753375992656084,
+              "difference": {
+                "estimate": 0.00044417417097974976,
+                "ci_lower": -0.000765544906716275,
+                "ci_upper": 0.0016077953820769924
+              }
+            },
+            "Recall@5": {
+              "score": 0.9894151515151564,
+              "difference": {
+                "estimate": -0.00017272727272721333,
+                "ci_lower": -0.0008091666666667212,
+                "ci_upper": 0.00048787878787837357
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_fixed_foreground",
+          "label": "Use fixed foreground threshold",
+          "metrics": {
+            "MRR": {
+              "score": 0.9754368347101612,
+              "difference": {
+                "estimate": 0.00034493872642693546,
+                "ci_lower": -0.0008916491289280154,
+                "ci_upper": 0.0015536903669775587
+              }
+            },
+            "Recall@5": {
+              "score": 0.9894060606060653,
+              "difference": {
+                "estimate": -0.00016363636363614376,
+                "ci_lower": -0.0005969696969697653,
+                "ci_upper": 0.00013636363636371218
+              }
+            }
+          }
+        },
+        {
+          "id": "math_hash_dct",
+          "label": "Use DCT encoding",
+          "metrics": {
+            "MRR": {
+              "score": 0.9740940712860092,
+              "difference": {
+                "estimate": 0.0016877021505788958,
+                "ci_lower": -0.0002851084532632521,
+                "ci_upper": 0.0037834968087507846
+              }
+            },
+            "Recall@5": {
+              "score": 0.9893393939393982,
+              "difference": {
+                "estimate": -9.696969696904034e-05,
+                "ci_lower": -0.0009848484848473866,
+                "ci_upper": 0.000821212121212564
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "pdq_categories": {
+    "split": "test_alt",
+    "source_report": "results/noblur-benchmark-test-alt/01_math_test_alt/metrics.json",
+    "variants": [
+      {
+        "label": "Plain PDQ",
+        "categories": {
+          "Geometric": {
+            "MRR": 0.7099024450056972,
+            "Recall@5": 0.7493939393939394
+          },
+          "Photometric": {
+            "MRR": 1.0,
+            "Recall@5": 1.0
+          }
+        }
+      },
+      {
+        "label": "MathHash alignment",
+        "categories": {
+          "Geometric": {
+            "MRR": 0.8830944494364481,
+            "Recall@5": 0.9072727272727272
+          },
+          "Photometric": {
+            "MRR": 0.8974887418931483,
+            "Recall@5": 0.9093333333333333
+          }
+        }
+      },
+      {
+        "label": "VisHash crop",
+        "categories": {
+          "Geometric": {
+            "MRR": 0.9029140565178277,
+            "Recall@5": 0.9227272727272727
+          },
+          "Photometric": {
+            "MRR": 0.9123651557461074,
+            "Recall@5": 0.9215
+          }
+        }
+      }
+    ]
+  }
+}

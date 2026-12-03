@@ -1,0 +1,112 @@
+id: g054-velocity-position
+axes:
+  xlim:
+  - -1
+  - 7
+  ylim:
+  - -2
+  - 10
+  mode: origin
+  xlabel: $x$
+  ylabel: $y$
+  title: Position curve with velocity tangent
+  legend: false
+style:
+  grid: true
+  grid_color: '#e5e9ed'
+  grid_width: 0.55
+layers:
+  position:
+    type: curve
+    domain:
+    - -1
+    - 7
+    y: 0.22*t**2+0.5
+    style:
+      color: '#245a8d'
+      linewidth: 2
+  tangent:
+    type: curve
+    domain:
+    - -1
+    - 7
+    y: 1.76*t-3.02
+    style:
+      color: '#bd593c'
+      linestyle: --
+  at:
+    type: points
+    xy:
+    - - 4
+      - 4.02
+    labels:
+    - $t=4$
+    style:
+      color: '#222222'
+      label_offset:
+      - 5
+      - 8
+variants:
+  content-shift:
+    kind: content
+    changes:
+      layers:
+        position:
+          y: 0.22*t**2+1.7
+        tangent:
+          y: 1.76*t-1.82
+        at:
+          xy:
+          - - 4
+            - 5.22
+  content-view:
+    kind: content
+    changes:
+      axes:
+        xlabel: $u$
+        ylabel: $g(u)$
+  visual-paper:
+    kind: visual
+    changes:
+      style:
+        background: '#f6f1e7'
+        axes_background: '#fffdf7'
+        ink: '#30333a'
+        grid: true
+        grid_color: '#ddd6c8'
+        grid_width: 0.45
+        font_family: DejaVu Serif
+        font_size: 9.5
+  visual-ink:
+    kind: visual
+    changes:
+      style:
+        background: '#f3f6f8'
+        axes_background: '#f9fbfc'
+        grid: true
+        grid_color: '#ced9df'
+        grid_linestyle: ':'
+        grid_width: 0.8
+        axis_width: 1.15
+        tick_direction: inout
+        font_size: 10.5
+      layers:
+        position:
+          style:
+            color: '#7a4e9b'
+            linewidth: 2.35
+  visual-raster:
+    kind: visual
+    changes:
+      style:
+        size:
+        - 5.2
+        - 3.8
+        dpi: 108
+        blur: 0.12
+        jpeg_quality: 94
+        margins:
+        - 0.16
+        - 0.17
+        - 0.05
+        - 0.1

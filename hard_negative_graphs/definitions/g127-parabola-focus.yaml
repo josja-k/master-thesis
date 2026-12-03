@@ -1,0 +1,142 @@
+id: g127-parabola-focus
+axes:
+  xlim:
+  - -3.42
+  - 3.48
+  ylim:
+  - -3.25
+  - 3.55
+  title: Parabola and focus
+  xlabel: $x$
+  ylabel: $y$
+  mode: origin
+  equal_aspect: true
+style:
+  size:
+  - 4.8
+  - 4.1
+  grid: false
+  grid_color: '#e7e7e7'
+layers:
+  curve:
+    type: curve
+    domain:
+    - -3.23
+    - 2.07
+    x: t
+    y: (0.29)*(t-(-0.58))**2+(-0.41)
+    style:
+      color: '#b07725'
+      linewidth: 1.8
+  focus:
+    type: points
+    xy:
+    - - -0.58
+      - 0.452069
+    labels:
+    - $F$
+    style:
+      color: '#245a82'
+  directrix:
+    type: polyline
+    xy:
+    - - -3.4
+      - -1.272069
+    - - 3.5
+      - -1.272069
+    style:
+      color: '#a04e36'
+      linestyle: --
+  axis:
+    type: polyline
+    xy:
+    - - -0.58
+      - -3.3
+    - - -0.58
+      - 3.6
+    style:
+      color: '#888888'
+      linestyle: ':'
+variants:
+  modified-geometry:
+    kind: content
+    changes:
+      layers:
+        curve:
+          y: (0.1885)*(t-(-0.58))**2+(-0.41)
+        focus:
+          xy:
+          - - -0.58
+            - 0.9162599
+        directrix:
+          xy:
+          - - -3.4
+            - -1.7362599
+          - - 3.5
+            - -1.7362599
+  alternate-measure:
+    kind: content
+    changes:
+      layers:
+        curve:
+          domain:
+          - -2.51
+          - 2.79
+          y: (0.29)*(t-(0.14))**2+(0.040000000000000036)
+        focus:
+          xy:
+          - - 0.14
+            - 0.902069
+        directrix:
+          xy:
+          - - -3.4
+            - -0.822069
+          - - 3.5
+            - -0.822069
+        axis:
+          xy:
+          - - 0.14
+            - -3.3
+          - - 0.14
+            - 3.6
+  alternate-ink:
+    kind: visual
+    changes:
+      style:
+        background: '#fbfaf6'
+        axes_background: '#fbfaf6'
+        font_family: DejaVu Serif
+        font_size: 10.5
+        grid: true
+        grid_color: '#e6e1d8'
+        dpi: 135
+  fine-hatch:
+    kind: visual
+    changes:
+      style:
+        font_family: DejaVu Sans
+        font_size: 9
+        tick_direction: in
+        axis_width: 1.15
+        grid: true
+        grid_linestyle: ':'
+        grid_width: 0.45
+  print-texture:
+    kind: visual
+    changes:
+      style:
+        size:
+        - 5.4
+        - 4.1
+        dpi: 105
+        background: '#f4f0e8'
+        axes_background: '#faf8f3'
+        font_family: DejaVu Serif
+        font_size: 9.5
+        jpeg_quality: 92
+        blur: 0.15
+        margins:
+        - 0.17
+        - 0.17
+        - 0.04
+        - 0.1

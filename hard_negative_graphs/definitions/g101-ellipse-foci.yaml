@@ -1,0 +1,110 @@
+id: g101-ellipse-foci
+axes:
+  xlim:
+  - -3.42
+  - 3.48
+  ylim:
+  - -3.25
+  - 3.55
+  title: Ellipse with foci
+  xlabel: $x$
+  ylabel: $y$
+  mode: box
+  equal_aspect: true
+style:
+  size:
+  - 5
+  - 3.8
+  grid: false
+  grid_color: '#e7e7e7'
+layers:
+  conic:
+    type: curve
+    domain:
+    - 0
+    - 6.283185307179586
+    x: (1.85798660)*cos(t)+(-0.69746213)*sin(t)
+    y: (1.59699274)*cos(t)+(0.81144721)*sin(t)
+    style:
+      color: '#815b91'
+      linewidth: 1.8
+  foci:
+    type: points
+    xy:
+    - - -1.6714268
+      - -1.4366393
+    - - 1.6714268
+      - 1.4366393
+    labels:
+    - $F_1$
+    - $F_2$
+    style:
+      color: '#b07725'
+variants:
+  modified-geometry:
+    kind: content
+    changes:
+      layers:
+        conic:
+          x: (1.85798660)*cos(t)+(-0.94515897)*sin(t)
+          y: (1.59699274)*cos(t)+(1.09962472)*sin(t)
+        foci:
+          xy:
+          - - -1.4976447
+            - -1.2872686
+          - - 1.4976447
+            - 1.2872686
+  alternate-measure:
+    kind: content
+    changes:
+      layers:
+        conic:
+          x: (1.02310653)*cos(t)+(-0.97223784)*sin(t)
+          y: (2.22615207)*cos(t)+(0.44682612)*sin(t)
+        foci:
+          xy:
+          - - -0.9203768
+            - -2.0026249
+          - - 0.9203768
+            - 2.0026249
+  alternate-ink:
+    kind: visual
+    changes:
+      style:
+        background: '#fbfaf6'
+        axes_background: '#fbfaf6'
+        font_family: DejaVu Serif
+        font_size: 10.5
+        grid: true
+        grid_color: '#e6e1d8'
+        dpi: 135
+  fine-hatch:
+    kind: visual
+    changes:
+      style:
+        font_family: DejaVu Sans
+        font_size: 9
+        tick_direction: in
+        axis_width: 1.15
+        grid: true
+        grid_linestyle: ':'
+        grid_width: 0.45
+  print-texture:
+    kind: visual
+    changes:
+      style:
+        size:
+        - 5.4
+        - 4.1
+        dpi: 105
+        background: '#f4f0e8'
+        axes_background: '#faf8f3'
+        font_family: DejaVu Serif
+        font_size: 9.5
+        jpeg_quality: 92
+        blur: 0.15
+        margins:
+        - 0.17
+        - 0.17
+        - 0.04
+        - 0.1

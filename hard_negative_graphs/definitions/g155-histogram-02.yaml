@@ -1,0 +1,79 @@
+id: g155-histogram-02
+axes:
+  xlim:
+  - 0
+  - 10
+  ylim:
+  - 0
+  - 19
+  title: Measured frequencies by bin
+  xlabel: Measurement
+  ylabel: Frequency
+style:
+  grid: true
+layers:
+  distribution:
+    type: bars
+    x:
+    - 1.0
+    - 3.0
+    - 5.0
+    - 7.0
+    - 9.0
+    height:
+    - 15
+    - 10
+    - 5
+    - 4
+    - 2
+    width: 2
+    style:
+      facecolor: '#805284'
+      edgecolor: '#35444d'
+      linewidth: 0.65
+variants:
+  quantitative-change-a:
+    kind: content
+    changes:
+      layers:
+        distribution:
+          height:
+          - 12
+          - 13
+          - 5
+          - 4
+          - 2
+  quantitative-change-b:
+    kind: content
+    changes:
+      layers:
+        distribution:
+          height:
+          - 12
+          - 10
+          - 5
+          - 7
+          - 2
+  new-inks:
+    kind: visual
+    changes:
+      layers:
+        distribution:
+          style:
+            facecolor: '#236c78'
+  different-typesetting:
+    kind: visual
+    changes:
+      style:
+        tick_direction: in
+        axis_width: 1.3
+        font_size: 9
+      layers:
+        distribution:
+          style:
+            hatch: //
+  lower-resolution:
+    kind: visual
+    changes:
+      style:
+        dpi: 72

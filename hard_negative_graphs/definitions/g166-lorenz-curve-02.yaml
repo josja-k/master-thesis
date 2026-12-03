@@ -1,0 +1,83 @@
+id: g166-lorenz-curve-02
+axes:
+  xlim:
+  - 0
+  - 1
+  ylim:
+  - 0
+  - 1.03
+  equal_aspect: true
+  title: Lorenz curve and equality line
+  xlabel: Cumulative population share
+  ylabel: Cumulative income share
+  legend: true
+style:
+  grid: true
+layers:
+  equality:
+    type: curve
+    domain:
+    - 0
+    - 1
+    y: t
+    label: Perfect equality
+    style:
+      color: '#848484'
+      linewidth: 1.9
+      linestyle: --
+  model:
+    type: curve
+    domain:
+    - 0
+    - 1
+    y: t**2.4000
+    label: Lorenz curve
+    style:
+      color: '#805284'
+      linewidth: 1.9
+      linestyle: '-'
+variants:
+  quantitative-change-a:
+    kind: content
+    changes:
+      layers:
+        model:
+          y: t**2.9500
+  quantitative-change-b:
+    kind: content
+    changes:
+      layers:
+        model:
+          y: t**2.0500
+  new-inks:
+    kind: visual
+    changes:
+      layers:
+        equality:
+          style:
+            color: '#405995'
+        model:
+          style:
+            color: '#a16030'
+  different-typesetting:
+    kind: visual
+    changes:
+      style:
+        margins:
+        - 0.19
+        - 0.2
+        - 0.09
+        - 0.14
+        font_size: 9.5
+      layers:
+        equality:
+          style:
+            linewidth: 2.6
+        model:
+          style:
+            linewidth: 2.6
+  soft-focus:
+    kind: visual
+    changes:
+      style:
+        blur: 1.1

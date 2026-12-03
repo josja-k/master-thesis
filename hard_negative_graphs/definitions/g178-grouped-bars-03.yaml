@@ -1,0 +1,132 @@
+id: g178-grouped-bars-03
+axes:
+  xlim:
+  - 0.45
+  - 6.55
+  ylim:
+  - 0
+  - 10
+  title: Grouped comparison by category
+  xlabel: Category
+  ylabel: Measured value
+  xticks:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  xticklabels:
+  - A
+  - B
+  - C
+  - D
+  - E
+  - F
+  legend: true
+style:
+  grid: true
+layers:
+  a:
+    type: bars
+    x:
+    - 0.81
+    - 1.81
+    - 2.81
+    - 3.81
+    - 4.81
+    - 5.81
+    height:
+    - 4
+    - 3
+    - 6
+    - 4
+    - 5
+    - 3
+    width: 0.35
+    label: Series A
+    style:
+      facecolor: '#236c78'
+      edgecolor: '#35444d'
+      linewidth: 0.65
+  b:
+    type: bars
+    x:
+    - 1.19
+    - 2.19
+    - 3.19
+    - 4.19
+    - 5.19
+    - 6.19
+    height:
+    - 2
+    - 5
+    - 3
+    - 7
+    - 2
+    - 4
+    width: 0.35
+    label: Series B
+    style:
+      facecolor: '#ad4b4f'
+      edgecolor: '#35444d'
+      linewidth: 0.65
+variants:
+  quantitative-change-a:
+    kind: content
+    changes:
+      layers:
+        a:
+          height:
+          - 4
+          - 3
+          - 8
+          - 4
+          - 5
+          - 3
+  quantitative-change-b:
+    kind: content
+    changes:
+      layers:
+        b:
+          height:
+          - 2
+          - 5
+          - 3
+          - 7
+          - 2
+          - 6
+  new-inks:
+    kind: visual
+    changes:
+      layers:
+        a:
+          style:
+            facecolor: '#285f91'
+        b:
+          style:
+            facecolor: '#b25739'
+  different-typesetting:
+    kind: visual
+    changes:
+      style:
+        margins:
+        - 0.19
+        - 0.2
+        - 0.09
+        - 0.14
+        font_size: 9.5
+      layers:
+        a:
+          style:
+            hatch: //
+        b:
+          style:
+            hatch: ..
+  larger-canvas:
+    kind: visual
+    changes:
+      style:
+        size:
+        - 6.2
+        - 4.65

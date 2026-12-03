@@ -1,0 +1,87 @@
+id: g105-cycloid-arc
+axes:
+  xlim:
+  - -3.42
+  - 3.48
+  ylim:
+  - -1.6
+  - 2.2
+  title: One period of a rolling-circle curve
+  xlabel: $x$
+  ylabel: $y$
+  mode: hidden
+  equal_aspect: true
+style:
+  size:
+  - 5
+  - 3.8
+  grid: false
+  grid_color: '#e7e7e7'
+layers:
+  parametric:
+    type: curve
+    domain:
+    - 0
+    - 6.283185307179586
+    x: (0.9)*(t-pi)-(0.54)*sin(t)
+    y: (0.9)-(0.54)*cos(t)-0.65
+    samples: 1001
+    style:
+      color: '#47795e'
+      linewidth: 1.8
+variants:
+  modified-geometry:
+    kind: content
+    changes:
+      layers:
+        parametric:
+          x: (0.9)*(t-pi)-(0.2268)*sin(t)
+          y: (0.9)-(0.2268)*cos(t)-0.65
+  alternate-measure:
+    kind: content
+    changes:
+      layers:
+        parametric:
+          x: (0.9)*(t-pi)-(0.8748000000000001)*sin(t)
+          y: (0.9)-(0.8748000000000001)*cos(t)-0.65
+  alternate-ink:
+    kind: visual
+    changes:
+      style:
+        background: '#fbfaf6'
+        axes_background: '#fbfaf6'
+        font_family: DejaVu Serif
+        font_size: 10.5
+        grid: true
+        grid_color: '#e6e1d8'
+        dpi: 135
+  fine-hatch:
+    kind: visual
+    changes:
+      style:
+        font_family: DejaVu Sans
+        font_size: 9
+        tick_direction: in
+        axis_width: 1.15
+        grid: true
+        grid_linestyle: ':'
+        grid_width: 0.45
+  print-texture:
+    kind: visual
+    changes:
+      style:
+        size:
+        - 5.4
+        - 4.1
+        dpi: 105
+        background: '#f4f0e8'
+        axes_background: '#faf8f3'
+        font_family: DejaVu Serif
+        font_size: 9.5
+        jpeg_quality: 92
+        blur: 0.15
+        margins:
+        - 0.17
+        - 0.17
+        - 0.04
+        - 0.1

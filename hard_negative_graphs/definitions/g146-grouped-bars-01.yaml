@@ -1,0 +1,122 @@
+id: g146-grouped-bars-01
+axes:
+  xlim:
+  - 0.45
+  - 5.55
+  ylim:
+  - 0
+  - 10
+  title: Grouped comparison by category
+  xlabel: Category
+  ylabel: Measured value
+  xticks:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  xticklabels:
+  - A
+  - B
+  - C
+  - D
+  - E
+  legend: true
+style:
+  grid: true
+layers:
+  a:
+    type: bars
+    x:
+    - 0.81
+    - 1.81
+    - 2.81
+    - 3.81
+    - 4.81
+    height:
+    - 2
+    - 5
+    - 3
+    - 4
+    - 7
+    width: 0.35
+    label: Series A
+    style:
+      facecolor: '#285f91'
+      edgecolor: '#35444d'
+      linewidth: 0.65
+  b:
+    type: bars
+    x:
+    - 1.19
+    - 2.19
+    - 3.19
+    - 4.19
+    - 5.19
+    height:
+    - 4
+    - 2
+    - 6
+    - 5
+    - 3
+    width: 0.35
+    label: Series B
+    style:
+      facecolor: '#b25739'
+      edgecolor: '#35444d'
+      linewidth: 0.65
+variants:
+  quantitative-change-a:
+    kind: content
+    changes:
+      layers:
+        a:
+          height:
+          - 4
+          - 5
+          - 3
+          - 4
+          - 7
+  quantitative-change-b:
+    kind: content
+    changes:
+      layers:
+        b:
+          height:
+          - 4
+          - 2
+          - 6
+          - 5
+          - 5
+  new-inks:
+    kind: visual
+    changes:
+      layers:
+        a:
+          style:
+            facecolor: '#405995'
+        b:
+          style:
+            facecolor: '#a16030'
+  different-typesetting:
+    kind: visual
+    changes:
+      style:
+        margins:
+        - 0.19
+        - 0.2
+        - 0.09
+        - 0.14
+        font_size: 9.5
+      layers:
+        a:
+          style:
+            hatch: //
+        b:
+          style:
+            hatch: ..
+  soft-focus:
+    kind: visual
+    changes:
+      style:
+        blur: 1.1

@@ -1,0 +1,90 @@
+id: g086-spiral-parametric
+axes:
+  xlim:
+  - -3.42
+  - 3.48
+  ylim:
+  - -3.25
+  - 3.55
+  title: Parametric spiral
+  xlabel: $x$
+  ylabel: $y$
+  mode: hidden
+  equal_aspect: true
+style:
+  size:
+  - 5
+  - 3.8
+  grid: true
+  grid_color: '#e7e7e7'
+layers:
+  parametric:
+    type: curve
+    domain:
+    - 0
+    - 15.079644737231007
+    x: 2.1000000*t/15.07964474*cos((1)*t)
+    y: 2.1000000*t/15.07964474*sin((1)*t)
+    samples: 1001
+    style:
+      color: '#815b91'
+      linewidth: 1.8
+variants:
+  modified-geometry:
+    kind: content
+    changes:
+      layers:
+        parametric:
+          domain:
+          - 0
+          - 19.163715186897736
+          x: 2.1000000*t/19.16371519*cos((1)*t)
+          y: 2.1000000*t/19.16371519*sin((1)*t)
+  alternate-measure:
+    kind: content
+    changes:
+      layers:
+        parametric:
+          x: 2.6700000*t/15.07964474*cos((1)*t)
+          y: 2.6700000*t/15.07964474*sin((1)*t)
+  alternate-ink:
+    kind: visual
+    changes:
+      style:
+        background: '#fbfaf6'
+        axes_background: '#fbfaf6'
+        font_family: DejaVu Serif
+        font_size: 10.5
+        grid: true
+        grid_color: '#e6e1d8'
+        dpi: 135
+  fine-hatch:
+    kind: visual
+    changes:
+      style:
+        font_family: DejaVu Sans
+        font_size: 9
+        tick_direction: in
+        axis_width: 1.15
+        grid: true
+        grid_linestyle: ':'
+        grid_width: 0.45
+  print-texture:
+    kind: visual
+    changes:
+      style:
+        size:
+        - 5.4
+        - 4.1
+        dpi: 105
+        background: '#f4f0e8'
+        axes_background: '#faf8f3'
+        font_family: DejaVu Serif
+        font_size: 9.5
+        jpeg_quality: 92
+        blur: 0.15
+        margins:
+        - 0.17
+        - 0.17
+        - 0.04
+        - 0.1

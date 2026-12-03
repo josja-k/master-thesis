@@ -1,0 +1,169 @@
+id: g164-scatter-clusters-02
+axes:
+  xlim:
+  - 0
+  - 10
+  ylim:
+  - 0
+  - 10
+  title: Groups in a bivariate sample
+  xlabel: Measurement X
+  ylabel: Measurement Y
+  legend: true
+style:
+  grid: true
+layers:
+  cluster-0:
+    type: points
+    xy:
+    - - 2.52097
+      - 5.66019
+    - - 1.08082
+      - 6.24579
+    - - 1.91733
+      - 6.29525
+    - - 2.21669
+      - 6.7849
+    - - 0.87359
+      - 6.38928
+    - - 2.90623
+      - 7.32331
+    - - 2.70233
+      - 7.29379
+    label: Group 1
+    style:
+      color: '#805284'
+      marker: o
+      markersize: 5
+  cluster-1:
+    type: points
+    xy:
+    - - 5.85727
+      - 1.1673
+    - - 5.69678
+      - 1.1607
+    - - 6.78031
+      - 1.97947
+    - - 6.3524
+      - 2.33109
+    - - 5.06614
+      - 1.60543
+    - - 7.17556
+      - 1.40143
+    - - 5.36958
+      - 1.70685
+    - - 6.39467
+      - 1.48966
+    label: Group 2
+    style:
+      color: '#3e7c59'
+      marker: s
+      markersize: 5
+  cluster-2:
+    type: points
+    xy:
+    - - 8.71748
+      - 5.93044
+    - - 7.28467
+      - 5.8644
+    - - 8.71467
+      - 5.53879
+    - - 7.93211
+      - 5.40718
+    - - 7.81465
+      - 6.32638
+    - - 7.86402
+      - 5.29253
+    - - 8.71353
+      - 6.58951
+    - - 7.00639
+      - 6.17482
+    - - 7.50416
+      - 6.31922
+    label: Group 3
+    style:
+      color: '#ac6f2b'
+      marker: D
+      markersize: 5
+variants:
+  quantitative-change-a:
+    kind: content
+    changes:
+      layers:
+        cluster-0:
+          xy:
+          - - 2.52097
+            - 6.76019
+          - - 1.08082
+            - 7.34579
+          - - 1.91733
+            - 7.39525
+          - - 2.21669
+            - 7.8849
+          - - 0.87359
+            - 7.48928
+          - - 2.90623
+            - 8.42331
+          - - 2.70233
+            - 8.39379
+  quantitative-change-b:
+    kind: content
+    changes:
+      layers:
+        cluster-1:
+          xy:
+          - - 6.90727
+            - 1.1673
+          - - 6.74678
+            - 1.1607
+          - - 7.83031
+            - 1.97947
+          - - 7.4024
+            - 2.33109
+          - - 6.11614
+            - 1.60543
+          - - 8.22556
+            - 1.40143
+          - - 6.41958
+            - 1.70685
+          - - 7.44467
+            - 1.48966
+  new-inks:
+    kind: visual
+    changes:
+      layers:
+        cluster-0:
+          style:
+            color: '#236c78'
+        cluster-1:
+          style:
+            color: '#ad4b4f'
+        cluster-2:
+          style:
+            color: '#6b6e36'
+  different-typesetting:
+    kind: visual
+    changes:
+      style:
+        font_family: DejaVu Serif
+        math_fontset: dejavuserif
+        font_size: 11
+      layers:
+        cluster-0:
+          style:
+            markersize: 6.3
+            markeredgewidth: 1.2
+        cluster-1:
+          style:
+            markersize: 6.3
+            markeredgewidth: 1.2
+        cluster-2:
+          style:
+            markersize: 6.3
+            markeredgewidth: 1.2
+  centred-on-cream:
+    kind: visual
+    changes:
+      style:
+        background: '#fbf2df'
+        axes_background: '#fdf7eb'

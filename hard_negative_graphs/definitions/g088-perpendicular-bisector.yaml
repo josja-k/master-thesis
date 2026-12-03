@@ -1,0 +1,138 @@
+id: g088-perpendicular-bisector
+axes:
+  xlim:
+  - -3.42
+  - 3.48
+  ylim:
+  - -3.25
+  - 3.55
+  title: Perpendicular bisector locus
+  xlabel: $x$
+  ylabel: $y$
+  mode: box
+  equal_aspect: true
+style:
+  size:
+  - 5
+  - 3.8
+  grid: false
+  grid_color: '#e7e7e7'
+layers:
+  line:
+    type: polyline
+    xy:
+    - - -1.8
+      - -0.4
+    - - 1.55
+      - 0.76
+    style:
+      color: '#888888'
+      linestyle: --
+  bisector:
+    type: polyline
+    xy:
+    - - 0.5948564
+      - -1.8988956
+    - - -0.8448564
+      - 2.2588956
+    style:
+      color: '#245a82'
+      linewidth: 1.8
+  endpoints:
+    type: points
+    xy:
+    - - -1.8
+      - -0.4
+    - - 1.55
+      - 0.76
+    labels:
+    - $A$
+    - $B$
+    style:
+      color: '#a04e36'
+variants:
+  modified-geometry:
+    kind: content
+    changes:
+      layers:
+        line:
+          xy:
+          - - -1.8
+            - -0.4
+          - - 2.18
+            - 1.18
+        bisector:
+          xy:
+          - - 1.001742
+            - -1.6547677
+          - - -0.621742
+            - 2.4347677
+        endpoints:
+          xy:
+          - - -1.8
+            - -0.4
+          - - 2.18
+            - 1.18
+  alternate-measure:
+    kind: content
+    changes:
+      layers:
+        line:
+          xy:
+          - - -2.14
+            - 0.22
+          - - 1.55
+            - 0.76
+        bisector:
+          xy:
+          - - 0.0235582
+            - -1.6868143
+          - - -0.6135582
+            - 2.6668143
+        endpoints:
+          xy:
+          - - -2.14
+            - 0.22
+          - - 1.55
+            - 0.76
+  alternate-ink:
+    kind: visual
+    changes:
+      style:
+        background: '#fbfaf6'
+        axes_background: '#fbfaf6'
+        font_family: DejaVu Serif
+        font_size: 10.5
+        grid: true
+        grid_color: '#e6e1d8'
+        dpi: 135
+  fine-hatch:
+    kind: visual
+    changes:
+      style:
+        font_family: DejaVu Sans
+        font_size: 9
+        tick_direction: in
+        axis_width: 1.15
+        grid: true
+        grid_linestyle: ':'
+        grid_width: 0.45
+  print-texture:
+    kind: visual
+    changes:
+      style:
+        size:
+        - 5.4
+        - 4.1
+        dpi: 105
+        background: '#f4f0e8'
+        axes_background: '#faf8f3'
+        font_family: DejaVu Serif
+        font_size: 9.5
+        jpeg_quality: 92
+        blur: 0.15
+        margins:
+        - 0.17
+        - 0.17
+        - 0.04
+        - 0.1

@@ -1,0 +1,60 @@
+id: g149-dose-response-01
+axes:
+  xlim:
+  - 0
+  - 10
+  ylim:
+  - 0
+  - 10
+  title: Dose response with saturation
+  xlabel: Dose (mg)
+  ylabel: Response (units)
+  legend: false
+style:
+  grid: true
+layers:
+  model:
+    type: curve
+    domain:
+    - 0
+    - 10
+    y: 9.5*t**(1.4000)/(3.0000**(1.4000)+t**(1.4000))
+    style:
+      color: '#285f91'
+      linewidth: 1.9
+      linestyle: '-'
+variants:
+  quantitative-change-a:
+    kind: content
+    changes:
+      layers:
+        model:
+          y: 9.5*t**(1.4000)/(4.0000**(1.4000)+t**(1.4000))
+  quantitative-change-b:
+    kind: content
+    changes:
+      layers:
+        model:
+          y: 9.5*t**(0.8960)/(3.0000**(0.8960)+t**(0.8960))
+  new-inks:
+    kind: visual
+    changes:
+      layers:
+        model:
+          style:
+            color: '#805284'
+  different-typesetting:
+    kind: visual
+    changes:
+      style:
+        grid: false
+        grid_linestyle: ':'
+        grid_color: '#9eb1bd'
+        axis_width: 1.25
+      layers: {}
+  centred-on-cream:
+    kind: visual
+    changes:
+      style:
+        background: '#fbf2df'
+        axes_background: '#fdf7eb'

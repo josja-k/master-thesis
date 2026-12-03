@@ -1,0 +1,59 @@
+id: g169-seasonal-series-03
+axes:
+  xlim:
+  - 0
+  - 10
+  ylim:
+  - 0
+  - 10
+  title: Seasonal series with drift
+  xlabel: Time (hours)
+  ylabel: Demand (kW)
+style:
+  grid: true
+layers:
+  series:
+    type: curve
+    domain:
+    - 0
+    - 10
+    y: 4.8000+(0.08)*t+2.2*sin(2.7*t+(0))
+    style:
+      color: '#236c78'
+      linewidth: 1.9
+      linestyle: '-'
+variants:
+  quantitative-change-a:
+    kind: content
+    changes:
+      layers:
+        series:
+          y: 5.8500+(0.08)*t+2.2*sin(2.7*t+(0))
+  quantitative-change-b:
+    kind: content
+    changes:
+      layers:
+        series:
+          y: 4.8000+(0.08)*t+2.2*sin(2.7*t+(0.85))
+  new-inks:
+    kind: visual
+    changes:
+      layers:
+        series:
+          style:
+            color: '#805284'
+  different-typesetting:
+    kind: visual
+    changes:
+      style:
+        grid: false
+        grid_linestyle: ':'
+        grid_color: '#9eb1bd'
+        axis_width: 1.25
+      layers: {}
+  centred-on-cream:
+    kind: visual
+    changes:
+      style:
+        background: '#fbf2df'
+        axes_background: '#fdf7eb'

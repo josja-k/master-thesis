@@ -1,0 +1,180 @@
+id: g136-quadratic-residual-01
+axes:
+  xlim:
+  - 0
+  - 10
+  ylim:
+  - -0.8
+  - 11.5
+  title: Residuals from a quadratic model
+  xlabel: Predictor
+  ylabel: Response
+  legend: true
+style:
+  grid: true
+layers:
+  observations:
+    type: points
+    xy:
+    - - 1.5459
+      - 5.32893
+    - - 3.54111
+      - 5.80113
+    - - 3.55329
+      - 5.78369
+    - - 3.73744
+      - 5.2533
+    - - 4.61324
+      - 5.32806
+    - - 6.19822
+      - 7.05892
+    - - 6.26201
+      - 5.81364
+    - - 6.57902
+      - 6.80324
+    - - 6.8099
+      - 7.02404
+    - - 7.27807
+      - 6.92009
+    label: Observations
+    style:
+      color: '#285f91'
+      marker: o
+      markersize: 5
+  model:
+    type: curve
+    domain:
+    - 0
+    - 10
+    y: (3.5000)+(0.7)*t+(-0.035)*t**2
+    label: Reference model
+    style:
+      color: '#b25739'
+      linewidth: 1.9
+      linestyle: --
+  residual-3:
+    type: polyline
+    xy:
+    - - 3.73744
+      - 5.62731
+    - - 3.73744
+      - 5.2533
+    style:
+      color: '#38816c'
+      linewidth: 1.75
+      linestyle: ':'
+  residual-5:
+    type: polyline
+    xy:
+    - - 6.19822
+      - 6.49413
+    - - 6.19822
+      - 7.05892
+    style:
+      color: '#38816c'
+      linewidth: 1.75
+      linestyle: ':'
+  residual-7:
+    type: polyline
+    xy:
+    - - 6.57902
+      - 6.59039
+    - - 6.57902
+      - 6.80324
+    style:
+      color: '#38816c'
+      linewidth: 1.75
+      linestyle: ':'
+variants:
+  quantitative-change-a:
+    kind: content
+    changes:
+      layers:
+        model:
+          y: (4.4500)+(0.7)*t+(-0.035)*t**2
+        residual-3:
+          xy:
+          - - 3.73744
+            - 6.57731
+          - - 3.73744
+            - 5.2533
+        residual-5:
+          xy:
+          - - 6.19822
+            - 7.44413
+          - - 6.19822
+            - 7.05892
+        residual-7:
+          xy:
+          - - 6.57902
+            - 7.54039
+          - - 6.57902
+            - 6.80324
+  quantitative-change-b:
+    kind: content
+    changes:
+      layers:
+        observations:
+          xy:
+          - - 1.5459
+            - 5.32893
+          - - 3.54111
+            - 5.80113
+          - - 3.55329
+            - 5.78369
+          - - 3.73744
+            - 5.2533
+          - - 4.61324
+            - 5.32806
+          - - 6.19822
+            - 5.83892
+          - - 6.26201
+            - 5.81364
+          - - 6.57902
+            - 6.80324
+          - - 6.8099
+            - 7.02404
+          - - 7.27807
+            - 6.92009
+        residual-5:
+          xy:
+          - - 6.19822
+            - 6.49413
+          - - 6.19822
+            - 5.83892
+  new-inks:
+    kind: visual
+    changes:
+      layers:
+        observations:
+          style:
+            color: '#405995'
+        model:
+          style:
+            color: '#a16030'
+        residual-3:
+          style:
+            color: '#477c76'
+        residual-5:
+          style:
+            color: '#405995'
+        residual-7:
+          style:
+            color: '#a16030'
+  different-typesetting:
+    kind: visual
+    changes:
+      style:
+        font_family: DejaVu Serif
+        math_fontset: dejavuserif
+        font_size: 11
+      layers:
+        observations:
+          style:
+            markersize: 6.3
+            markeredgewidth: 1.2
+  soft-focus:
+    kind: visual
+    changes:
+      style:
+        blur: 1.1

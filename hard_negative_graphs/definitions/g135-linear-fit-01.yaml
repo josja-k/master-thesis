@@ -1,0 +1,113 @@
+id: g135-linear-fit-01
+axes:
+  xlim:
+  - 0
+  - 10
+  ylim:
+  - -0.8
+  - 11.5
+  title: Linear reference and observations
+  xlabel: Predictor
+  ylabel: Response
+  legend: true
+style:
+  grid: false
+layers:
+  observations:
+    type: points
+    xy:
+    - - 4.74645
+      - 4.64751
+    - - 6.10553
+      - 5.13069
+    - - 6.4495
+      - 5.36578
+    - - 6.98829
+      - 5.37262
+    - - 7.89008
+      - 7.19592
+    - - 7.90698
+      - 6.57602
+    - - 7.97985
+      - 5.8462
+    - - 8.24831
+      - 7.20101
+    - - 8.37398
+      - 7.66845
+    - - 8.3842
+      - 7.40728
+    label: Observations
+    style:
+      color: '#285f91'
+      marker: o
+      markersize: 5
+  model:
+    type: curve
+    domain:
+    - 0
+    - 10
+    y: (1.6000)+(0.62)*t+(0)*t**2
+    label: Reference model
+    style:
+      color: '#b25739'
+      linewidth: 1.9
+      linestyle: --
+variants:
+  quantitative-change-a:
+    kind: content
+    changes:
+      layers:
+        model:
+          y: (2.5500)+(0.62)*t+(0)*t**2
+  quantitative-change-b:
+    kind: content
+    changes:
+      layers:
+        observations:
+          xy:
+          - - 4.74645
+            - 4.64751
+          - - 6.10553
+            - 5.13069
+          - - 6.4495
+            - 5.36578
+          - - 6.98829
+            - 5.37262
+          - - 7.89008
+            - 7.19592
+          - - 7.90698
+            - 5.35602
+          - - 7.97985
+            - 5.8462
+          - - 8.24831
+            - 7.20101
+          - - 8.37398
+            - 7.66845
+          - - 8.3842
+            - 7.40728
+  new-inks:
+    kind: visual
+    changes:
+      layers:
+        observations:
+          style:
+            color: '#236c78'
+        model:
+          style:
+            color: '#ad4b4f'
+  different-typesetting:
+    kind: visual
+    changes:
+      style:
+        legend_frame: true
+        legend_location: best
+      layers:
+        observations:
+          style:
+            markersize: 6.3
+            markeredgewidth: 1.2
+  lower-resolution:
+    kind: visual
+    changes:
+      style:
+        dpi: 72

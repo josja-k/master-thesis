@@ -1,0 +1,60 @@
+{
+  "source_runs": [
+    "results/noblur-benchmark-test-alt/01_math_test_alt",
+    "results/noblur-benchmark-test/01_flickr_test",
+    "results/noblur-benchmark-test/03_patents_test"
+  ],
+  "images": 1800,
+  "weighting": "category",
+  "excluded_transformations": [
+    "original",
+    "full_colour_inversion"
+  ],
+  "bootstrap": {
+    "confidence": 0.95,
+    "resamples": 10000,
+    "seed": 20261106
+  },
+  "rows": [
+    {
+      "objective": "MRR",
+      "metric": "MRR",
+      "fixed_method": "math_hash",
+      "fixed": 0.9781566249673403,
+      "oracle": 0.9917277943613513,
+      "gain": 0.013571169394010929,
+      "ci_lower": 0.012059856491893834,
+      "ci_upper": 0.015209817019358569
+    },
+    {
+      "objective": "MRR",
+      "metric": "Recall@5",
+      "fixed_method": "math_hash",
+      "fixed": 0.9880777777777826,
+      "oracle": 0.9948727272727309,
+      "gain": 0.006794949494948299,
+      "ci_lower": 0.00555486531986534,
+      "ci_upper": 0.00820541245791248
+    },
+    {
+      "objective": "Recall@5",
+      "metric": "MRR",
+      "fixed_method": "math_hash",
+      "fixed": 0.9781566249673403,
+      "oracle": 0.9861426507714258,
+      "gain": 0.007986025804085473,
+      "ci_lower": 0.006556941189085029,
+      "ci_upper": 0.009583786211728656
+    },
+    {
+      "objective": "Recall@5",
+      "metric": "Recall@5",
+      "fixed_method": "math_hash",
+      "fixed": 0.9880777777777826,
+      "oracle": 0.9964696969696997,
+      "gain": 0.008391919191917063,
+      "ci_lower": 0.007178451178451212,
+      "ci_upper": 0.009776809764309797
+    }
+  ]
+}

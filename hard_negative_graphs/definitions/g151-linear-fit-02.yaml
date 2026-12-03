@@ -1,0 +1,118 @@
+id: g151-linear-fit-02
+axes:
+  xlim:
+  - 0
+  - 10
+  ylim:
+  - -0.8
+  - 11.5
+  title: Linear reference and observations
+  xlabel: Predictor
+  ylabel: Response
+  legend: true
+style:
+  grid: true
+layers:
+  observations:
+    type: points
+    xy:
+    - - 0.75991
+      - 7.66695
+    - - 1.29302
+      - 7.95053
+    - - 2.35617
+      - 6.42175
+    - - 2.68174
+      - 5.57223
+    - - 3.2494
+      - 6.15319
+    - - 3.49205
+      - 5.58344
+    - - 4.86287
+      - 5.83705
+    - - 5.23863
+      - 4.40275
+    - - 5.93369
+      - 4.91942
+    - - 6.06849
+      - 4.08952
+    - - 8.2114
+      - 2.21113
+    label: Observations
+    style:
+      color: '#805284'
+      marker: o
+      markersize: 5
+  model:
+    type: curve
+    domain:
+    - 0
+    - 10
+    y: (8.1000)+(-0.61)*t+(0)*t**2
+    label: Reference model
+    style:
+      color: '#3e7c59'
+      linewidth: 1.9
+      linestyle: --
+variants:
+  quantitative-change-a:
+    kind: content
+    changes:
+      layers:
+        model:
+          y: (7.1500)+(-0.61)*t+(0)*t**2
+  quantitative-change-b:
+    kind: content
+    changes:
+      layers:
+        observations:
+          xy:
+          - - 0.75991
+            - 7.66695
+          - - 1.29302
+            - 7.95053
+          - - 2.35617
+            - 6.42175
+          - - 2.68174
+            - 5.57223
+          - - 3.2494
+            - 6.15319
+          - - 3.49205
+            - 4.36344
+          - - 4.86287
+            - 5.83705
+          - - 5.23863
+            - 4.40275
+          - - 5.93369
+            - 4.91942
+          - - 6.06849
+            - 4.08952
+          - - 8.2114
+            - 2.21113
+  new-inks:
+    kind: visual
+    changes:
+      layers:
+        observations:
+          style:
+            color: '#405995'
+        model:
+          style:
+            color: '#a16030'
+  different-typesetting:
+    kind: visual
+    changes:
+      style:
+        tick_direction: in
+        axis_width: 1.3
+        font_size: 9
+      layers:
+        observations:
+          style:
+            markersize: 6.3
+            markeredgewidth: 1.2
+  soft-focus:
+    kind: visual
+    changes:
+      style:
+        blur: 1.1

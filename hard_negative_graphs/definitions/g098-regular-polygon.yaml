@@ -1,0 +1,126 @@
+id: g098-regular-polygon
+axes:
+  xlim:
+  - -3.42
+  - 3.48
+  ylim:
+  - -3.25
+  - 3.55
+  title: Regular polygon in a circle
+  xlabel: $x$
+  ylabel: $y$
+  mode: box
+  equal_aspect: true
+style:
+  size:
+  - 4.8
+  - 4.1
+  grid: false
+  grid_color: '#e7e7e7'
+layers:
+  circle:
+    type: curve
+    domain:
+    - 0
+    - 6.283185307179586
+    x: 2.12*cos(t)
+    y: 2.12*sin(t)
+    style:
+      color: '#245a82'
+      linewidth: 1.7
+  hexagon:
+    type: polygon
+    xy:
+    - - 2.0641728
+      - 0.4833123
+    - - 0.1782071
+      - 2.1124967
+    - - -1.9540347
+      - 0.8222824
+    - - -1.385867
+      - -1.6042982
+    - - 1.0975218
+      - -1.8137932
+    style:
+      facecolor: '#f0e9df'
+      edgecolor: '#a04e36'
+      hatch: //
+variants:
+  modified-geometry:
+    kind: content
+    changes:
+      layers:
+        circle:
+          x: 2.6*cos(t)
+          y: 2.6*sin(t)
+        hexagon:
+          xy:
+          - - 2.5315326
+            - 0.5927416
+          - - 0.2185559
+            - 2.5907978
+          - - -2.3964577
+            - 1.0084595
+          - - -1.6996482
+            - -1.9675355
+          - - 1.3460173
+            - -2.2244634
+  alternate-measure:
+    kind: content
+    changes:
+      layers:
+        hexagon:
+          xy:
+          - - 2.0641728
+            - 0.4833123
+          - - 0.6135256
+            - 2.0292822
+          - - -1.4506472
+            - 1.5459699
+          - - -2.0641728
+            - -0.4833123
+          - - -0.6135256
+            - -2.0292822
+          - - 1.4506472
+            - -1.5459699
+  alternate-ink:
+    kind: visual
+    changes:
+      style:
+        background: '#fbfaf6'
+        axes_background: '#fbfaf6'
+        font_family: DejaVu Serif
+        font_size: 10.5
+        grid: true
+        grid_color: '#e6e1d8'
+        dpi: 135
+  fine-hatch:
+    kind: visual
+    changes:
+      style:
+        font_family: DejaVu Sans
+        font_size: 9
+        tick_direction: in
+        axis_width: 1.15
+        grid: true
+        grid_linestyle: ':'
+        grid_width: 0.45
+  print-texture:
+    kind: visual
+    changes:
+      style:
+        size:
+        - 5.4
+        - 4.1
+        dpi: 105
+        background: '#f4f0e8'
+        axes_background: '#faf8f3'
+        font_family: DejaVu Serif
+        font_size: 9.5
+        jpeg_quality: 92
+        blur: 0.15
+        margins:
+        - 0.17
+        - 0.17
+        - 0.04
+        - 0.1

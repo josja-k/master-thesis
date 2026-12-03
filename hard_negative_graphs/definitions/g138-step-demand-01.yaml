@@ -1,0 +1,119 @@
+id: g138-step-demand-01
+axes:
+  xlim:
+  - 0
+  - 10
+  ylim:
+  - 0
+  - 10
+  title: Demand in successive intervals
+  xlabel: Hour
+  ylabel: Load (kW)
+style:
+  grid: false
+layers:
+  usage:
+    type: polyline
+    xy:
+    - - 0
+      - 2
+    - - 1.7
+      - 2
+    - - 1.7
+      - 4
+    - - 3.5
+      - 4
+    - - 3.5
+      - 3
+    - - 5.8
+      - 3
+    - - 5.8
+      - 6
+    - - 7.6
+      - 6
+    - - 7.6
+      - 5
+    - - 10
+      - 5
+    style:
+      color: '#285f91'
+      linewidth: 1.75
+      linestyle: '-'
+variants:
+  quantitative-change-a:
+    kind: content
+    changes:
+      layers:
+        usage:
+          xy:
+          - - 0
+            - 2
+          - - 1.7
+            - 2
+          - - 1.7
+            - 4
+          - - 3.5
+            - 4
+          - - 3.5
+            - 4.2
+          - - 5.8
+            - 4.2
+          - - 5.8
+            - 6
+          - - 7.6
+            - 6
+          - - 7.6
+            - 5
+          - - 10
+            - 5
+  quantitative-change-b:
+    kind: content
+    changes:
+      layers:
+        usage:
+          xy:
+          - - 0
+            - 2
+          - - 1.7
+            - 2
+          - - 1.7
+            - 4
+          - - 4.3
+            - 4
+          - - 4.3
+            - 3
+          - - 5.8
+            - 3
+          - - 5.8
+            - 6
+          - - 7.6
+            - 6
+          - - 7.6
+            - 5
+          - - 10
+            - 5
+  new-inks:
+    kind: visual
+    changes:
+      layers:
+        usage:
+          style:
+            color: '#805284'
+  different-typesetting:
+    kind: visual
+    changes:
+      style:
+        margins:
+        - 0.19
+        - 0.2
+        - 0.09
+        - 0.14
+        font_size: 9.5
+      layers: {}
+  larger-canvas:
+    kind: visual
+    changes:
+      style:
+        size:
+        - 6.2
+        - 4.65

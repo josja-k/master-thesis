@@ -1,0 +1,127 @@
+id: g183-linear-fit-04
+axes:
+  xlim:
+  - 0
+  - 10
+  ylim:
+  - -0.8
+  - 11.5
+  title: Linear reference and observations
+  xlabel: Predictor
+  ylabel: Response
+  legend: true
+style:
+  grid: false
+layers:
+  observations:
+    type: points
+    xy:
+    - - 1.12609
+      - 5.84472
+    - - 2.90386
+      - 5.50197
+    - - 3.65958
+      - 3.80238
+    - - 4.04982
+      - 4.83856
+    - - 4.85203
+      - 4.44886
+    - - 5.25623
+      - 4.68407
+    - - 6.52501
+      - 3.90117
+    - - 7.27606
+      - 2.6655
+    - - 7.54669
+      - 3.00199
+    - - 7.77774
+      - 2.62203
+    - - 8.72757
+      - 3.61083
+    - - 8.8033
+      - 2.50961
+    - - 8.84735
+      - 2.76243
+    label: Observations
+    style:
+      color: '#405995'
+      marker: o
+      markersize: 5
+  model:
+    type: curve
+    domain:
+    - 0
+    - 10
+    y: (5.7000)+(-0.3)*t+(0)*t**2
+    label: Reference model
+    style:
+      color: '#a16030'
+      linewidth: 1.9
+      linestyle: --
+variants:
+  quantitative-change-a:
+    kind: content
+    changes:
+      layers:
+        model:
+          y: (4.7500)+(-0.3)*t+(0)*t**2
+  quantitative-change-b:
+    kind: content
+    changes:
+      layers:
+        observations:
+          xy:
+          - - 1.12609
+            - 5.84472
+          - - 2.90386
+            - 5.50197
+          - - 3.65958
+            - 3.80238
+          - - 4.04982
+            - 4.83856
+          - - 4.85203
+            - 4.44886
+          - - 5.25623
+            - 4.68407
+          - - 6.52501
+            - 5.12117
+          - - 7.27606
+            - 2.6655
+          - - 7.54669
+            - 3.00199
+          - - 7.77774
+            - 2.62203
+          - - 8.72757
+            - 3.61083
+          - - 8.8033
+            - 2.50961
+          - - 8.84735
+            - 2.76243
+  new-inks:
+    kind: visual
+    changes:
+      layers:
+        observations:
+          style:
+            color: '#285f91'
+        model:
+          style:
+            color: '#b25739'
+  different-typesetting:
+    kind: visual
+    changes:
+      style:
+        legend_frame: true
+        legend_location: best
+      layers:
+        observations:
+          style:
+            markersize: 6.3
+            markeredgewidth: 1.2
+  larger-canvas:
+    kind: visual
+    changes:
+      style:
+        size:
+        - 6.2
+        - 4.65

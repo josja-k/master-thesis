@@ -1,0 +1,124 @@
+id: g163-stacked-bars-02
+axes:
+  xlim:
+  - 0.45
+  - 4.55
+  ylim:
+  - 0
+  - 14
+  title: Stacked components by category
+  xlabel: Category
+  ylabel: Measured value
+  xticks:
+  - 1
+  - 2
+  - 3
+  - 4
+  xticklabels:
+  - A
+  - B
+  - C
+  - D
+  legend: true
+style:
+  grid: true
+layers:
+  a:
+    type: bars
+    x:
+    - 1
+    - 2
+    - 3
+    - 4
+    height:
+    - 7
+    - 4
+    - 3
+    - 2
+    width: 0.7
+    label: Series A
+    style:
+      facecolor: '#805284'
+      edgecolor: '#35444d'
+      linewidth: 0.65
+  b:
+    type: bars
+    x:
+    - 1
+    - 2
+    - 3
+    - 4
+    height:
+    - 1
+    - 4
+    - 5
+    - 6
+    width: 0.7
+    bottom:
+    - 7
+    - 4
+    - 3
+    - 2
+    label: Series B
+    style:
+      facecolor: '#3e7c59'
+      edgecolor: '#35444d'
+      linewidth: 0.65
+variants:
+  quantitative-change-a:
+    kind: content
+    changes:
+      layers:
+        a:
+          height:
+          - 7
+          - 6
+          - 3
+          - 2
+        b:
+          bottom:
+          - 7
+          - 6
+          - 3
+          - 2
+  quantitative-change-b:
+    kind: content
+    changes:
+      layers:
+        b:
+          height:
+          - 1
+          - 4
+          - 5
+          - 8
+  new-inks:
+    kind: visual
+    changes:
+      layers:
+        a:
+          style:
+            facecolor: '#285f91'
+        b:
+          style:
+            facecolor: '#b25739'
+  different-typesetting:
+    kind: visual
+    changes:
+      style:
+        tick_direction: in
+        axis_width: 1.3
+        font_size: 9
+      layers:
+        a:
+          style:
+            hatch: //
+        b:
+          style:
+            hatch: ..
+  larger-canvas:
+    kind: visual
+    changes:
+      style:
+        size:
+        - 6.2
+        - 4.65

@@ -1,0 +1,134 @@
+id: g042-area-under-line
+axes:
+  xlim:
+  - -1
+  - 5
+  ylim:
+  - -1
+  - 7
+  mode: origin
+  xlabel: $x$
+  ylabel: $y$
+  title: Area under a positive line
+  legend: false
+style:
+  grid: true
+  grid_color: '#e5e9ed'
+  grid_width: 0.55
+layers:
+  curve:
+    type: curve
+    domain:
+    - -1
+    - 5
+    y: 0.8*t+1.5
+    style:
+      color: '#245a8d'
+      linewidth: 2
+  region:
+    type: polygon
+    xy:
+    - - 0
+      - 0
+    - - 0
+      - 1.5
+    - - 3
+      - 3.9
+    - - 3
+      - 0
+    style:
+      facecolor: '#e5a343'
+      alpha: 0.35
+      edgecolor: '#bc7a20'
+  limits:
+    type: polyline
+    xy:
+    - - 0
+      - 0
+    - - 0
+      - 1.5
+    - - 3
+      - 3.9
+    - - 3
+      - 0
+    style:
+      color: '#bc7a20'
+      linewidth: 1.2
+variants:
+  content-shift:
+    kind: content
+    changes:
+      layers:
+        curve:
+          y: 0.8*t+2.4
+        region:
+          xy:
+          - - 0
+            - 0
+          - - 0
+            - 2.4
+          - - 3
+            - 4.8
+          - - 3
+            - 0
+        limits:
+          xy:
+          - - 0
+            - 0
+          - - 0
+            - 2.4
+          - - 3
+            - 4.8
+          - - 3
+            - 0
+  content-view:
+    kind: content
+    changes:
+      axes:
+        xlabel: $u$
+        ylabel: $g(u)$
+  visual-paper:
+    kind: visual
+    changes:
+      style:
+        background: '#f6f1e7'
+        axes_background: '#fffdf7'
+        ink: '#30333a'
+        grid: true
+        grid_color: '#ddd6c8'
+        grid_width: 0.45
+        font_family: DejaVu Serif
+        font_size: 9.5
+  visual-ink:
+    kind: visual
+    changes:
+      style:
+        background: '#f3f6f8'
+        axes_background: '#f9fbfc'
+        grid: true
+        grid_color: '#ced9df'
+        grid_linestyle: ':'
+        grid_width: 0.8
+        axis_width: 1.15
+        tick_direction: inout
+        font_size: 10.5
+      layers:
+        curve:
+          style:
+            color: '#7a4e9b'
+            linewidth: 2.35
+  visual-raster:
+    kind: visual
+    changes:
+      style:
+        size:
+        - 5.2
+        - 3.8
+        dpi: 108
+        blur: 0.12
+        jpeg_quality: 94
+        margins:
+        - 0.16
+        - 0.17
+        - 0.05
+        - 0.1

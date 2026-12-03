@@ -1,0 +1,143 @@
+id: g179-stacked-bars-03
+axes:
+  xlim:
+  - 0.45
+  - 6.55
+  ylim:
+  - 0
+  - 14
+  title: Stacked components by category
+  xlabel: Category
+  ylabel: Measured value
+  xticks:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  xticklabels:
+  - A
+  - B
+  - C
+  - D
+  - E
+  - F
+  legend: true
+style:
+  grid: true
+layers:
+  a:
+    type: bars
+    x:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    height:
+    - 4
+    - 3
+    - 6
+    - 4
+    - 5
+    - 3
+    width: 0.7
+    label: Series A
+    style:
+      facecolor: '#236c78'
+      edgecolor: '#35444d'
+      linewidth: 0.65
+  b:
+    type: bars
+    x:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    height:
+    - 2
+    - 5
+    - 3
+    - 7
+    - 2
+    - 4
+    width: 0.7
+    bottom:
+    - 4
+    - 3
+    - 6
+    - 4
+    - 5
+    - 3
+    label: Series B
+    style:
+      facecolor: '#ad4b4f'
+      edgecolor: '#35444d'
+      linewidth: 0.65
+variants:
+  quantitative-change-a:
+    kind: content
+    changes:
+      layers:
+        a:
+          height:
+          - 4
+          - 3
+          - 8
+          - 4
+          - 5
+          - 3
+        b:
+          bottom:
+          - 4
+          - 3
+          - 8
+          - 4
+          - 5
+          - 3
+  quantitative-change-b:
+    kind: content
+    changes:
+      layers:
+        b:
+          height:
+          - 2
+          - 5
+          - 3
+          - 7
+          - 2
+          - 6
+  new-inks:
+    kind: visual
+    changes:
+      layers:
+        a:
+          style:
+            facecolor: '#805284'
+        b:
+          style:
+            facecolor: '#3e7c59'
+  different-typesetting:
+    kind: visual
+    changes:
+      style:
+        tick_direction: in
+        axis_width: 1.3
+        font_size: 9
+      layers:
+        a:
+          style:
+            hatch: //
+        b:
+          style:
+            hatch: ..
+  centred-on-cream:
+    kind: visual
+    changes:
+      style:
+        background: '#fbf2df'
+        axes_background: '#fdf7eb'

@@ -1,0 +1,85 @@
+id: g190-normal-density-04
+axes:
+  xlim:
+  - 0
+  - 10
+  ylim:
+  - 0
+  - 0.6895
+  title: Normal density within one standard deviation
+  xlabel: Value
+  ylabel: Density
+style:
+  grid: true
+layers:
+  density:
+    type: curve
+    domain:
+    - 0
+    - 10
+    y: exp(-0.5*((t-3.0500)/0.9000)**2)/(0.9000*sqrt(2*pi))
+    style:
+      color: '#405995'
+      linewidth: 1.9
+      linestyle: '-'
+  central-mass:
+    type: band
+    domain:
+    - 2.15
+    - 3.95
+    upper: exp(-0.5*((t-3.0500)/0.9000)**2)/(0.9000*sqrt(2*pi))
+    style:
+      facecolor: '#a16030'
+      alpha: 0.37
+variants:
+  quantitative-change-a:
+    kind: content
+    changes:
+      layers:
+        density:
+          y: exp(-0.5*((t-4.1000)/0.9000)**2)/(0.9000*sqrt(2*pi))
+        central-mass:
+          domain:
+          - 3.2
+          - 5.0
+          upper: exp(-0.5*((t-4.1000)/0.9000)**2)/(0.9000*sqrt(2*pi))
+  quantitative-change-b:
+    kind: content
+    changes:
+      layers:
+        density:
+          y: exp(-0.5*((t-3.0500)/0.6480)**2)/(0.6480*sqrt(2*pi))
+        central-mass:
+          domain:
+          - 2.402
+          - 3.698
+          upper: exp(-0.5*((t-3.0500)/0.6480)**2)/(0.6480*sqrt(2*pi))
+  new-inks:
+    kind: visual
+    changes:
+      layers:
+        density:
+          style:
+            color: '#236c78'
+        central-mass:
+          style:
+            facecolor: '#ad4b4f'
+  different-typesetting:
+    kind: visual
+    changes:
+      style:
+        margins:
+        - 0.19
+        - 0.2
+        - 0.09
+        - 0.14
+        font_size: 9.5
+      layers:
+        density:
+          style:
+            linewidth: 2.6
+  lower-resolution:
+    kind: visual
+    changes:
+      style:
+        dpi: 72

@@ -1,0 +1,121 @@
+id: g033-piecewise-plateau
+axes:
+  xlim:
+  - -4
+  - 5
+  ylim:
+  - -2
+  - 6
+  mode: origin
+  xlabel: $x$
+  ylabel: $y$
+  title: Ramp, plateau, descending ramp
+  legend: false
+style:
+  grid: true
+  grid_color: '#e5e9ed'
+  grid_width: 0.55
+layers:
+  rise:
+    type: curve
+    domain:
+    - -4
+    - 0
+    y: 0.7*t+2.8
+    style:
+      color: '#245a8d'
+      linewidth: 2.2
+  flat:
+    type: curve
+    domain:
+    - 0
+    - 2
+    y: '2.8'
+    style:
+      color: '#245a8d'
+      linewidth: 2.2
+  fall:
+    type: curve
+    domain:
+    - 2
+    - 5
+    y: -0.6*t+4
+    style:
+      color: '#245a8d'
+      linewidth: 2.2
+  joins:
+    type: points
+    xy:
+    - - 0
+      - 2.8
+    - - 2
+      - 2.8
+    style:
+      color: '#245a8d'
+variants:
+  content-shift:
+    kind: content
+    changes:
+      layers:
+        rise:
+          y: 0.7*t+4
+        flat:
+          y: '4'
+        fall:
+          y: -0.6*t+5.2
+        joins:
+          xy:
+          - - 0
+            - 4
+          - - 2
+            - 4
+  content-view:
+    kind: content
+    changes:
+      axes:
+        ylabel: $f(x)$
+  visual-paper:
+    kind: visual
+    changes:
+      style:
+        background: '#f6f1e7'
+        axes_background: '#fffdf7'
+        ink: '#30333a'
+        grid: true
+        grid_color: '#ddd6c8'
+        grid_width: 0.45
+        font_family: DejaVu Serif
+        font_size: 9.5
+  visual-ink:
+    kind: visual
+    changes:
+      style:
+        background: '#f3f6f8'
+        axes_background: '#f9fbfc'
+        grid: true
+        grid_color: '#ced9df'
+        grid_linestyle: ':'
+        grid_width: 0.8
+        axis_width: 1.15
+        tick_direction: inout
+        font_size: 10.5
+      layers:
+        rise:
+          style:
+            color: '#7a4e9b'
+            linewidth: 2.5500000000000003
+  visual-raster:
+    kind: visual
+    changes:
+      style:
+        size:
+        - 5.2
+        - 3.8
+        dpi: 108
+        blur: 0.12
+        jpeg_quality: 94
+        margins:
+        - 0.16
+        - 0.17
+        - 0.05
+        - 0.1

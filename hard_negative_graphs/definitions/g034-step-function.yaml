@@ -1,0 +1,129 @@
+id: g034-step-function
+axes:
+  xlim:
+  - -4
+  - 4
+  ylim:
+  - -3
+  - 5
+  mode: origin
+  xlabel: $x$
+  ylabel: $y$
+  title: Step function with a jump at zero
+  legend: false
+style:
+  grid: true
+  grid_color: '#e5e9ed'
+  grid_width: 0.55
+layers:
+  left:
+    type: curve
+    domain:
+    - -4
+    - 0
+    y: '-1'
+    style:
+      color: '#245a8d'
+      linewidth: 2.2
+  right:
+    type: curve
+    domain:
+    - 0
+    - 4
+    y: '2'
+    style:
+      color: '#bd593c'
+      linewidth: 2.2
+  excluded:
+    type: points
+    xy:
+    - - 0
+      - -1
+    labels:
+    - null
+    style:
+      color: '#245a8d'
+      marker: o
+      markerfacecolor: white
+  included:
+    type: points
+    xy:
+    - - 0
+      - 2
+    labels:
+    - jump
+    style:
+      color: '#bd593c'
+      marker: o
+      markerfacecolor: '#bd593c'
+      label_offset:
+      - 6
+      - 8
+variants:
+  content-shift:
+    kind: content
+    changes:
+      layers:
+        left:
+          y: '0.2'
+        right:
+          y: '3.2'
+        excluded:
+          xy:
+          - - 0
+            - 0.2
+        included:
+          xy:
+          - - 0
+            - 3.2
+  content-view:
+    kind: content
+    changes:
+      axes:
+        xlabel: $u$
+        ylabel: $g(u)$
+  visual-paper:
+    kind: visual
+    changes:
+      style:
+        background: '#f6f1e7'
+        axes_background: '#fffdf7'
+        ink: '#30333a'
+        grid: true
+        grid_color: '#ddd6c8'
+        grid_width: 0.45
+        font_family: DejaVu Serif
+        font_size: 9.5
+  visual-ink:
+    kind: visual
+    changes:
+      style:
+        background: '#f3f6f8'
+        axes_background: '#f9fbfc'
+        grid: true
+        grid_color: '#ced9df'
+        grid_linestyle: ':'
+        grid_width: 0.8
+        axis_width: 1.15
+        tick_direction: inout
+        font_size: 10.5
+      layers:
+        left:
+          style:
+            color: '#7a4e9b'
+            linewidth: 2.5500000000000003
+  visual-raster:
+    kind: visual
+    changes:
+      style:
+        size:
+        - 5.2
+        - 3.8
+        dpi: 108
+        blur: 0.12
+        jpeg_quality: 94
+        margins:
+        - 0.16
+        - 0.17
+        - 0.05
+        - 0.1

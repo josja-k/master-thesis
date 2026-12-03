@@ -1,0 +1,5 @@
+* text=auto eol=lf
+# Preserve recorded dataset-manifest checksums.
+provenance/** -text
+*.png binary
+*.npz binary

@@ -1,0 +1,106 @@
+id: g052-derivative-sign
+axes:
+  xlim:
+  - -4
+  - 4
+  ylim:
+  - -4
+  - 7
+  mode: origin
+  xlabel: $x$
+  ylabel: $y$
+  title: Derivative sign through critical points
+  legend: false
+style:
+  grid: true
+  grid_color: '#e5e9ed'
+  grid_width: 0.55
+layers:
+  f:
+    type: curve
+    domain:
+    - -4
+    - 4
+    y: 0.25*t**3-1.5*t
+    style:
+      color: '#245a8d'
+      linewidth: 2
+  critical:
+    type: points
+    xy:
+    - - -1.4142136
+      - 1.4142136
+    - - 1.4142136
+      - -1.4142136
+    labels:
+    - local max
+    - local min
+    style:
+      color: '#bd593c'
+      label_offset:
+      - 5
+      - 8
+variants:
+  content-shift:
+    kind: content
+    changes:
+      layers:
+        f:
+          y: 0.25*t**3-1.5*t+1.3
+        critical:
+          xy:
+          - - -1.4142136
+            - 2.7142136
+          - - 1.4142136
+            - -0.1142136
+  content-view:
+    kind: content
+    changes:
+      axes:
+        xlabel: $u$
+        ylabel: $g(u)$
+  visual-paper:
+    kind: visual
+    changes:
+      style:
+        background: '#f6f1e7'
+        axes_background: '#fffdf7'
+        ink: '#30333a'
+        grid: true
+        grid_color: '#ddd6c8'
+        grid_width: 0.45
+        font_family: DejaVu Serif
+        font_size: 9.5
+  visual-ink:
+    kind: visual
+    changes:
+      style:
+        background: '#f3f6f8'
+        axes_background: '#f9fbfc'
+        grid: true
+        grid_color: '#ced9df'
+        grid_linestyle: ':'
+        grid_width: 0.8
+        axis_width: 1.15
+        tick_direction: inout
+        font_size: 10.5
+      layers:
+        f:
+          style:
+            color: '#7a4e9b'
+            linewidth: 2.35
+  visual-raster:
+    kind: visual
+    changes:
+      style:
+        size:
+        - 5.2
+        - 3.8
+        dpi: 108
+        blur: 0.12
+        jpeg_quality: 94
+        margins:
+        - 0.16
+        - 0.17
+        - 0.05
+        - 0.1

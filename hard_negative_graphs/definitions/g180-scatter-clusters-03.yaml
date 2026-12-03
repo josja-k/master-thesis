@@ -1,0 +1,142 @@
+id: g180-scatter-clusters-03
+axes:
+  xlim:
+  - 0
+  - 10
+  ylim:
+  - 0
+  - 10
+  title: Groups in a bivariate sample
+  xlabel: Measurement X
+  ylabel: Measurement Y
+  legend: true
+style:
+  grid: false
+layers:
+  cluster-0:
+    type: points
+    xy:
+    - - 4.00856
+      - 3.27249
+    - - 3.19429
+      - 2.82688
+    - - 2.45589
+      - 2.63244
+    - - 2.77402
+      - 1.72308
+    - - 2.14192
+      - 1.75071
+    - - 3.3324
+      - 2.21402
+    - - 3.51831
+      - 1.60635
+    - - 3.15035
+      - 2.81656
+    label: Group 1
+    style:
+      color: '#236c78'
+      marker: o
+      markersize: 5
+  cluster-1:
+    type: points
+    xy:
+    - - 3.35882
+      - 7.47671
+    - - 4.01814
+      - 6.38742
+    - - 2.54574
+      - 6.58211
+    - - 1.84534
+      - 6.31418
+    - - 3.2614
+      - 6.79695
+    - - 2.50717
+      - 7.18472
+    - - 3.94664
+      - 7.53843
+    - - 3.57613
+      - 7.99019
+    - - 2.47156
+      - 7.05332
+    label: Group 2
+    style:
+      color: '#ad4b4f'
+      marker: s
+      markersize: 5
+variants:
+  quantitative-change-a:
+    kind: content
+    changes:
+      layers:
+        cluster-0:
+          xy:
+          - - 4.00856
+            - 4.37249
+          - - 3.19429
+            - 3.92688
+          - - 2.45589
+            - 3.73244
+          - - 2.77402
+            - 2.82308
+          - - 2.14192
+            - 2.85071
+          - - 3.3324
+            - 3.31402
+          - - 3.51831
+            - 2.70635
+          - - 3.15035
+            - 3.91656
+  quantitative-change-b:
+    kind: content
+    changes:
+      layers:
+        cluster-1:
+          xy:
+          - - 4.40882
+            - 7.47671
+          - - 5.06814
+            - 6.38742
+          - - 3.59574
+            - 6.58211
+          - - 2.89534
+            - 6.31418
+          - - 4.3114
+            - 6.79695
+          - - 3.55717
+            - 7.18472
+          - - 4.99664
+            - 7.53843
+          - - 4.62613
+            - 7.99019
+          - - 3.52156
+            - 7.05332
+  new-inks:
+    kind: visual
+    changes:
+      layers:
+        cluster-0:
+          style:
+            color: '#405995'
+        cluster-1:
+          style:
+            color: '#a16030'
+  different-typesetting:
+    kind: visual
+    changes:
+      style:
+        legend_frame: true
+        legend_location: best
+      layers:
+        cluster-0:
+          style:
+            markersize: 6.3
+            markeredgewidth: 1.2
+        cluster-1:
+          style:
+            markersize: 6.3
+            markeredgewidth: 1.2
+  lower-resolution:
+    kind: visual
+    changes:
+      style:
+        dpi: 72

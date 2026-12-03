@@ -1,0 +1,131 @@
+id: g147-stacked-bars-01
+axes:
+  xlim:
+  - 0.45
+  - 5.55
+  ylim:
+  - 0
+  - 14
+  title: Stacked components by category
+  xlabel: Category
+  ylabel: Measured value
+  xticks:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  xticklabels:
+  - A
+  - B
+  - C
+  - D
+  - E
+  legend: true
+style:
+  grid: false
+layers:
+  a:
+    type: bars
+    x:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    height:
+    - 2
+    - 5
+    - 3
+    - 4
+    - 7
+    width: 0.7
+    label: Series A
+    style:
+      facecolor: '#285f91'
+      edgecolor: '#35444d'
+      linewidth: 0.65
+  b:
+    type: bars
+    x:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    height:
+    - 4
+    - 2
+    - 6
+    - 5
+    - 3
+    width: 0.7
+    bottom:
+    - 2
+    - 5
+    - 3
+    - 4
+    - 7
+    label: Series B
+    style:
+      facecolor: '#b25739'
+      edgecolor: '#35444d'
+      linewidth: 0.65
+variants:
+  quantitative-change-a:
+    kind: content
+    changes:
+      layers:
+        a:
+          height:
+          - 4
+          - 5
+          - 3
+          - 4
+          - 7
+        b:
+          bottom:
+          - 4
+          - 5
+          - 3
+          - 4
+          - 7
+  quantitative-change-b:
+    kind: content
+    changes:
+      layers:
+        b:
+          height:
+          - 4
+          - 2
+          - 6
+          - 5
+          - 5
+  new-inks:
+    kind: visual
+    changes:
+      layers:
+        a:
+          style:
+            facecolor: '#934948'
+        b:
+          style:
+            facecolor: '#276684'
+  different-typesetting:
+    kind: visual
+    changes:
+      style:
+        legend_frame: true
+        legend_location: best
+      layers:
+        a:
+          style:
+            hatch: //
+        b:
+          style:
+            hatch: ..
+  compressed-print:
+    kind: visual
+    changes:
+      style:
+        jpeg_quality: 36

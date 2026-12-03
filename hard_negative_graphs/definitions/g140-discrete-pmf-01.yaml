@@ -1,0 +1,90 @@
+id: g140-discrete-pmf-01
+axes:
+  xlim:
+  - -0.8
+  - 5.8
+  ylim:
+  - 0
+  - 0.55
+  title: Discrete probability masses
+  xlabel: Outcome
+  ylabel: Probability
+  xticks:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+style:
+  grid: true
+layers:
+  distribution:
+    type: bars
+    x:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    height:
+    - 0.05
+    - 0.175
+    - 0.35
+    - 0.25
+    - 0.15
+    - 0.025
+    width: 0.57
+    style:
+      facecolor: '#285f91'
+      edgecolor: '#35444d'
+      linewidth: 0.65
+variants:
+  quantitative-change-a:
+    kind: content
+    changes:
+      layers:
+        distribution:
+          height:
+          - 0.05
+          - 0.175
+          - 0.295
+          - 0.305
+          - 0.15
+          - 0.025
+  quantitative-change-b:
+    kind: content
+    changes:
+      layers:
+        distribution:
+          height:
+          - 0.105
+          - 0.175
+          - 0.295
+          - 0.25
+          - 0.15
+          - 0.025
+  new-inks:
+    kind: visual
+    changes:
+      layers:
+        distribution:
+          style:
+            facecolor: '#236c78'
+  different-typesetting:
+    kind: visual
+    changes:
+      style:
+        font_family: DejaVu Serif
+        math_fontset: dejavuserif
+        font_size: 11
+      layers:
+        distribution:
+          style:
+            hatch: //
+  lower-resolution:
+    kind: visual
+    changes:
+      style:
+        dpi: 72

@@ -1,0 +1,125 @@
+id: g072-cyclic-quadrilateral
+axes:
+  xlim:
+  - -3.42
+  - 3.48
+  ylim:
+  - -3.25
+  - 3.55
+  title: Cyclic quadrilateral
+  xlabel: $x$
+  ylabel: $y$
+  mode: box
+  equal_aspect: true
+style:
+  size:
+  - 5
+  - 3.8
+  grid: false
+  grid_color: '#e7e7e7'
+layers:
+  circle:
+    type: curve
+    domain:
+    - 0
+    - 6.283185307179586
+    x: 2.05*cos(t)
+    y: 2.05*sin(t)
+    style:
+      color: '#b07725'
+      linewidth: 1.7
+  quad:
+    type: polygon
+    xy:
+    - - 1.9701636
+      - 0.5665291
+    - - -0.56496
+      - 1.9706142
+    - - -1.9920164
+      - -0.4841184
+    - - 1.3786697
+      - -1.5171585
+    style:
+      facecolor: '#e8edf0'
+      edgecolor: '#245a82'
+      alpha: 0.5
+  diagonal:
+    type: polyline
+    xy:
+    - - 1.9701636
+      - 0.5665291
+    - - -1.9920164
+      - -0.4841184
+    style:
+      color: '#a04e36'
+      linestyle: --
+variants:
+  modified-geometry:
+    kind: content
+    changes:
+      layers:
+        quad:
+          xy:
+          - - 1.9701636
+            - 0.5665291
+          - - -1.3961646
+            - 1.5010745
+          - - -1.9920164
+            - -0.4841184
+          - - 1.3786697
+            - -1.5171585
+  alternate-measure:
+    kind: content
+    changes:
+      layers:
+        quad:
+          xy:
+          - - 1.9701636
+            - 0.5665291
+          - - -0.56496
+            - 1.9706142
+          - - -1.9920164
+            - -0.4841184
+          - - 0.4425901
+            - -2.0016528
+  alternate-ink:
+    kind: visual
+    changes:
+      style:
+        background: '#fbfaf6'
+        axes_background: '#fbfaf6'
+        font_family: DejaVu Serif
+        font_size: 10.5
+        grid: true
+        grid_color: '#e6e1d8'
+        dpi: 135
+  fine-hatch:
+    kind: visual
+    changes:
+      style:
+        font_family: DejaVu Sans
+        font_size: 9
+        tick_direction: in
+        axis_width: 1.15
+        grid: true
+        grid_linestyle: ':'
+        grid_width: 0.45
+  print-texture:
+    kind: visual
+    changes:
+      style:
+        size:
+        - 5.4
+        - 4.1
+        dpi: 105
+        background: '#f4f0e8'
+        axes_background: '#faf8f3'
+        font_family: DejaVu Serif
+        font_size: 9.5
+        jpeg_quality: 92
+        blur: 0.15
+        margins:
+        - 0.17
+        - 0.17
+        - 0.04
+        - 0.1

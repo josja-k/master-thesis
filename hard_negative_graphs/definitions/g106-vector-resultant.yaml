@@ -1,0 +1,151 @@
+id: g106-vector-resultant
+axes:
+  xlim:
+  - -1.65
+  - 3.75
+  ylim:
+  - -1.5
+  - 3.72
+  title: Resultant of two vectors
+  xlabel: $x$
+  ylabel: $y$
+  mode: hidden
+  equal_aspect: true
+style:
+  size:
+  - 4.8
+  - 4.1
+  grid: false
+  grid_color: '#e7e7e7'
+layers:
+  u:
+    type: arrow
+    start:
+    - 0.0
+    - 0.0
+    end:
+    - 2.45
+    - 0.72
+    style:
+      color: '#815b91'
+      linewidth: 2
+  v:
+    type: arrow
+    start:
+    - 0.0
+    - 0.0
+    end:
+    - -0.98
+    - 1.42
+    style:
+      color: '#b07725'
+      linewidth: 2
+  sum:
+    type: arrow
+    start:
+    - 0.0
+    - 0.0
+    end:
+    - 1.47
+    - 2.14
+    style:
+      color: '#245a82'
+      linewidth: 2
+  labels:
+    type: points
+    xy:
+    - - 1.7895
+      - 0.2112
+    - - -1.0266
+      - 1.0314
+    - - 1.109
+      - 1.618
+    labels:
+    - $u$
+    - $v$
+    - $u+v$
+    style:
+      color: '#222222'
+      markersize: 0
+variants:
+  modified-geometry:
+    kind: content
+    changes:
+      layers:
+        u:
+          end:
+          - 2.92
+          - 0.36
+        sum:
+          end:
+          - 1.94
+          - 1.78
+        labels:
+          xy:
+          - - 2.1232
+            - -0.0444
+          - - -1.0266
+            - 1.0314
+          - - 1.438
+            - 1.366
+  alternate-measure:
+    kind: content
+    changes:
+      layers:
+        v:
+          end:
+          - -1.43
+          - 1.95
+        sum:
+          end:
+          - 1.02
+          - 2.67
+        labels:
+          xy:
+          - - 1.7895
+            - 0.2112
+          - - -1.3281
+            - 1.3865
+          - - 0.794
+            - 1.989
+  alternate-ink:
+    kind: visual
+    changes:
+      style:
+        background: '#fbfaf6'
+        axes_background: '#fbfaf6'
+        font_family: DejaVu Serif
+        font_size: 10.5
+        grid: true
+        grid_color: '#e6e1d8'
+        dpi: 135
+  fine-hatch:
+    kind: visual
+    changes:
+      style:
+        font_family: DejaVu Sans
+        font_size: 9
+        tick_direction: in
+        axis_width: 1.15
+        grid: true
+        grid_linestyle: ':'
+        grid_width: 0.45
+  print-texture:
+    kind: visual
+    changes:
+      style:
+        size:
+        - 5.4
+        - 4.1
+        dpi: 105
+        background: '#f4f0e8'
+        axes_background: '#faf8f3'
+        font_family: DejaVu Serif
+        font_size: 9.5
+        jpeg_quality: 92
+        blur: 0.15
+        margins:
+        - 0.17
+        - 0.17
+        - 0.04
+        - 0.1

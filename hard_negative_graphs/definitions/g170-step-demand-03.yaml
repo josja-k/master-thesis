@@ -1,0 +1,129 @@
+id: g170-step-demand-03
+axes:
+  xlim:
+  - 0
+  - 10
+  ylim:
+  - 0
+  - 10
+  title: Demand in successive intervals
+  xlabel: Hour
+  ylabel: Load (kW)
+style:
+  grid: true
+layers:
+  usage:
+    type: polyline
+    xy:
+    - - 0
+      - 2
+    - - 1.2
+      - 2
+    - - 1.2
+      - 3
+    - - 2.7
+      - 3
+    - - 2.7
+      - 4
+    - - 4.9
+      - 4
+    - - 4.9
+      - 5
+    - - 6.5
+      - 5
+    - - 6.5
+      - 7
+    - - 8.4
+      - 7
+    - - 8.4
+      - 8
+    - - 10
+      - 8
+    style:
+      color: '#236c78'
+      linewidth: 1.75
+      linestyle: '-'
+variants:
+  quantitative-change-a:
+    kind: content
+    changes:
+      layers:
+        usage:
+          xy:
+          - - 0
+            - 2
+          - - 1.2
+            - 2
+          - - 1.2
+            - 3
+          - - 2.7
+            - 3
+          - - 2.7
+            - 5.2
+          - - 4.9
+            - 5.2
+          - - 4.9
+            - 5
+          - - 6.5
+            - 5
+          - - 6.5
+            - 7
+          - - 8.4
+            - 7
+          - - 8.4
+            - 8
+          - - 10
+            - 8
+  quantitative-change-b:
+    kind: content
+    changes:
+      layers:
+        usage:
+          xy:
+          - - 0
+            - 2
+          - - 1.2
+            - 2
+          - - 1.2
+            - 3
+          - - 3.5
+            - 3
+          - - 3.5
+            - 4
+          - - 4.9
+            - 4
+          - - 4.9
+            - 5
+          - - 6.5
+            - 5
+          - - 6.5
+            - 7
+          - - 8.4
+            - 7
+          - - 8.4
+            - 8
+          - - 10
+            - 8
+  new-inks:
+    kind: visual
+    changes:
+      layers:
+        usage:
+          style:
+            color: '#405995'
+  different-typesetting:
+    kind: visual
+    changes:
+      style:
+        margins:
+        - 0.19
+        - 0.2
+        - 0.09
+        - 0.14
+        font_size: 9.5
+      layers: {}
+  lower-resolution:
+    kind: visual
+    changes:
+      style:
+        dpi: 72

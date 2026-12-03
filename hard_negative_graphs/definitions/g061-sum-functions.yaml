@@ -1,0 +1,103 @@
+id: g061-sum-functions
+axes:
+  xlim:
+  - -4
+  - 4
+  ylim:
+  - -4
+  - 8
+  mode: origin
+  xlabel: $x$
+  ylabel: $y$
+  title: Sum of a line and a parabola
+  legend: false
+style:
+  grid: true
+  grid_color: '#e5e9ed'
+  grid_width: 0.55
+layers:
+  f:
+    type: curve
+    domain:
+    - -4
+    - 4
+    y: 0.35*t**2
+    style:
+      color: '#245a8d'
+  g:
+    type: curve
+    domain:
+    - -4
+    - 4
+    y: 0.6*t+1
+    style:
+      color: '#bd593c'
+  sum:
+    type: curve
+    domain:
+    - -4
+    - 4
+    y: 0.35*t**2+0.6*t+1
+    style:
+      color: '#53834e'
+      linewidth: 2.4
+variants:
+  content-shift:
+    kind: content
+    changes:
+      layers:
+        sum:
+          y: 0.35*t**2+0.6*t+2.2
+        g:
+          y: 0.6*t+2.2
+  content-view:
+    kind: content
+    changes:
+      axes:
+        xlabel: $u$
+        ylabel: $g(u)$
+  visual-paper:
+    kind: visual
+    changes:
+      style:
+        background: '#f6f1e7'
+        axes_background: '#fffdf7'
+        ink: '#30333a'
+        grid: true
+        grid_color: '#ddd6c8'
+        grid_width: 0.45
+        font_family: DejaVu Serif
+        font_size: 9.5
+  visual-ink:
+    kind: visual
+    changes:
+      style:
+        background: '#f3f6f8'
+        axes_background: '#f9fbfc'
+        grid: true
+        grid_color: '#ced9df'
+        grid_linestyle: ':'
+        grid_width: 0.8
+        axis_width: 1.15
+        tick_direction: inout
+        font_size: 10.5
+      layers:
+        f:
+          style:
+            color: '#7a4e9b'
+            linewidth: 2.35
+  visual-raster:
+    kind: visual
+    changes:
+      style:
+        size:
+        - 5.2
+        - 3.8
+        dpi: 108
+        blur: 0.12
+        jpeg_quality: 94
+        margins:
+        - 0.16
+        - 0.17
+        - 0.05
+        - 0.1

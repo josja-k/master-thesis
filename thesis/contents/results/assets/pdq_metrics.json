@@ -1,0 +1,274 @@
+{
+  "runs": [
+    {
+      "dataset": "math",
+      "split": "test_alt",
+      "label": "Maths",
+      "source_report": "results/noblur-benchmark-test-alt/01_math_test_alt/mrr_ci_no_colour_inversion.json",
+      "variants": [
+        {
+          "id": "pdq",
+          "label": "Plain PDQ",
+          "metrics": {
+            "MRR": {
+              "score": {
+                "estimate": 0.9384324619316898,
+                "ci_lower": 0.9364608792447979,
+                "ci_upper": 0.9402714991770896
+              },
+              "difference": null
+            },
+            "Recall@5": {
+              "score": {
+                "estimate": 0.9487565656565662,
+                "ci_lower": 0.947112070707071,
+                "ci_upper": 0.9504222474747468
+              },
+              "difference": null
+            }
+          }
+        },
+        {
+          "id": "PDQ_aligned",
+          "label": "MathHash alignment",
+          "metrics": {
+            "MRR": {
+              "score": {
+                "estimate": 0.9161463744744928,
+                "ci_lower": 0.9100478238325279,
+                "ci_upper": 0.9218998781643184
+              },
+              "difference": {
+                "estimate": -0.022286087457197068,
+                "ci_lower": -0.02818091994214435,
+                "ci_upper": -0.016690229446604136
+              }
+            },
+            "Recall@5": {
+              "score": {
+                "estimate": 0.9338323232323236,
+                "ci_lower": 0.928316136363636,
+                "ci_upper": 0.9390808585858594
+              },
+              "difference": {
+                "estimate": -0.014924242424242617,
+                "ci_lower": -0.02059702020202062,
+                "ci_upper": -0.009620176767676703
+              }
+            }
+          }
+        },
+        {
+          "id": "PDQ_vishash_aligned",
+          "label": "VisHash crop",
+          "metrics": {
+            "MRR": {
+              "score": {
+                "estimate": 0.9199168498919785,
+                "ci_lower": 0.9123842977783216,
+                "ci_upper": 0.9271801400384541
+              },
+              "difference": {
+                "estimate": -0.018515612039711304,
+                "ci_lower": -0.025892523115393716,
+                "ci_upper": -0.011360769025551732
+              }
+            },
+            "Recall@5": {
+              "score": {
+                "estimate": 0.9336565656565655,
+                "ci_lower": 0.9264151262626258,
+                "ci_upper": 0.9406780050505056
+              },
+              "difference": {
+                "estimate": -0.015100000000000668,
+                "ci_lower": -0.022367828282828416,
+                "ci_upper": -0.008047297979796768
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "flickr",
+      "split": "test",
+      "label": "Photographs",
+      "source_report": "results/noblur-benchmark-test/01_flickr_test/mrr_ci_no_colour_inversion.json",
+      "variants": [
+        {
+          "id": "pdq",
+          "label": "Plain PDQ",
+          "metrics": {
+            "MRR": {
+              "score": {
+                "estimate": 0.9468719532685532,
+                "ci_lower": 0.9455143582096084,
+                "ci_upper": 0.9481342052036766
+              },
+              "difference": null
+            },
+            "Recall@5": {
+              "score": {
+                "estimate": 0.9537343434343427,
+                "ci_lower": 0.9522131313131299,
+                "ci_upper": 0.9551515151515152
+              },
+              "difference": null
+            }
+          }
+        },
+        {
+          "id": "PDQ_aligned",
+          "label": "MathHash alignment",
+          "metrics": {
+            "MRR": {
+              "score": {
+                "estimate": 0.9408192433798616,
+                "ci_lower": 0.934650973868693,
+                "ci_upper": 0.9467359643947395
+              },
+              "difference": {
+                "estimate": -0.006052709888691665,
+                "ci_lower": -0.01214456109099435,
+                "ci_upper": -0.00013806670124514458
+              }
+            },
+            "Recall@5": {
+              "score": {
+                "estimate": 0.9451757575757582,
+                "ci_lower": 0.939006969696969,
+                "ci_upper": 0.9510163383838387
+              },
+              "difference": {
+                "estimate": -0.008558585858584489,
+                "ci_lower": -0.014713131313131572,
+                "ci_upper": -0.0026028787878784806
+              }
+            }
+          }
+        },
+        {
+          "id": "PDQ_vishash_aligned",
+          "label": "VisHash crop",
+          "metrics": {
+            "MRR": {
+              "score": {
+                "estimate": 0.9684576173408999,
+                "ci_lower": 0.9657164485249619,
+                "ci_upper": 0.9709291976314001
+              },
+              "difference": {
+                "estimate": 0.021585664072346633,
+                "ci_lower": 0.018843820744978302,
+                "ci_upper": 0.02409280874890291
+              }
+            },
+            "Recall@5": {
+              "score": {
+                "estimate": 0.9714494949494941,
+                "ci_lower": 0.9686918686868684,
+                "ci_upper": 0.9739465151515155
+              },
+              "difference": {
+                "estimate": 0.01771515151515135,
+                "ci_lower": 0.014835328282828145,
+                "ci_upper": 0.020420227272727486
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "patents",
+      "split": "test",
+      "label": "Design patents",
+      "source_report": "results/noblur-benchmark-test/03_patents_test/mrr_ci_no_colour_inversion.json",
+      "variants": [
+        {
+          "id": "pdq",
+          "label": "Plain PDQ",
+          "metrics": {
+            "MRR": {
+              "score": {
+                "estimate": 0.9059656318943932,
+                "ci_lower": 0.9016719447279582,
+                "ci_upper": 0.9099580696486944
+              },
+              "difference": null
+            },
+            "Recall@5": {
+              "score": {
+                "estimate": 0.927264646464647,
+                "ci_lower": 0.9242574999999993,
+                "ci_upper": 0.930078813131314
+              },
+              "difference": null
+            }
+          }
+        },
+        {
+          "id": "PDQ_aligned",
+          "label": "MathHash alignment",
+          "metrics": {
+            "MRR": {
+              "score": {
+                "estimate": 0.9207995124764232,
+                "ci_lower": 0.9143708685768055,
+                "ci_upper": 0.9268073234897968
+              },
+              "difference": {
+                "estimate": 0.014833880582030057,
+                "ci_lower": 0.00934099410675869,
+                "ci_upper": 0.020098482228679503
+              }
+            },
+            "Recall@5": {
+              "score": {
+                "estimate": 0.9459262626262629,
+                "ci_lower": 0.9405674747474759,
+                "ci_upper": 0.951006060606061
+              },
+              "difference": {
+                "estimate": 0.01866161616161588,
+                "ci_lower": 0.013292904040404886,
+                "ci_upper": 0.023750681818183784
+              }
+            }
+          }
+        },
+        {
+          "id": "PDQ_vishash_aligned",
+          "label": "VisHash crop",
+          "metrics": {
+            "MRR": {
+              "score": {
+                "estimate": 0.9292127750506878,
+                "ci_lower": 0.9237268612857799,
+                "ci_upper": 0.9343712722532831
+              },
+              "difference": {
+                "estimate": 0.023247143156294614,
+                "ci_lower": 0.0182642708943682,
+                "ci_upper": 0.02796187347769253
+              }
+            },
+            "Recall@5": {
+              "score": {
+                "estimate": 0.9478838383838378,
+                "ci_lower": 0.9432444444444454,
+                "ci_upper": 0.9522425505050501
+              },
+              "difference": {
+                "estimate": 0.020619191919190816,
+                "ci_lower": 0.015916085858584676,
+                "ci_upper": 0.02507272727272626
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

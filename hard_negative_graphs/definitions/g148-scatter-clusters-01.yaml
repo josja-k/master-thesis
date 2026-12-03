@@ -1,0 +1,129 @@
+id: g148-scatter-clusters-01
+axes:
+  xlim:
+  - 0
+  - 10
+  ylim:
+  - 0
+  - 10
+  title: Groups in a bivariate sample
+  xlabel: Measurement X
+  ylabel: Measurement Y
+  legend: true
+style:
+  grid: true
+layers:
+  cluster-0:
+    type: points
+    xy:
+    - - 2.24413
+      - 3.81601
+    - - 1.88915
+      - 3.7495
+    - - 2.3813
+      - 3.38561
+    - - 1.6879
+      - 2.71921
+    - - 3.06208
+      - 2.76962
+    - - 3.10159
+      - 3.61876
+    label: Group 1
+    style:
+      color: '#285f91'
+      marker: o
+      markersize: 5
+  cluster-1:
+    type: points
+    xy:
+    - - 7.61393
+      - 6.75043
+    - - 7.09573
+      - 5.38704
+    - - 7.16558
+      - 5.98769
+    - - 6.45295
+      - 5.89663
+    - - 6.71914
+      - 5.9106
+    - - 8.05036
+      - 6.32958
+    - - 6.93892
+      - 5.26004
+    label: Group 2
+    style:
+      color: '#b25739'
+      marker: s
+      markersize: 5
+variants:
+  quantitative-change-a:
+    kind: content
+    changes:
+      layers:
+        cluster-0:
+          xy:
+          - - 2.24413
+            - 4.91601
+          - - 1.88915
+            - 4.8495
+          - - 2.3813
+            - 4.48561
+          - - 1.6879
+            - 3.81921
+          - - 3.06208
+            - 3.86962
+          - - 3.10159
+            - 4.71876
+  quantitative-change-b:
+    kind: content
+    changes:
+      layers:
+        cluster-1:
+          xy:
+          - - 8.66393
+            - 6.75043
+          - - 8.14573
+            - 5.38704
+          - - 8.21558
+            - 5.98769
+          - - 7.50295
+            - 5.89663
+          - - 7.76914
+            - 5.9106
+          - - 9.10036
+            - 6.32958
+          - - 7.98892
+            - 5.26004
+  new-inks:
+    kind: visual
+    changes:
+      layers:
+        cluster-0:
+          style:
+            color: '#805284'
+        cluster-1:
+          style:
+            color: '#3e7c59'
+  different-typesetting:
+    kind: visual
+    changes:
+      style:
+        font_family: DejaVu Serif
+        math_fontset: dejavuserif
+        font_size: 11
+      layers:
+        cluster-0:
+          style:
+            markersize: 6.3
+            markeredgewidth: 1.2
+        cluster-1:
+          style:
+            markersize: 6.3
+            markeredgewidth: 1.2
+  larger-canvas:
+    kind: visual
+    changes:
+      style:
+        size:
+        - 6.2
+        - 4.65

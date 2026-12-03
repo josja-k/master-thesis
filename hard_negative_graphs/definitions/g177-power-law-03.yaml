@@ -1,0 +1,59 @@
+id: g177-power-law-03
+axes:
+  xlim:
+  - 0.7
+  - 10
+  ylim:
+  - 0
+  - 12
+  title: Power-law scaling
+  xlabel: System size
+  ylabel: Processing time (s)
+  legend: false
+style:
+  grid: false
+layers:
+  model:
+    type: curve
+    domain:
+    - 0.7
+    - 10
+    y: 3.75000*t**(-0.7000)
+    style:
+      color: '#236c78'
+      linewidth: 1.9
+      linestyle: '-'
+variants:
+  quantitative-change-a:
+    kind: content
+    changes:
+      layers:
+        model:
+          y: 5.55000*t**(-0.7000)
+  quantitative-change-b:
+    kind: content
+    changes:
+      layers:
+        model:
+          y: 3.75000*t**(-0.2700)
+  new-inks:
+    kind: visual
+    changes:
+      layers:
+        model:
+          style:
+            color: '#934948'
+  different-typesetting:
+    kind: visual
+    changes:
+      style:
+        grid: true
+        grid_linestyle: ':'
+        grid_color: '#9eb1bd'
+        axis_width: 1.25
+      layers: {}
+  compressed-print:
+    kind: visual
+    changes:
+      style:
+        jpeg_quality: 36
