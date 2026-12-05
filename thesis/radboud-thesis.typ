@@ -18,6 +18,8 @@
 
   set par(justify: true)
 
+  show figure.where(kind: table): set figure.caption(position: top)
+
   set heading(numbering: "1.1")
   show heading.where(level: 1): set heading(supplement: [Chapter])
   

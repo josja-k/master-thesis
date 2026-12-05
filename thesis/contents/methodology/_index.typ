@@ -1,6 +1,6 @@
 = Methodology <methodology>
 
-In this section we describe our newly introduced method (MathHash) for perceptual hashing, specifically tuned for mathematical figures. We also describe the datasets we constructed to evaluate our method against other perceptual hashing algorithms, and the evaluation methodology we use to compare the different methods.
+In this section we describe our newly introduced method (MathHash) for perceptual hashing, specifically tuned for mathematical figures. We also describe the datasets we constructed to evaluate our method against existing perceptual hashing algorithms, and the evaluation methodology we use to compare the different methods.
 
 #include "specialized_method.typ"
 
@@ -24,14 +24,18 @@ We decided to make the oracle per source image, rather than per transformation, 
 
 We pool the images across the test datasets of the three different image kinds. Then, for each source image, we select the algorithm that performs best on the image. To save processing time, we reuse the results of the evaluation, and therefore do not run the hash match against the pooled dataset, but only against the individual datasets.
 
-== Hard-negative tests
+== Synthetic dataset with a focus on hard negatives <hard-negative-dataset>
 
 In the main evaluation, we use a set of real-world images. While this set covers a wide range of types of mathematical figures, it lacks images that are truly very similar but not the same. We therefore also evaluate the performance of the algorithms on a set of hard-negative images. These images are intentionally very similar to each other, but not the same. 
 
 To get these images, we wrote a generator that, based on a YAML file, would generate a Matplotlib figure. This YAML file also describes a set of modifications that can be applied to the figure. These figures are then saved as images. The modifications include things like changing the angle of a line, changing axis labels, adding or removing a shaded region, etc. All changes are made such that the modified figure is similar, but substantially different in content. Note that changing even a small element that changes the content, such as the axis label, counts as a different figure, even when the plotted content is identical.
 
-We used AI to generate 200 YAML files covering 108 base families of figures. Each family shows the same underlying mathematical concept, but with different visual representations. We then manually verified that the generated figures were indeed coherently structured mathematical figures, and that the modifications were valid based on our previously specified criteria. The full set of YAML files, and the generator, are available in the #link("https://github.com/josja-k/master-thesis")[project repository].
+We wrote the YAML files with the help of a large language model (LLM), namely OpenAI's GPT-6 Luna, which we accessed through the Codex desktop client in November 2026. The model wrote 200 YAML files, each describing one base figure and the modifications that can be applied to it. 
+
+We group the YAML files into 108 families of figures. The files within a family show the same underlying mathematical concept, but with different visual representations. This grouping was done based on the LLM output.
+
+We manually checked every rendered figure, both the original and its modified versions. We verified that each original is a coherently structured mathematical figure, and that each modification meets the criteria described above: the modified figure is similar to the original, but differs from it in content. None of the definitions were rejected. The full set of YAML files, and the generator, are available in the #link("https://github.com/josja-k/master-thesis")[project repository].
 
 For each comparison, the reference set contains the true original image, and one modified version. We query the reference set with transformed versions of the true original image, using the same transformations as in the main benchmark, excluding full colour inversion (@full-colour-inversion). We report the strict pairwise win rate: the percentage of queries for which the original ranks ahead of the modified version. Ties count as failures, because they do not demonstrate that the algorithm is able to discriminate between the original and modified version. Comparing one modification at a time allows us to evaluate the performance of the algorithms on each kind of modification separately. 
 
-This strict pairwise win rate does not evaluate how well the algorithm can retrieve the true original image in general, but only relative to how well it can retrieve the modified image. We report this metric separately for each kind of modification. Additionally, we calculated the pairwise bootstrap confidence intervals for this performance, using 100,000 bootstrap resamples of the 108 template families (as categorized by the AI). We, again, resample based on the families, to ensure that we keep dependent samples together. We report the 95% confidence intervals for this metric.
+The strict pairwise win rate only measures whether an algorithm ranks the original ahead of one specific modified version. It does not measure how well the algorithm retrieves the original from a larger reference set, which is what the main benchmark (@benchmark_protocol) evaluates. We report this metric separately for each kind of modification. Additionally, we calculated the pairwise bootstrap confidence intervals for this performance, using 100,000 bootstrap resamples of the 108 families. We, again, resample based on the families, to ensure that we keep dependent samples together. We report the 95% confidence intervals for this metric.

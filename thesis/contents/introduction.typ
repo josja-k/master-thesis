@@ -13,7 +13,7 @@ We introduce a new method, MathHash, that is specifically tuned for perceptual h
 While Dedicon's use case motivated this research, we evaluate the performance of our method in a broader context, including for patent images, mathematical figures, and photographs. In addition, we did not use any images from Dedicon's collection as part of the evaluations in this research. All datasets we use are publicly reproducible or available.
 
 == Research questions
-Our research combines both the design of a new perceptual hashing algorithm and the design of a benchmark for evaluating perceptual hashing algorithms. The retrieval task we describe involves retrieving a known original from a reference set, using a transformed version of the original image as a query. The research questions are as follows:
+Our research combines both the design of a new perceptual hashing algorithm and the design of a benchmark for evaluating perceptual hashing algorithms. The retrieval task is an instance of known-item search: we retrieve a known original from a reference set, using a transformed version of that original as the query (query by example).
 
 RQ: How effectively can a perceptual hashing algorithm designed for mathematical figures retrieve the originals from transformed queries?
 

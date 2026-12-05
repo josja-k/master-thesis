@@ -25,9 +25,9 @@ On the patent images dataset (@absolute-test-patents), MathHash (432 bit, no ext
 
 #absolute-test-table("patents") <absolute-test-patents>
 
-We must now determine whether these differences are statistically significant. See @pairwise-math for a table of the pairwise differences in the weighted MRR and Recall\@5 of the different algorithms. Here, we can see that all variants of MathHash perform statistically significantly better in both metrics than all non-MathHash algorithms.
+@pairwise-math shows the pairwise differences in the weighted MRR and Recall\@5 of the different algorithms, to determine whether these differences are statistically significant. Here, we conclude that all variants of MathHash perform statistically significantly better in both metrics than all non-MathHash algorithms.
 
-For the additional comparisons between the different algorithms, @additional-test-comparisons contains the results for the other datasets. We can see here that the differences between the base and best variants of MathHash and the best non-MathHash algorithm are statistically significant on all datasets, regardless of whether MathHash or the other algorithms perform better.
+For the additional comparisons between the different algorithms, @additional-test-comparisons contains the results for the other datasets. The differences between the base and best variants of MathHash and the best non-MathHash algorithm are statistically significant on all datasets, regardless of whether MathHash or the other algorithms perform better.
 
 #pairwise-table("math", column-label-width: 60pt) <pairwise-math>
 
@@ -37,15 +37,15 @@ The weighted and unweighted scores we report throughout our results section diff
 
 #aggregation-sensitivity-table(catalog.runs.flickr_test) <aggregation-sensitivity>
 
-VisHash performs best on both metrics under both weighting schemes when full colour inversion is excluded. Including full colour inversion reverses the ordering under both weightings. Giving equal weight to each transformation family narrows the gap between the methods in both cases. In this comparison, the inclusion of a single transformation changes which method leads, so how useful the aggregate scores are depends on whether that transformation matters for the intended application (see @full-colour-inversion).
+When full colour inversion is excluded, VisHash performs best on both metrics under both weighting schemes. Including full colour inversion reverses the ordering under both weightings. Giving equal weight to each transformation family narrows the gap between the methods in both cases. In this comparison, the inclusion of a single transformation changes which method leads, so how useful the aggregate scores are depends on whether that transformation matters for the intended application (see @full-colour-inversion).
 
 == Transformation-specific performance
 
 #let mrr-data = catalog.runs.at(catalog.primary)
 
-We discuss @transformation-mrr, which shows the MRR of each algorithm as a percentage for each of the #mrr-data.transformation_count transformations on the #mrr-data.dataset_name dataset, using the #split-name(mrr-data.split) split.
+@transformation-mrr shows the MRR of each algorithm as a percentage for each of the #mrr-data.transformation_count transformations on the #mrr-data.dataset_name dataset, using the #split-name(mrr-data.split) split.
 
-Here, we can see that our method (MathHash), in terms of weighted average MRR on the #split-name(mrr-data.split) split of the #mrr-data.dataset_name dataset, outperforms the other algorithms. However, MathHash is not the best-performing algorithm for most individual transformations. We can see that the performance of all variants of MathHash is much more consistent across the transformations than that of the other algorithms.
+Although our method (MathHash), in terms of weighted average MRR on the #split-name(mrr-data.split) split of the #mrr-data.dataset_name dataset, outperforms the other algorithms, it is not the best-performing algorithm for most individual transformations. However, the performance of all variants of MathHash is more consistent across the transformations than that of the other algorithms.
 
 It should be noted that, everywhere where we report a confidence interval of the weighted averages, our method for calculating this score has some limitations. See @limitations for a discussion of these limitations.
 
@@ -55,7 +55,7 @@ Full per-transformation MRR and Recall\@5 tables for all test sets are provided 
 
 === Full colour inversion transformation <full-colour-inversion>
 
-Full colour inversion has some of the lowest MRR scores across all transformations. For every non-MathHash configuration, including VisHash, the median rank is 600, the worst possible rank. Among the binary methods, aHash, pHash, plain PDQ, and PDQ with VisHash cropping produce hashes that are nearly bitwise inverses of the original hashes, with mean normalized Hamming distances above 96%. The normalized Hamming distance is 79.88% for dHash and 78.05% for PDQ with MathHash alignment (see @raw-math-test-alt-mean-normalized-hamming-distance). These values are all much higher than those of every other transformation.
+Full colour inversion has some of the lowest MRR scores across all transformations. For every non-MathHash configuration, including VisHash, the MRR on the maths dataset is at most 0.23%. Most of these configurations score exactly 0.17% ($1/600$), which means that the original image is ranked last among the 600 reference images for every query. Among the binary methods, aHash, pHash, plain PDQ, and PDQ with VisHash cropping produce hashes that are nearly bitwise inverses of the original hashes, with mean normalized Hamming distances above 96%. The normalized Hamming distance is 79.88% for dHash and 78.05% for PDQ with MathHash alignment (see @raw-math-test-alt-mean-normalized-hamming-distance). These values are all much higher than those of every other transformation.
 
 The 432-bit MathHash without extraction blur still reaches 81.69% MRR on the maths test set. The structure part of the hash, which finds the edges in the image, is rather stable for the original and colour-inverted images, and thus this part of the hash of the colour-inverted image is still very similar to the hash of the original image.
 
@@ -69,7 +69,7 @@ It is notable that the non-aligned variants of MathHash still perform better tha
 
 
 == Ablation study <ablation-study>
-We also carried out an ablation study to evaluate the effect of the different components of our method. While running this study, we found that some of the components that we had included in our method actually reduced performance, and we adjusted our method accordingly. We describe these findings here.
+We carried out an ablation study to evaluate the effect of the different components of our method. While running this study, we found that some of the components that we had included in our method actually reduced performance, and we adjusted our method accordingly. We describe these findings here.
 
 === Alignment step <ablation-alignment-step>
 
@@ -114,13 +114,13 @@ At a fixed 216-bit budget, combining structure and detail outperforms either bra
 
 After freezing the method, we also ran the same ablation on the test sets (@test-ablations). We did not use these results for changing our method, only for reporting here.
 
-Most results agree with the validation. The combined detail and structure elements still outperform both components on their own on all three datasets, and adding foreground alignment or removing tensor smoothing still reduces performance on all three datasets. The 0.75 AROP power now has a small but significant positive effect on all three datasets, rather than only on the photographs. The one component that behaves differently is extraction blur: it still reduces performance on patents, but its effects on the maths and photographs datasets are no longer significant.
+Most results agree with those on the validation set. The combined detail and structure elements still outperform both components on their own, on all three datasets, and adding foreground alignment or removing tensor smoothing still reduces performance on all three datasets. The 0.75 AROP power has a small but significant positive effect on all three datasets, rather than only on the photographs dataset. The one component that behaves differently is extraction blur: it still reduces performance on patents, but its effects on the maths and photographs datasets are no longer significant.
 
 #test-ablation-table() <test-ablations>
 
 == Alternate test set comparison <alternate-test-set>
 
-We ran our benchmarks on both the original test split, and the alternate test split. This way, we can compare the performance on these test splits, and with that get an indication of whether the performance characteristics we found on our test split hold on the alternate test split. Note that the design of the MathHash algorithm might have been slightly influenced by results measured on our original test split. See @ablation-alignment-step.
+We ran our benchmarks on both the original test split, and the alternate test split. This way, we can compare the performance on these test splits, for an indication of whether the performance characteristics we found on our test split hold on the alternate test split. Note that the design of the MathHash algorithm might have been slightly influenced by results measured on our original test split. See @ablation-alignment-step.
 
 All results shown elsewhere in this thesis on the mathematics test set, except those that specifically say they are on the old, potentially contaminated set, are from the alternate test set. This only applies to the mathematics dataset, the test splits of the other two datasets were never contaminated. `test_alt` was built after freezing the algorithm, and thus the design of the algorithm was not influenced by its performance on this dataset. We only ran the benchmark on this split once, and made no changes to the algorithm afterwards.
 
@@ -138,13 +138,13 @@ If running the ablation study on the original split had caused unfairly improved
 
 In the contaminated test split, in our ablation study, extraction blur performed better than the non-extraction-blur version. The DCT encoding also performs better on the maths dataset than Haar, with a weighted MRR difference of $-0.36$ percentage points (95% CI of $[-0.57, -0.14]$). For `test_alt`, neither is significantly different (extraction blur +0.34 percentage points, 95% CI [-0.05, 0.76], DCT +0.01 percentage points, 95% CI [-0.27, 0.28]). This performance change did not hold across new books.
 
-The effect of extraction blur depends on the book. Here, positive values mean that blur improves weighted MRR. On `test_alt`, blur improves weighted MRR on the algebra books ($+2.67$ percentage points on _Intermediate Algebra 2e_ and $+1.15$ on _Prealgebra 2e_), but reduces it on the statistics books ($-2.67$ percentage points on _Random_, $-1.81$ on _Learning Statistics with Python_, and $-1.34$ on _Learning Statistics with R_). These effects roughly cancel each other out, so the overall difference in performance with and without extraction blur is not significant. About half of the original test split came from _Precalculus: An Investigation of Functions_ and _Algebra and Trigonometry_, two books on which blur also improves weighted MRR ($+1.79$ and $+0.99$ percentage points respectively). This explains why extraction blur appeared to be better on the original split. Note that these are per-book means of per-image differences, without confidence intervals. Together with the fact that our original test set was built from fewer books, this suggests that our previous test set was not sufficiently representative of the actual books.
+The effect of extraction blur depends on the book. Here, positive values mean that blur improves weighted MRR. On `test_alt`, blur improves weighted MRR on the algebra books ($+2.67$ percentage points on _Intermediate Algebra 2e_ and $+1.15$ on _Prealgebra 2e_), but reduces it on the statistics books ($-2.67$ percentage points on _Random_, $-1.81$ on _Learning Statistics with Python_, and $-1.34$ on _Learning Statistics with R_). These effects roughly cancel each other out, so the overall difference in performance with and without extraction blur is not significant. About half of the original test split came from _Precalculus: An Investigation of Functions_ and _Algebra and Trigonometry_, two books on which blur also improves weighted MRR ($+1.79$ and $+0.99$ percentage points respectively). This explains why extraction blur appeared to be better on the original split. Note that these are per-book means of per-image differences, without confidence intervals. Together with the fact that our original test set was built from fewer books, this suggests that our previous test set was not sufficiently representative of the larger set of books.
 
 === Thin lines under erosion <thin-line-erosion>
 
 For MathHash, the transformation that changed the most when comparing the `test` and `test_alt` splits is the 1 pixel line erosion. MathHash scored a 92.61% MRR on the original test split, and 81.31% on the alternate. PDQ still gets 99.20% on `test_alt`.
 
-Most of the difference in performance here comes from just one book, _Euclidean Plane and Its Relatives_, which supplied 79 images in the set. The figures in this book have very thin lines, around 1 pixel wide. MathHash's MRR on the erosion transform for that book is just 25.7%, while every other book in `test_alt` gets between 75.1% and 100% on the same test. As can be seen in @thin-line-erosion-example, the erosion removes nearly all the lines in the figure, only leaving part of the labels. MathHash is not able to handle this, while PDQ ranks every image from this book correctly (100% MRR). VisHash reaches 77.8%.
+Most of the difference in performance here comes from just one book, _Euclidean Plane and Its Relatives_, which supplied 79 images to the set. The figures in this book have very thin lines, around 1 pixel wide. MathHash's MRR on the erosion transform for that book is just 25.7%, while every other book in `test_alt` gets between 75.1% and 100% on the same test. As can be seen in @thin-line-erosion-example, the erosion removes nearly all the lines in the figure, only leaving part of the labels. MathHash is not able to handle this, while PDQ ranks every image from this book correctly (100% MRR). VisHash reaches 77.8%.
 
 #figure(
   image("assets/alt_00012-line_erosion_1px-example.png", width: 90%),
@@ -157,15 +157,15 @@ This shows that the performance of this algorithm can depend on the exact source
 
 The ablation study showed that both the source data (see @alternate-test-set) and the transformation applied to the image (see the alignment step), have an effect on the performance of the different algorithms. However, the difference in performance for different transformations is much larger than the difference in performance for different source data.
 
-This leads us to ask whether it is possible to predict which algorithm will perform best on a given image. See @content-adaptive-hashing.
+This leads us to ask whether it is possible to predict which algorithm will perform best on a given image (see @content-adaptive-hashing for the setup).
 
-We found that, while the increase in performance for this perfect oracle was statistically significant, it was also rather small. This means that, while it is theoretically possible to improve performance by selecting the best algorithm for each image, in practice this gain may be difficult to exploit, as errors in the prediction could nullify it. 
+We found that, while the increase in performance for this perfect oracle is statistically significant, it is also rather small. This means that, while it is theoretically possible to improve performance by selecting the best algorithm for each image, in practice this gain may be difficult to exploit, as errors in the prediction could nullify it. 
 
 #oracle-table(mrr-data.algorithms) <per-image-oracle>
 
 #oracle-dataset-table() <per-dataset-fixed-oracle>
 
-Relative to using the best fixed algorithm across all three datasets, the per-image oracle improves weighted MRR by 1.36 percentage points and weighted Recall\@5 by 0.84 percentage points when it is optimized for the respective metric (@per-image-oracle). Relative to using the best fixed algorithm for each dataset, these gains are 1.05 and 0.58 percentage points (@per-dataset-fixed-oracle). How much a real selector could actually recover remains an open question; see @future-work-cah.
+Relative to using the best fixed algorithm across all three datasets, the per-image oracle improves weighted MRR by 1.36 percentage points and weighted Recall\@5 by 0.84 percentage points when it is optimized for the respective metric (@per-image-oracle). Relative to using the best fixed algorithm for each dataset, these gains are 1.05 and 0.58 percentage points (@per-dataset-fixed-oracle). How much a real selector could actually recover remains an open question (discussed further in @future-work-cah).
 
 == Aligned PDQ variants
 
@@ -181,13 +181,13 @@ This shows that this alignment step is not universally beneficial, and that whet
 
 #pdq-table(("math", "flickr", "patents"), [Weighted PDQ scores on #split-phrase(pdq-data.runs). Scores are percentages and differences from plain PDQ are in percentage points. Brackets show pointwise 95% bootstrap intervals.]) <pdq-variant-comparison>
 
-== Hard-negative tests <hard-negative-results>
+== Hard-negative dataset <hard-negative-results>
 // Regenerate with thesis/scripts/update_hard_negative_table.py.
 #let hard-negative-data = json("assets/hard_negative_metrics.json")
 
-If we look at the results of our hard-negative tests (@hard-negative-pairwise-all), we can see that PDQ performs better than MathHash on average. If we look further into the results on the individual image modifications (@hard-negative-scores), we can see that this is largely due to the axis-label edits.
+If we look at the results on our hard-negative dataset (@hard-negative-pairwise-all), we can see that, on average, PDQ performs better than MathHash. If we look further into the results on the individual image modifications (@hard-negative-scores), we can see that this is largely due to the axis-label edits.
 
-If we exclude these edits (@hard-negative-pairwise-no-axis-labels), we can see that MathHash with extraction blur performs better than PDQ on average (+1.92 percentage points, 95% CI: [0.50, 3.10]). Additionally, there is no significant difference in the performance of the standard version (432 bit, no extraction blur) and PDQ. The same holds for the 256-bit variant. There is an example of this kind of edit in @hard-negative-example, where the axis labels are changed, and the rest of the figure is untouched.
+If we exclude these edits (@hard-negative-pairwise-no-axis-labels), we can see that MathHash with extraction blur performs better than PDQ on average (+1.92 percentage points, 95% CI: [0.50, 3.10]). Additionally, there is no significant difference in the performance of the standard version (432 bit, no extraction blur) and PDQ. The same holds for the 256-bit variant. @hard-negative-example shows an example of this kind of edit, where the axis labels are changed, while the rest of the figure is untouched.
 
 #figure(
   grid(
