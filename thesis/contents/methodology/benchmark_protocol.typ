@@ -24,7 +24,7 @@ The metrics we use are the following:
 
 We report MRR, recall, TPR, and mean normalized Hamming distance as percentages. Differences between these scores are in percentage points.
 
-We compare and rank the binary hashes using Hamming distance. For VisHash, we compare the 144 signed integers using a normalized Euclidean distance $\(d(a,b)=(\||a-b\||_2)/(\||a\||_2+\||b\||_2)\)$, following the implementation provided by the authors#footnote(link("https://github.com/GoFigure-LANL/VisHash")). We define the distance between two all-zero signatures as zero. The distance between a non-zero and all-zero signature is defined as one.
+We compare and rank the binary hashes using Hamming distance. For VisHash, we compare the 144 signed integers using a normalized Euclidean distance ($d(a,b) = norm(a - b)_2 / (norm(a)_2 + norm(b)_2)$), following the implementation provided by the authors#footnote(link("https://github.com/GoFigure-LANL/VisHash")). We define the distance between two all-zero signatures as zero. The distance between a non-zero and all-zero signature is defined as one.
 
 Note that, for the rank-based metrics, if there is a tie in the distance between the transformed image's hash and multiple reference images' hashes, we take the worst rank for the original image. This gives a conservative score when multiple reference images result in the same distance from the query image.
 

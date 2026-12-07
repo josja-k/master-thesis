@@ -77,7 +77,7 @@ We first observed that the alignment step should be removed in an ablation inadv
 
 If we look at the performance on the different transformations, we can see that the alignment step was beneficial on some geometric transformations, but reduced performance on several photometric transformations. We hypothesize that this is because a small change in the image (where a point in the image does or does not count as foreground) can lead to a large change in the alignment. A large change in the alignment will lead to a large change in the hash, which will reduce the similarity between the original and transformed images. This is especially true for the photometric transformations, where the alignment step is not necessary, and thus any change in the alignment is likely to be harmful.
 
-This alignment step is included as one of the ablation study experiments (`mathhash_aligned`). The method in the ablation study does not use the extraction blur step we describe in the next subsection. We included the initial version of it, with the blur step, as a variation of MathHash in the main benchmarking.
+This alignment step is included as one of the ablation study experiments ("Add foreground alignment"). The method in the ablation study does not use the extraction blur step we describe in the next subsection. We included the initial version of it, with the blur step, as a variation of MathHash in the main benchmarking.
 
 === Extraction blur <blur-step>
 
@@ -122,11 +122,11 @@ Most results agree with those on the validation set. The combined detail and str
 
 We ran our benchmarks on both the original test split, and the alternate test split. This way, we can compare the performance on these test splits, for an indication of whether the performance characteristics we found on our test split hold on the alternate test split. Note that the design of the MathHash algorithm might have been slightly influenced by results measured on our original test split. See @ablation-alignment-step.
 
-All results shown elsewhere in this thesis on the mathematics test set, except those that specifically say they are on the old, potentially contaminated set, are from the alternate test set. This only applies to the mathematics dataset, the test splits of the other two datasets were never contaminated. `test_alt` was built after freezing the algorithm, and thus the design of the algorithm was not influenced by its performance on this dataset. We only ran the benchmark on this split once, and made no changes to the algorithm afterwards.
+All results shown elsewhere in this thesis on the mathematics test set, except those that specifically say they are on the old, potentially contaminated set, are from the alternate test set. This only applies to the mathematics dataset; the test splits of the other two datasets were never contaminated. `test_alt` was built after freezing the algorithm, and thus the design of the algorithm was not influenced by its performance on this dataset. We only ran the benchmark on this split once, and made no changes to the algorithm afterwards.
 
 === Overall comparison
 
-MathHash leads consistently across both splits (@test-alt-comparison). Base MathHash scores 97.54% on the original split, and 97.11% on `test_alt`, a difference that is not significant. The other MathHash variants do drop significantly: extraction blur scores drop by $1.51$ percentage points, aligned by $1.25$, and the 256 bit version by $0.64$. Most non-MathHash algorithms stay level or improve. Both aligned versions of PDQ drop significantly. This causes the gap between the base MathHash version and the best non-MathHash algorithm (VisHash) to shrink from $3.35$ to $2.36$ percentage points. MathHash still has a statistically significant lead. 
+MathHash leads consistently across both splits (@test-alt-comparison). Base MathHash scores 97.54% on the original split, and 97.11% on `test_alt`, a difference that is not significant. The other MathHash variants do drop significantly: extraction blur scores drop by $1.51$ percentage points, aligned by $1.25$, and the 256-bit version by $0.64$. Most non-MathHash algorithms stay level or improve. Both aligned versions of PDQ drop significantly. This causes the gap between the base MathHash version and the best non-MathHash algorithm (VisHash) to shrink from $3.35$ to $2.36$ percentage points. MathHash still has a statistically significant lead. 
 
 #test-alt-comparison-table() <test-alt-comparison>
 
@@ -136,13 +136,13 @@ If running the ablation study on the original split had caused unfairly improved
 
 === Ablation differences <ablation-differences>
 
-In the contaminated test split, in our ablation study, extraction blur performed better than the non-extraction-blur version. The DCT encoding also performs better on the maths dataset than Haar, with a weighted MRR difference of $-0.36$ percentage points (95% CI of $[-0.57, -0.14]$). For `test_alt`, neither is significantly different (extraction blur +0.34 percentage points, 95% CI [-0.05, 0.76], DCT +0.01 percentage points, 95% CI [-0.27, 0.28]). This performance change did not hold across new books.
+In this paragraph, as in the ablation tables, differences are the reference score minus the variant score, so negative values mean that the variant performs better. In the contaminated test split, in our ablation study, extraction blur performed better than the non-extraction-blur version. The DCT encoding also performs better on the maths dataset than Haar, with a weighted MRR difference of $-0.36$ percentage points (95% CI of $[-0.57, -0.14]$). For `test_alt`, neither is significantly different (extraction blur +0.34 percentage points, 95% CI [-0.05, 0.76], DCT +0.01 percentage points, 95% CI [-0.27, 0.28]). This performance change did not hold across new books.
 
 The effect of extraction blur depends on the book. Here, positive values mean that blur improves weighted MRR. On `test_alt`, blur improves weighted MRR on the algebra books ($+2.67$ percentage points on _Intermediate Algebra 2e_ and $+1.15$ on _Prealgebra 2e_), but reduces it on the statistics books ($-2.67$ percentage points on _Random_, $-1.81$ on _Learning Statistics with Python_, and $-1.34$ on _Learning Statistics with R_). These effects roughly cancel each other out, so the overall difference in performance with and without extraction blur is not significant. About half of the original test split came from _Precalculus: An Investigation of Functions_ and _Algebra and Trigonometry_, two books on which blur also improves weighted MRR ($+1.79$ and $+0.99$ percentage points respectively). This explains why extraction blur appeared to be better on the original split. Note that these are per-book means of per-image differences, without confidence intervals. Together with the fact that our original test set was built from fewer books, this suggests that our previous test set was not sufficiently representative of the larger set of books.
 
 === Thin lines under erosion <thin-line-erosion>
 
-For MathHash, the transformation that changed the most when comparing the `test` and `test_alt` splits is the 1 pixel line erosion. MathHash scored a 92.61% MRR on the original test split, and 81.31% on the alternate. PDQ still gets 99.20% on `test_alt`.
+For MathHash, the transformation that changed the most when comparing the `test` and `test_alt` splits is the 1-pixel line erosion. MathHash scored a 92.61% MRR on the original test split, and 81.31% on the alternate. PDQ still gets 99.20% on `test_alt`.
 
 Most of the difference in performance here comes from just one book, _Euclidean Plane and Its Relatives_, which supplied 79 images to the set. The figures in this book have very thin lines, around 1 pixel wide. MathHash's MRR on the erosion transform for that book is just 25.7%, while every other book in `test_alt` gets between 75.1% and 100% on the same test. As can be seen in @thin-line-erosion-example, the erosion removes nearly all the lines in the figure, only leaving part of the labels. MathHash is not able to handle this, while PDQ ranks every image from this book correctly (100% MRR). VisHash reaches 77.8%.
 
@@ -155,7 +155,7 @@ This shows that the performance of this algorithm can depend on the exact source
 
 == Content-adaptive hashing
 
-The ablation study showed that both the source data (see @alternate-test-set) and the transformation applied to the image (see the alignment step), have an effect on the performance of the different algorithms. However, the difference in performance for different transformations is much larger than the difference in performance for different source data.
+The ablation study showed that both the source data (see @alternate-test-set) and the transformation applied to the image (see the alignment step) have an effect on the performance of the different algorithms. However, the difference in performance for different transformations is much larger than the difference in performance for different source data.
 
 This leads us to ask whether it is possible to predict which algorithm will perform best on a given image (see @content-adaptive-hashing for the setup).
 

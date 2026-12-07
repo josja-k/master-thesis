@@ -71,6 +71,7 @@
   let metric-label = (
     "TPR@FPR=0.01": "TPR at 1% FPR",
     "TPR@FPR=0.001": "TPR at 0.1% FPR",
+    "mean normalized Hamming distance": "Mean normalized Hamming distance",
   ).at(metric, default: metric)
   let table-caption = if caption == auto [
     #metric-label on the #data.dataset_name dataset, #split-name(data.split) split.
