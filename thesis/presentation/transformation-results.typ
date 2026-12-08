@@ -49,7 +49,7 @@
             table.cell(
               fill: if highlighted or (highlight-best and value == best) { rgb("#ffe66d") } else if data.algorithms.at(i).id == "math_hash" { rgb("#f8dddd") } else { rgb("#e8eef3") },
               text(size: row-size, weight: if value == best { "bold" } else { "regular" },
-                if value == none { "–" } else { format-percent(value) }),
+                if value == none { [--] } else { format-percent(value) }),
             )
           }),
         )

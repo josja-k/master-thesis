@@ -40,7 +40,7 @@
         let mathhash = run.algorithms.at(i).id == "math_hash" or run.algorithms.at(j).id == "math_hash"
         table.cell(fill: if marked { luma(94%) } else if mathhash { rgb("#f8dddd") } else { rgb("#e8eef3") })[
           #text(size: 13pt, weight: "bold", fill: if marked { luma(45%) } else if mathhash { primary-dark } else { rgb("#253c50") })[
-            #format-percent(pair.estimate, signed: true)#if marked [†]
+            #format-percent(pair.estimate, signed: true)#if marked [#sym.dagger]
           ]
         ]
       }
@@ -49,6 +49,6 @@
 )
 #if any-marked [
   #v(8pt)
-  #text(size: 10pt, fill: luma(35%))[† Not significant: the 95% bootstrap interval includes zero.]
+  #text(size: 10pt, fill: luma(35%))[#sym.dagger Not significant: the 95% bootstrap interval includes zero.]
 ]
 ]
