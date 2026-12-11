@@ -99,6 +99,7 @@
   let shade = gradient.linear(rgb("#e79a9a"), rgb("#f4cccc"), rgb("#fcefef"), white)
   set par(justify: false)
   let results = [
+      #set par(justify: false)
       #v(6pt)
       #table(
         columns: (1.9fr,) + (1fr,) * methods.len(),
@@ -120,7 +121,7 @@
         }).flatten(),
       )
       #v(4pt)
-      #note[Percentages of strict win rate. Best per row in bold.]
+      #note[Strict win rate in percent: share of queries where the original ranks ahead of the edited copy. Ties count as losses. Best per row in bold.]
   ]
   if not examples { return results }
   grid(
@@ -213,16 +214,19 @@
 
 // Backup: the extraction-blur variant on the hard negatives, left out of the main slide.
 // Pairwise differences come from the thesis's paired bootstrap (upper-triangular matrices per subgroup).
-#let hard-negative-difference(group, a, b) = {
-  let run = hard-negative-data.pairwise.at(group)
+// a minus b from an upper-triangular pairwise matrix (row i holds i minus each later algorithm).
+#let pairwise-difference(run, metric, a, b) = {
   let ids = run.algorithms.map(algorithm => if type(algorithm) == dictionary { algorithm.id } else { algorithm })
-  let rows = run.metrics.at("Strict pairwise win rate")
+  let rows = run.metrics.at(metric)
   let (i, j) = (ids.position(id => id == a), ids.position(id => id == b))
   if i < j { rows.at(i).at(j - i - 1) } else {
     let cell = rows.at(j).at(i - j - 1)
     (estimate: -cell.estimate, ci_lower: -cell.ci_upper, ci_upper: -cell.ci_lower)
   }
 }
+#let hard-negative-difference(group, a, b) = pairwise-difference(
+  hard-negative-data.pairwise.at(group), "Strict pairwise win rate", a, b,
+)
 
 #let backup-hard-negative-blur() = {
   let names = (math_hash: [MathHash], math_hash_blur: [MathHash + blur], vishash: [VisHash], pdq: [PDQ])
@@ -270,6 +274,7 @@
 
 // Backup: hash sizes, and how the 256-bit MathHash (PDQ's size) compares.
 #let overview-runs = json("../contents/results/assets/overview_metrics.json").test
+#let pairwise-runs = json("../contents/results/assets/pairwise_metrics.json").runs
 #let backup-hash-sizes() = {
   let sizes = (
     ([MathHash], [432 bits], true),
@@ -283,6 +288,9 @@
   let datasets = (("math", [Figures]), ("patents", [Patents]), ("flickr", [Photos]))
   let mrr(dataset, id) = overview-runs.find(run => run.dataset == dataset).algorithms.find(a => a.id == id).metrics.MRR.weighted.estimate
   let best(dataset) = calc.max(..ids.map(id => mrr(dataset, id)))
+  let gap-256-pdq(dataset) = pairwise-difference(
+    pairwise-runs.find(run => run.dataset == dataset), "MRR", "math_hash_256", "pdq",
+  )
   let name-cell(body, mathhash) = if mathhash { text(fill: mathhash-red, weight: "bold", body) } else { strong(body) }
   set par(justify: false)
   grid(
@@ -312,13 +320,24 @@
             if value == best(key) { strong(cell) } else { cell }
           }),
         )).flatten(),
+        table.hline(stroke: 0.8pt + luma(25%)),
+        name-cell([256 bit #sym.minus PDQ], true),
+        ..datasets.map(((key, _)) => {
+          let d = gap-256-pdq(key)
+          stack(spacing: 3pt,
+            strong(format-percent(d.estimate, signed: true)),
+            text(size: 9pt, fill: luma(35%))[[#format-percent(d.ci_lower), #format-percent(d.ci_upper)]],
+          )
+        }),
       )
-      note[Figures: #raw("test_alt") split; patents and photos: #raw("test") split.]
+      note[Figures: #raw("test_alt") split; patents and photos: #raw("test") split. Last row: percentage points, 95% paired bootstrap interval.]
     },
   )
   v(10pt)
   set text(size: 15pt)
+  let gaps = datasets.map(((key, _)) => gap-256-pdq(key).estimate)
   [- 432 bits matches VisHash at 3 bits per value; 256 bits matches PDQ
+  - At the same size as PDQ, MathHash (256) is still #format-percent(calc.min(..gaps), digits: 1) to #format-percent(calc.max(..gaps), digits: 1) points ahead of it, significant on every dataset
   - At 256 bits, MathHash loses 0.2 to 0.4 points and keeps its place against the other methods on every dataset
   - aHash, dHash and pHash are simple 64-bit baselines]
 }

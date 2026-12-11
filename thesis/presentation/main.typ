@@ -15,7 +15,7 @@
   date: datetime(day: 14, month: 12, year: 2026),
   institution: [Radboud University Nijmegen #sym.dot.c Internship at Dedicon],
   supervisors: (
-    ([Daily Supervisor], [Edmar Schut, Dedicon]),
+    ([Daily Supervisor], [E. Schut, Dedicon]),
     ([Supervisor], [prof. dr. ir. A.P. de Vries]),
     ([Second reader], [prof. dr. ir. D. Hiemstra]),
   ),
@@ -51,8 +51,9 @@
 
 // Main slides show "n / N", with N the image credits slide. The backup index right after it is
 // unnumbered, and the backup slides after that are lettered A, B, ...
+// n is the physical page number: the page counter restarts at the backup index for the PDF page labels.
 #let slide-label(n, total: true) = {
-  let closing = counter(page).at(query(<closing-slide>).first().location()).first()
+  let closing = query(<closing-slide>).first().location().page()
   if n == closing + 1 { none }
   else if n > closing + 1 { numbering("A", n - closing - 1) }
   else if total { str(n) + " / " + str(closing) }
@@ -68,7 +69,7 @@
     info.author,
     display-date,
     info.short-title,
-    context slide-label(counter(page).get().first()),
+    context slide-label(here().page()),
   )
 }))
 
@@ -76,7 +77,8 @@
 // Marks the backup slide it is placed on as the first of a group on the backup index.
 #let backup-group(name) = [#metadata(name) <backup-group>]
 
-#let slide(title: none, section: none, backup: false, valign: horizon, body) = {
+// page-numbering sets the PDF page label: "1" for main slides, "A" for backup slides, none for the index.
+#let slide(title: none, section: none, backup: false, valign: horizon, page-numbering: "1", body) = {
   let title = if title == none { section } else { title }
   let title-bar = if backup {
     grid(
@@ -87,6 +89,7 @@
   } else { title }
   page(
     "presentation-" + aspect-ratio,
+    numbering: if backup { "A" } else { page-numbering },
     margin: (x: side-margin, top: 88pt, bottom: footer-height),
     header-ascent: 0pt,
     footer-descent: 0pt,
@@ -251,6 +254,139 @@
   )
 }
 
+// The hard-negative test: does the transformed query land closer to the original than to the edited copy?
+// The zoom shows the y-axis label, the only difference between the two references.
+#let hard-negative-setup() = {
+  set text(size: 11pt)
+  set par(justify: false)
+  set align(center)
+  let path(name) = "figures/background/" + name
+  let thumb(name, height) = rect(stroke: 0.5pt + luma(70%), inset: 2pt, image(path(name), height: height))
+  // Enlarged y-axis label, made by generate_background_figures.py.
+  let zoom(name) = rect(stroke: 0.75pt + primary, inset: 0pt, image(path(name.replace(".png", "-label.png")), height: 26pt))
+  let reference(name, label) = stack(spacing: 5pt, thumb(name, 60pt), zoom(name), label)
+  stack(spacing: 7pt,
+    thumb("sine-transformed.png", 60pt),
+    strong[Query: transformed original],
+    text(size: 14pt)[$arrow.b$ closer to?],
+    grid(columns: 2, column-gutter: 8pt,
+      reference("sine-original.png", strong[Original]),
+      reference("sine-axis-labels.png", strong[Edited copy]),
+    ),
+  )
+}
+
+// Haar signs as comparisons: the input values at the top, each box below the average of the two above it.
+// Under every pair: is the left block brighter than the right? Same bits as the Haar signs.
+#let haar-comparisons() = {
+  let levels = ((9, 5, 2, 8, 7, 3, 1, 5), (7, 5, 5, 3), (6, 4))
+  let block(value, span) = grid.cell(colspan: span, rect(
+    width: 100%, height: 24pt, radius: 3pt, stroke: none, fill: luma(10% + value * 9%),
+    align(center + horizon, text(size: 15pt, weight: "bold", fill: if value < 5 { white } else { black }, str(value))),
+  ))
+  let compare(a, b, span) = grid.cell(colspan: 2 * span, align(center, text(size: 13pt)[
+    #a #if a > b [$>$] else [$<$] #b #sym.arrow #text(fill: primary, weight: "bold", if a > b { "1" } else { "0" })
+  ]))
+  grid(
+    columns: (1fr,) * 8, column-gutter: 4pt, row-gutter: (3pt, 9pt),
+    align: horizon,
+    ..levels.map(values => {
+      let span = int(8 / values.len())
+      (
+        ..values.map(value => block(value, span)),
+        ..range(0, values.len(), step: 2).map(i => compare(values.at(i), values.at(i + 1), span)),
+      )
+    }).flatten(),
+  )
+}
+
+// One 1D Haar pattern, as in math_hash._haar_basis without the scaling: 1, -1 or 0 per position.
+// Index 0 is the average; index k >= 1 compares the halves of block k - 2^(level - 1) at that level.
+#let haar-row(size, k) = {
+  if k == 0 { return (1,) * size }
+  let blocks = 1
+  while blocks * 2 <= k { blocks *= 2 }
+  let width = int(size / blocks)
+  let start = (k - blocks) * width
+  range(size).map(i => if i < start or i >= start + width { 0 } else if i < start + width / 2 { 1 } else { -1 })
+}
+
+// A 3D Haar pattern drawn on the AROP regions (orientation averaged): + and − regions.
+// As in math_hash._spatial_bins: slice k covers 45k to 45(k + 1) degrees clockwise from the right
+// (image y points down), so slices 0-3 are the bottom half. Rings are numbered from the centre.
+#let haar-fill(sign) = if sign > 0 { rgb("#e79a9a") } else if sign < 0 { luma(30%) } else { luma(94%) }
+
+#let haar-disc-shape(angle, radius, size: 100pt) = {
+  let a = haar-row(8, angle)
+  let r = haar-row(4, radius)
+  let c = size / 2
+  let point(rho, theta) = (c + rho * calc.cos(theta), c + rho * calc.sin(theta))
+  let steps = 8
+  let stroke = if size < 60pt { 0.4pt + white } else { 0.75pt + white }
+  let sector(slice, ring) = {
+    let (inner, outer) = (ring * c / 4, (ring + 1) * c / 4)
+    let angles = range(steps + 1).map(s => (slice + s / steps) * 45deg)
+    polygon(fill: haar-fill(a.at(slice) * r.at(ring)), stroke: stroke,
+      ..angles.map(t => point(outer, t)), ..angles.rev().map(t => point(inner, t)))
+  }
+  box(width: size, height: size, for slice in range(8) { for ring in range(4) { place(sector(slice, ring)) } })
+}
+
+#let haar-disc(angle, radius, caption, size: 100pt) = stack(spacing: 6pt,
+  haar-disc-shape(angle, radius, size: size),
+  text(size: 11pt, caption),
+)
+
+// A 1D Haar pattern over the 8 orientation bins (0 to 180 degrees), as a strip of cells.
+#let haar-strip(k, width: 44pt) = box(grid(columns: 8, column-gutter: 0.6pt,
+  ..haar-row(8, k).map(sign => rect(width: (width - 4.2pt) / 8, height: 12pt, stroke: none, fill: haar-fill(sign)))))
+
+// The options per axis, grouped by scale, and one combination of them.
+#let haar-generation() = {
+  set par(justify: false)
+  set align(center)
+  let mini = 34pt
+  let scale(name, level) = box(text(size: 10pt, fill: luma(30%))[#name~#text(fill: primary, weight: "bold", str(level))])
+  let axis(name, count) = align(right + horizon, text(size: 12pt)[*#name* \ #text(fill: luma(35%), count)])
+  let cell(body) = align(center + horizon, body)
+  let pad-to-8(items) = items + ([],) * (8 - items.len())
+  let times = text(size: 16pt, sym.times)
+  stack(spacing: 12pt,
+    grid(
+      columns: (auto,) + (mini + 10pt,) * 8, column-gutter: 3pt, row-gutter: 7pt, align: center + bottom,
+      [],
+      grid.cell(scale([average], 0)), grid.cell(scale([halves], 1)),
+      grid.cell(colspan: 2, scale([quarters], 2)), grid.cell(colspan: 4, scale([eighths], 3)),
+      axis([Slice], [8 options]), ..range(8).map(k => cell(haar-disc-shape(k, 0, size: mini))),
+      axis([Ring], [4 options]), ..pad-to-8(range(4).map(k => cell(haar-disc-shape(0, k, size: mini)))),
+      axis([Orientation], [8 options \ 0--180#sym.degree]), ..range(8).map(k => cell(haar-strip(k, width: mini + 6pt))),
+    ),
+    grid(
+      columns: 7, column-gutter: 8pt, align: center + horizon,
+      haar-disc-shape(1, 0, size: mini), times, haar-disc-shape(0, 1, size: mini), times, haar-strip(0, width: mini + 4pt),
+      text(size: 16pt, sym.eq), haar-disc-shape(1, 1, size: 62pt),
+    ),
+  )
+}
+
+#let haar-3d-examples() = {
+  set par(justify: false)
+  set align(center)
+  let legend(color, body) = box[#box(width: 9pt, height: 9pt, fill: color, baseline: 1pt) #body]
+  stack(spacing: 8pt,
+    grid(columns: (130pt,) * 4, column-gutter: 14pt, align: center + top,
+      haar-disc(1, 0)[More ink in the bottom \ half than the top?],
+      haar-disc(0, 1)[More ink near the \ centre than the edge?],
+      haar-disc(1, 1)[Is the centre-vs-edge \ difference bigger at \ the bottom than the top?],
+      haar-disc(2, 0)[Within the bottom half: \ more ink on the right?],
+    ),
+    text(size: 11pt, fill: luma(30%))[
+      The 8 slices #sym.times 4 rings from AROP. All orientations added together \
+      #legend(rgb("#e79a9a"))[\+ regions] #h(10pt) #legend(luma(30%))[− regions] #h(10pt) #legend(luma(94%))[not used]
+    ],
+  )
+}
+
 // aHash stages for a figure and a photograph, one row each.
 #let ahash-stages() = {
   set text(size: 12pt)
@@ -293,7 +429,7 @@
 #slide()[
   #set align(center)
   #block(fill: primary, inset: (x: 3em, y: 0.7em), radius: 0.5em)[
-    #text(size: 1.5em, fill: white, weight: "bold")[Thank you for your attention]
+    #text(size: 1.5em, fill: white, weight: "bold")[Thank you for your time]
   ]
   Any questions?
 ]
@@ -321,8 +457,10 @@
   *Sine figures* and *diagrams*: own work.
 ]
 
-#slide(title: [Backup slides], valign: top)[
+#slide(title: [Backup slides], valign: top, page-numbering: none)[
   #metadata(none) <backup-index>
+  // Restart the count so the first backup slide gets PDF page label A.
+  #counter(page).update(0)
   #context {
     set text(size: 15pt)
     set par(justify: false)
@@ -333,7 +471,7 @@
       if group != none {
         rows.push((kind: "group", cells: text(size: 12pt, fill: primary, weight: "bold", upper(group.value))))
       }
-      let page = slide-label(counter(page).at(entry.location()).first(), total: false)
+      let page = slide-label(entry.location().page(), total: false)
       rows.push((kind: "slide", cells: (
         link(entry.location(), text(fill: luma(45%), page)),
         link(entry.location(), entry.value),
@@ -343,7 +481,7 @@
     let starts = range(1, rows.len()).filter(i => rows.at(i).kind == "group")
     let half = starts.sorted(key: i => calc.abs(2 * i - rows.len())).first()
     let column(items) = grid(
-      columns: (auto, 1fr), column-gutter: 0.8em, row-gutter: 0.6em,
+      columns: (auto, 1fr), column-gutter: 0.8em, row-gutter: 0.45em,
       // Space above each group heading, except at the top of a column.
       ..items.enumerate().map(((i, row)) => if row.kind == "group" {
         grid.cell(colspan: 2, inset: (top: if i > 0 { 0.5em } else { 0pt }), row.cells)
@@ -357,6 +495,16 @@
 ]
 
 #deck(backup: true, [
+== Example: aHash
+#backup-group[Background]
+
+#ahash-stages()
+
+#block[
+#set text(size: 16pt)
+aHash steps visualized @krawetz_looks_2011.
+]
+
 == MathHash parameters
 #backup-group[MathHash]
 
@@ -378,6 +526,40 @@
 #v(4pt)
 #text(size: 10pt, fill: luma(35%))[Canny thresholds, detail threshold, minimum component size and blur kernel are fixed heuristics from informal validation experiments, not optimised.]
 ]
+
+== Haar transform in 1D
+
+The same questions on a single list of numbers
+
+#block[
+#set text(size: 15pt)
+#set par(justify: false)
+
+#v(4pt)
+#pad(x: 60pt, haar-comparisons())
+#v(4pt)
+
+- Each bit: is the left block brighter than the right? Each box is the average of the two above it
+- Read coarse to fine: #h(4pt) *1 | 1 1 | 1 0 1 0*
+- MathHash asks these questions along all three AROP axes: slices, rings and orientations
+]
+
+== Generating the questions
+
+Pick one option per axis and combine them
+
+#grid(
+  columns: (1.75fr, 1fr), column-gutter: 20pt, align: horizon,
+  haar-generation(),
+  block[
+    #set text(size: 15pt)
+    #set par(justify: false)
+    - Multiply signs: dark #sym.times dark = pink. Unused stays unused
+    - Example: bottom vs top #sym.times centre vs edge #sym.times all orientations
+    - 8 #sym.times 4 #sym.times 8 = 256. Drop all-average: 255 questions
+    - Broadness = sum of red numbers (here 1 + 1 + 0 = 2). Keep the 216 lowest
+  ],
+)
 
 == Hash sizes: is the comparison fair?
 #backup-hash-sizes()
@@ -435,12 +617,26 @@ Only MathHash survives colour inversion; every other hash drops to about 0%
 - Performance depends on the exact input: evaluate on the data you will use
 ]
 
-== All ablations
+== Ablation study
 #backup-group[Ablations and alignment]
+
+Alignment and extraction blur hurt on every dataset
+
+#text(size: 14pt, fill: luma(30%))[*Alignment:* crop to the foreground before normalising #h(1em) *Extraction blur:* $5 times 5$ Gaussian blur before step 3]
+#ablation-overview()
+
+== All ablations
 #backup-ablations()
 
 == Aligned PDQ variants
 #backup-pdq()
+
+== Content-adaptive hashing
+#backup-group[Content-adaptive hashing]
+
+What if we picked a different hash based on the image?
+
+#oracle-overview()
 
 == Trade-off example: MathHash
 #backup-group[Hard negatives]
@@ -461,8 +657,27 @@ Only MathHash survives colour inversion; every other hash drops to about 0%
 - All other edits: aHash 75%, PDQ 92%, VisHash 90%, MathHash 94%
 ]
 
-== Hard negatives: MathHash with extraction blur
+== Hard negatives: Detailed
 #backup-hard-negative-blur()
+
+== Answers to the research questions
+#backup-group[Conclusion]
+
+#block[
+#set par(justify: false)
+*MathHash on figures:* best at retrieving transformed figures, with 97.11% MRR, 2.36 points ahead of VisHash. On photos, VisHash leads.
+
+#v(14pt)
+#set text(size: 17pt)
+#let topic(name) = text(fill: primary, weight: "bold", name)
+#grid(
+  columns: (auto, auto, 1fr), column-gutter: 12pt, row-gutter: 16pt, align: left + top,
+  strong[RQ1], topic[Benchmark], [Per-transformation scores reveal trade-offs that aggregates hide],
+  strong[RQ2], topic[Hardest transformations], [Shifts and vignettes; vignette breaks VisHash only on drawings],
+  strong[RQ3], topic[Design choices], [Help some transformations and hurt others, e.g. alignment],
+  strong[RQ4], topic[Per-image selection], [Up to 1.36 MRR points better; practical gain unknown],
+)
+]
 ])
 
 ]
@@ -507,19 +722,17 @@ Dedicon is a foundation that makes works accessible for people who are visually 
 - Processing textbooks
 - Images turned into text descriptions, tactile versions, etc.
 - Images often extracted via screenshots
-- Duplicate images duplicate work
+- Duplicate images cause duplicate work
 
 Goal: Detect these duplicates
 
-== Example: aHash
-
-#ahash-stages()
+== Existing hashes
 
 #block[
-#set text(size: 16pt)
 #set par(justify: false)
-aHash steps visualized @krawetz_looks_2011.
-Related hashes: dHash, pHash @krawetz_looks_2011, PDQ @dalins_pdq_2019. \
+- *aHash*, *dHash*, *pHash* @krawetz_looks_2011
+- *PDQ* @dalins_pdq_2019
+\
 Closest prior work: *VisHash* @oyen_vishash_2021, designed for diagrams, but produces a vector, not a binary hash
 ]
 
@@ -531,7 +744,7 @@ Closest prior work: *VisHash* @oyen_vishash_2021, designed for diagrams, but pro
   #text(fill: primary)[$arrow$ Results per transformation]
 - Random negatives are too easy @zhou_when_2023 @biloshchytska_multilevel_2026 \
   #text(fill: primary)[$arrow$ Hard negatives with small content edits]
-- Each paper uses its own dataset; image types are rarely compared @biloshchytska_multilevel_2026 \
+- Each paper uses its own dataset @biloshchytska_multilevel_2026 \
   #text(fill: primary)[$arrow$ Three public, reproducible, datasets, including one for mathematical figures]
 ]
 
@@ -560,7 +773,7 @@ New method: *MathHash*
 
 1. Determine the foreground
 2. Normalise
-3. Separate structure and details
+3. Separate structure and detail components
 4. Generate a vector descriptor
 5. Convert the vector descriptor to a hash
 
@@ -580,7 +793,7 @@ New method: *MathHash*
   "figures/photograph/02-foreground-whitened.png",
   "figures/photograph/03-normalized.png", borders: true)
 
-== Step 3: Separate structure and details
+== Step 3: Separate structure and detail components
 
 #examples([Structure: Canny edges @canny_computational_1986], [Details: threshold mask],
   "figures/maths/04-structure.png",
@@ -613,25 +826,21 @@ New method: *MathHash*
 )
 
 #v(12pt)
-Repeat for all 32 regions: *32 $times$ 8 = 256 values* per side.
+Repeat for all 32 regions: *32 $times$ 8 = 256 values* for both the detail and structure component.
 ]
 
 == Step 5: Convert the vector descriptor to a hash
-Two lists of 256 numbers #sym.arrow a hash of $K$ bits, with the Haar wavelet transform @chatzichristofis_accelerating_2010
+Each bit answers one question about the AROP counts
+
+#haar-3d-examples()
 
 #block[
 #set text(size: 15pt)
 #set par(justify: false)
-
-#v(6pt)
-#align(center, image("figures/haar-generic/haar-brackets.png", width: 100%, height: 190pt, fit: "contain"))
-#v(5pt)
-
-Positive $arrow$ 1, otherwise $arrow$ 0.
-From small to large: *1010111* \
-
-MathHash uses a 3D variant of the Haar wavelet transform
-
+- Bit = 1 if the \+ regions hold more line pixels than the -- regions
+- Orientations can be split the same way, e.g. 0--90#sym.degree vs 90--180#sym.degree
+- 255 questions per mask. MathHash keeps the 216 broadest: 432 bits for both masks
+- These are the signs of a 3D Haar wavelet transform @chatzichristofis_accelerating_2010
 ]
 
 = Benchmark
@@ -735,41 +944,42 @@ MathHash leads on figures and patents, VisHash on photos
 
 == Hard transformations
 
-Only MathHash survives both hard transformations
+Only MathHash survives both of these hard transformations
 #hardest-transformations()
 
 == Vignette
 
-Vignette breaks VisHash on line drawings, not on photos
-#per-image-type()
+A vignette darkens the image towards the corners (here 70%)
 
-== Ablation study
-
-Alignment and extraction blur hurt on every dataset
-
-#text(size: 14pt, fill: luma(30%))[*Alignment:* crop to the foreground before normalising #h(1em) *Extraction blur:* $5 times 5$ Gaussian blur before step 3]
-#ablation-overview()
-
-== Content-adaptive hashing
-
-What if we picked a different hash based on the image?
-
-#oracle-overview()
+#v(10pt)
+#{
+  let pic(path) = rect(stroke: 0.5pt + luma(70%), inset: 2pt, image(path, height: 112pt))
+  let pair(name) = stack(dir: ltr, spacing: 10pt,
+    pic("figures/" + name + "/01-original.png"),
+    align(horizon, text(size: 22pt, fill: luma(40%), sym.arrow.r)),
+    pic("figures/background/" + name + "-vignette.png"),
+  )
+  align(center, stack(dir: ltr, spacing: 32pt, pair("maths"), pair("photograph")))
+}
 
 == Hard negatives
 
-MathHash is near chance on axis labels. PDQ does best
+MathHash wins on most edits, but is near chance on axis labels
 
-#hard-negative-overview()
+#grid(
+  columns: (2.6fr, 1fr), column-gutter: 22pt, align: horizon,
+  hard-negative-overview(examples: false),
+  hard-negative-setup(),
+)
 
 = Discussion
 == Design trade-offs
 
 #block[
 #set par(justify: false)
-- *Alignment* helps with shifts, padding and crops, but hurts under vignetting: a failed alignment changes the image more than the transformation did
-- *Extraction blur* helps on algebra books but hurts on statistics books: results depend on the images, not only on the image type
-- *Structure and details* are both needed: at the same number of bits, together they beat either one alone
+- Alignment helps with shifts, padding and crops, but hurts under vignetting. A failed alignment changes the image more than the transformation did
+- Some variations (Extraction blur) help on certain books but hurts on others: results depend on the specific kinds of images, not only on the general image type
+- Structure and detail components are both needed. At the same number of bits, together they beat either one alone
 ]
 
 == Limitations
@@ -777,8 +987,9 @@ MathHash is near chance on axis labels. PDQ does best
 #block[
 #set par(justify: false)
 - Synthetic transformations, applied one at a time
-- One known original per query, among 600 references of one image type
-- Maths figures only from open textbooks; hard negatives are synthetic
+- One known original per query
+- Only 600 references of one image type
+- Maths figures only from open textbooks
 - Images from the same book are related, so the confidence intervals may be too narrow
 ]
 
@@ -787,31 +998,12 @@ MathHash is near chance on axis labels. PDQ does best
 
 #block[
 #set par(justify: false)
-- MathHash is the most robust hash on figures and patents, and the only one that handles both shifts and strong vignettes. On photos, VisHash leads
-- Which hash is best depends on the transformations you expect. Our benchmark and public maths dataset show those trade-offs
+- MathHash is the most robust hash on figures and patents. On photos, VisHash leads
+- Which hash is best depends on the transformations you expect.
 - MathHash is robust, but lacks the discriminative power to notice small text changes such as axis labels
-]
-
-== Answers to the research questions
-
-#block[
-#set par(justify: false)
-*MathHash on figures:* best at retrieving transformed figures, with 97.11% MRR, 2.36 points ahead of VisHash. On photos, VisHash leads.
-
-#v(14pt)
-#set text(size: 17pt)
-#let topic(name) = text(fill: primary, weight: "bold", name)
-#grid(
-  columns: (auto, auto, 1fr), column-gutter: 12pt, row-gutter: 16pt, align: left + top,
-  strong[RQ1], topic[Benchmark], [Per-transformation scores reveal trade-offs that aggregates hide],
-  strong[RQ2], topic[Hardest transformations], [Shifts and vignettes; vignette breaks VisHash only on drawings],
-  strong[RQ3], topic[Design choices], [Help some transformations and hurt others, e.g. alignment],
-  strong[RQ4], topic[Per-image selection], [Up to 1.36 MRR points better; practical gain unknown],
-)
 ]
 
 == Future work
 
 - Evaluate on naturally occurring duplicate pairs
 - Make hashes sensitive to small text changes, such as axis labels
-- Find out how much of the per-image selection gain is reachable in practice
