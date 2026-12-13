@@ -375,15 +375,65 @@
   let legend(color, body) = box[#box(width: 9pt, height: 9pt, fill: color, baseline: 1pt) #body]
   stack(spacing: 8pt,
     grid(columns: (130pt,) * 4, column-gutter: 14pt, align: center + top,
-      haar-disc(1, 0)[More ink in the bottom \ half than the top?],
-      haar-disc(0, 1)[More ink near the \ centre than the edge?],
+      haar-disc(1, 0)[More pixels in the bottom \ half than the top?],
+      haar-disc(0, 1)[More pixels near the \ centre than the edge?],
       haar-disc(1, 1)[Is the centre-vs-edge \ difference bigger at \ the bottom than the top?],
-      haar-disc(2, 0)[Within the bottom half: \ more ink on the right?],
+      haar-disc(2, 0)[Within the bottom half: \ more pixels on the right?],
     ),
     text(size: 11pt, fill: luma(30%))[
       The 8 slices #sym.times 4 rings from AROP. All orientations added together \
       #legend(rgb("#e79a9a"))[\+ regions] #h(10pt) #legend(luma(30%))[− regions] #h(10pt) #legend(luma(94%))[not used]
     ],
+  )
+}
+
+// The retrieval task as a pipeline: the query and the references are hashed, compared by
+// Hamming distance, and the rank of the original gives the score for this query.
+#let retrieval-diagram() = {
+  set par(justify: false)
+  set text(size: 12pt)
+  let path(name) = "figures/background/" + name
+  let thumb(name, height: 70pt) = rect(stroke: 0.5pt + luma(70%), inset: 2pt, fill: white, image(path(name), height: height))
+  let other(width: 98pt, height: 70pt) = rect(width: width, height: height, fill: luma(92%), stroke: 0.5pt + luma(70%),
+    align(center + horizon, text(size: 10pt, fill: luma(40%))[other figure]))
+  let caption(body) = text(size: 12pt, weight: "bold", body)
+  let step(label) = stack(spacing: 3pt, text(size: 11pt, fill: primary, weight: "bold", label), text(size: 20pt, sym.arrow.r))
+  let bits(body) = rect(fill: luma(95%), stroke: 0.5pt + luma(70%), radius: 3pt, inset: 6pt, text(size: 11pt, raw(body)))
+  // A pile of cards, the front one last.
+  let pile(cards, dx: 6pt, dy: 6pt, width: 0pt, height: 0pt) = box(
+    width: width + dx * (cards.len() - 1), height: height + dy * (cards.len() - 1),
+    for (i, card) in cards.enumerate() { place(dx: dx * (cards.len() - 1 - i), dy: dy * i, card) })
+  let rank(n, body, note: none) = (
+    text(size: 13pt, weight: "bold", fill: luma(35%), [\##n]), body,
+    if note == none [] else { text(size: 12pt, fill: primary, weight: "bold", note) },
+  )
+  grid(
+    columns: 8, column-gutter: 10pt, row-gutter: 28pt, align: center + horizon,
+    // Query row.
+    stack(spacing: 6pt, thumb("sine-original.png"), caption[Original]),
+    step[transform],
+    stack(spacing: 6pt, thumb("sine-transformed.png"), caption[Query]),
+    step[hash],
+    bits("1011 0100\n1110 0010\n..."),
+    grid.cell(rowspan: 2, rect(width: 12pt, height: 150pt, stroke: (top: 1.5pt, right: 1.5pt, bottom: 1.5pt))),
+    grid.cell(rowspan: 2, step[compare: \ Hamming \ distance]),
+    grid.cell(rowspan: 2, stack(spacing: 10pt,
+      caption[Ranked by distance],
+      grid(
+        columns: 3, column-gutter: 8pt, row-gutter: 5pt, align: left + horizon,
+        ..rank(1, other(width: 70pt, height: 42pt)),
+        ..rank(2, thumb("sine-original.png", height: 42pt), note: [original]),
+        ..rank(3, other(width: 70pt, height: 42pt)),
+        [], text(size: 11pt, fill: luma(40%))[... 600], [],
+      ),
+      text(size: 12pt)[Score: #text(fill: primary, weight: "bold")[1/2]],
+    )),
+    // Reference row.
+    grid.cell(colspan: 3, stack(spacing: 6pt,
+      pile((other(), thumb("sine-axis-labels.png"), thumb("sine-original.png")), width: 102pt, height: 74pt),
+      caption[600 references, including the original])),
+    step[hash],
+    pile((bits("0110 1101\n..."), bits("1001 0011\n..."), bits("1011 0110\n...")), width: 82pt, height: 42pt),
   )
 }
 
@@ -719,9 +769,9 @@ Compare two hashes with the *Hamming distance*: the number of bits that differ
 
 Dedicon is a foundation that makes works accessible for people who are visually impaired or have reading disabilities.
 
-- Processing textbooks
-- Images turned into text descriptions, tactile versions, etc.
-- Images often extracted via screenshots
+- Use perceptual hashing for deduplication
+- Images taken from textbooks with screenshots
+- Turned into text descriptions, tactile versions, etc.
 - Duplicate images cause duplicate work
 
 Goal: Detect these duplicates
@@ -736,7 +786,7 @@ Goal: Detect these duplicates
 Closest prior work: *VisHash* @oyen_vishash_2021, designed for diagrams, but produces a vector, not a binary hash
 ]
 
-== What existing evaluations miss
+== What existing evaluations are missing
 
 #block[
 #set par(justify: false)
@@ -754,15 +804,15 @@ Closest prior work: *VisHash* @oyen_vishash_2021, designed for diagrams, but pro
 #set par(justify: false)
 *RQ:* How effectively can a perceptual hashing algorithm designed for mathematical figures retrieve the originals from transformed queries?
 
-#v(8pt)
-#set text(size: 16pt)
-#let topic(name) = text(fill: primary, weight: "bold", name)
+#v(20pt)
+#let topic(n, name) = box(width: 100%, fill: primary.lighten(90%), radius: 0.4em, inset: (x: 14pt, y: 14pt),
+  stack(dir: ltr, spacing: 14pt,
+    text(size: 18pt, weight: "bold", fill: primary)[RQ#n],
+    text(size: 18pt, weight: "bold", name)))
 #grid(
-  columns: (auto, auto, 1fr), column-gutter: 12pt, row-gutter: 12pt, align: left + top,
-  strong[RQ1], topic[Benchmark], [How can a benchmark evaluate the strengths and limitations of different perceptual hashing algorithms for retrieving originals from transformed queries?],
-  strong[RQ2], topic[Hardest transformations], [Which transformations are the most challenging for the evaluated perceptual hashing algorithms, and how do their relative strengths vary across different image types?],
-  strong[RQ3], topic[Design choices], [How do the design choices of a perceptual hashing algorithm affect its performance in different scenarios?],
-  strong[RQ4], topic[Per-image selection], [How much could retrieval improve if we could perfectly select the best-performing algorithm for each source image across the tested transformations, compared with using a fixed method?],
+  columns: (1fr, 1fr), column-gutter: 18pt, row-gutter: 14pt,
+  topic(1)[Benchmark], topic(2)[Hardest transformations],
+  topic(3)[Design choices], topic(4)[Per-image selection],
 )
 ]
 
@@ -837,42 +887,19 @@ Each bit answers one question about the AROP counts
 #block[
 #set text(size: 15pt)
 #set par(justify: false)
-- Bit = 1 if the \+ regions hold more line pixels than the -- regions
+- 3D Haar wavelet transform @chatzichristofis_accelerating_2010
+- One bit per _question_
 - Orientations can be split the same way, e.g. 0--90#sym.degree vs 90--180#sym.degree
-- 255 questions per mask. MathHash keeps the 216 broadest: 432 bits for both masks
-- These are the signs of a 3D Haar wavelet transform @chatzichristofis_accelerating_2010
+- 255 questions per mask. MathHash keeps the 216 broadest: 432 bits total
 ]
 
 = Benchmark
 == The retrieval task
 
-#block[
-#set par(justify: false)
-#let thumb(name, height: 80pt) = rect(stroke: 0.5pt + luma(70%), inset: 2pt, image("figures/background/" + name, height: height))
-#let other = rect(width: 92pt, height: 54pt, fill: luma(92%), stroke: 0.5pt + luma(70%), align(center + horizon, text(size: 11pt, fill: luma(40%))[other figure]))
-#let rank(n, body, note: none) = (
-  text(size: 15pt, weight: "bold", fill: luma(35%), [\##n]), body,
-  if note == none [] else { text(size: 14pt, fill: primary, weight: "bold", note) },
-)
-#grid(
-  columns: (auto, auto, auto), column-gutter: 26pt, align: center + horizon,
-  stack(spacing: 8pt, align(center, thumb("sine-transformed.png", height: 110pt)), align(center, strong[Query: a transformed copy])),
-  text(size: 1.5em, sym.arrow.r),
-  grid(
-    columns: (auto, auto, auto), column-gutter: 10pt, row-gutter: 6pt, align: left + horizon,
-    ..rank(1, other),
-    ..rank(2, thumb("sine-original.png", height: 54pt), note: [the original]),
-    ..rank(3, other),
-    [], text(size: 14pt, fill: luma(40%))[... 600 references], [],
-  ),
-)
+#retrieval-diagram()
 
-#v(10pt)
-#set text(size: 17pt)
-- Hash all 600 test images (reference set)
-- Query by each transformed copy
-- Rank all references by hash distance
-]
+#v(14pt)
+#align(center, text(size: 16pt)[Repeat for every test image #sym.times every transformation, then average the scores])
 
 == Datasets
 
@@ -947,19 +974,17 @@ MathHash leads on figures and patents, VisHash on photos
 Only MathHash survives both of these hard transformations
 #hardest-transformations()
 
-== Vignette
-
-A vignette darkens the image towards the corners (here 70%)
-
-#v(10pt)
 #{
-  let pic(path) = rect(stroke: 0.5pt + luma(70%), inset: 2pt, image(path, height: 112pt))
-  let pair(name) = stack(dir: ltr, spacing: 10pt,
+  set text(size: 13pt)
+  let pic(path) = rect(stroke: 0.5pt + luma(70%), inset: 2pt, image(path, height: 62pt))
+  let pair(name) = stack(dir: ltr, spacing: 8pt,
     pic("figures/" + name + "/01-original.png"),
-    align(horizon, text(size: 22pt, fill: luma(40%), sym.arrow.r)),
+    align(horizon, text(size: 18pt, fill: luma(40%), sym.arrow.r)),
     pic("figures/background/" + name + "-vignette.png"),
   )
-  align(center, stack(dir: ltr, spacing: 32pt, pair("maths"), pair("photograph")))
+  align(center, stack(dir: ltr, spacing: 28pt,
+    align(horizon, text(fill: luma(30%))[*Vignette:* darkens the image \ towards the corners (here 70%)]),
+    pair("maths"), pair("photograph")))
 }
 
 == Hard negatives
