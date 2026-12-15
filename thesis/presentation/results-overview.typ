@@ -17,28 +17,28 @@
 #table(
   columns: (1.3fr, 1fr, 1fr, 1fr),
   align: center + horizon,
-  inset: (x: 4pt, y: 6pt),
+  inset: (x: 4pt, y: 9pt),
   stroke: 2pt + white,
   table.cell(fill: white)[],
   ..datasets.map(((_, label)) => table.cell(fill: luma(25%),
-    text(size: 13pt, fill: white, weight: "bold", label))),
+    text(size: 14pt, fill: white, weight: "bold", label))),
   ..methods.map(id => {
     let mathhash = id == "math_hash"
     (
       table.cell(
         fill: if mathhash { primary-dark } else { luma(25%) },
         align: left + horizon,
-        text(size: 13pt, fill: white, weight: "bold", algorithm(runs.first(), id).label),
+        text(size: 15pt, fill: white, weight: "bold", algorithm(runs.first(), id).label),
       ),
       ..runs.map(run => {
         let mrr = score(run, id, "MRR")
         let recall = score(run, id, "Recall@5")
         let top = mrr == best(run, "MRR")
-        table.cell(fill: if top { rgb("#f8dddd") } else if mathhash { rgb("#fbeeee") } else { luma(96%) })[
-          #text(size: 15pt, weight: if top { "bold" } else { "regular" },
+        table.cell(fill: if top { rgb("#f8dddd") } else /*if mathhash { rgb("#080101") } else */{ luma(96%) })[
+          #text(size: 18pt, weight: if top { "bold" } else { "regular" },
             fill: if top { primary-dark } else { black }, format-percent(mrr, digits: 1))
           #h(0.3em)
-          #text(size: 10pt, fill: luma(40%), format-percent(recall, digits: 1))
+          #text(size: 11pt, fill: luma(40%), format-percent(recall, digits: 1))
         ]
       }),
     )
